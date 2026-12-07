@@ -18,6 +18,11 @@ Main results in version 1.21 (24 pages, 4 figures):
 - `paper/Goel_Kolountzakis_Lev_Level_Zero_Tilings.pdf` — Version 1.21 preprint PDF (24 pages).
 - `paper/main.tex` — Standalone single-file LaTeX source reproducing the preprint PDF.
 
+## Persistent Identifiers
+
+- **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24915694
+- **Zenodo (v1.21):** https://doi.org/10.5281/zenodo.24915695
+
 ## License
 
 All rights reserved.
