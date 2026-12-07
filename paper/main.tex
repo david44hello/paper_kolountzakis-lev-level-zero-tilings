@@ -58,7 +58,7 @@ We answer the Kolountzakis--Lev (2021) level-zero uniform-density problem~\cite[
 
 \begin{figure}[p]
 \centering
-\resizebox{0.815\textwidth}{!}{%
+\resizebox{0.76\textwidth}{!}{%
 \begin{tikzpicture}[>=Stealth, x=1.18cm, y=1.08cm, font=\small]
   \definecolor{priorGreen}{RGB}{192,226,196}
   \definecolor{newGreen}{RGB}{36,134,68}
@@ -261,7 +261,7 @@ We answer the Kolountzakis--Lev (2021) level-zero uniform-density problem~\cite[
   \end{scope}
 \end{tikzpicture}%
 }
-\caption{Visual phase diagrams comparing our main results against prior literature (\emph{BEFORE} on the left, \emph{AFTER} on the right). (A)~In the isotropic $(D^-(\Lambda), b-a)$ plane for level-zero tilings with shifted spectral gap $(a, b)$ ($a > 0$; for $a = 0$, Lemma~\ref{lem:isolated-origin} forces uniform density for all $b \le D^-$), prior work ruled out only the vertical boundary $D^- = 0$ (\cite[Theorem~1.3]{KL21}; Lev~\cite{Lev22} constructed a single uniform-density-$1$ level-zero-only set). Theorem~\ref{thm:2}(1) forbids the entire slate-hatched wedge $b - a > D^-$ (with single-lattice rigidity at $a = 0$ on the sharp diagonal $b - a = D^-$, Theorem~\ref{thm:2}(2)), while Theorem~\ref{thm:1} disproves uniform density throughout the red-hatched wedge $0 < b - a < \frac{1}{2}D^-$ for arbitrary $[D^-, D^+]$ and nested $[d_-, d_+]$, leaving non-uniform existence open only for $\frac{1}{2}D^- \le b - a \le D^-$ ($a > 0$). (B)~In the semilog tile-decay plane $(|x|, -\log|f(x)|)$, the straight exponential line $\delta|x|$ ($p = 1$) forms a sharp linear wall separating convex/exponential decay (uniform density with $O(1)$ discrepancy, Theorem~\ref{thm:3}(1)) from every concave stretched-exponential rate $\exp(-c|x|^p)$ ($0 < p < 1$) and $\Sc(\R)$ (non-uniform density, Theorem~\ref{thm:3}(2)). (C)~In $\R^d$ ($d \ge 2$), the known pale-red degenerate 1D slice $\Gamma \times \{0\}$ (\cite[\S1.2]{KL21}) inside an otherwise open 2D space expands to a full-space bold-red relatively dense set with varying density and zero parallelograms (Theorem~\ref{thm:4}).}
+\caption{Visual phase diagrams comparing our main results against prior literature (\emph{BEFORE} on the left, \emph{AFTER} on the right). (A)~In the isotropic $(D^-(\Lambda), b-a)$ plane for level-zero tilings with shifted spectral gap $(a, b)$ ($a > 0$; for $a = 0$, Lemma~\ref{lem:isolated-origin} forces uniform density for all $b \le D^-$), prior work ruled out only the vertical boundary $D^- = 0$ (\cite[Theorem~1.3]{KL21}; Lev~\cite{Lev22} constructed a single uniform-density-$1$ level-zero-only set). Theorem~\ref{thm:2}(1) forbids the entire slate-hatched wedge $b - a > D^-$ (with single-lattice rigidity at $a = 0$ on the sharp diagonal $b - a = D^-$, Theorem~\ref{thm:2}(2)), while Theorem~\ref{thm:1} disproves uniform density throughout the red-hatched wedge $0 < b - a < \frac{1}{2}D^-$ for arbitrary $[D^-, D^+]$ and nested $[d_-, d_+]$, leaving non-uniform existence open only for $\frac{1}{2}D^- \le b - a \le D^-$ ($a > 0$). (B)~In the semilog tile-decay plane $(|x|, -\log|f(x)|)$, the straight exponential line $\delta|x|$ ($p = 1$) forms a sharp linear wall separating convex/exponential decay (uniform density with $O(1)$ discrepancy, Theorem~\ref{thm:3}(1)) from every concave stretched-exponential rate $\exp(-c|x|^p)$ ($0 < p < 1$) and $\Sc(\R)$ (non-uniform density, Theorem~\ref{thm:3}(2)). (C)~In $\R^d$ ($d \ge 2$), the known pale-red degenerate 1D slice $\Gamma \times \{0\}$ (\cite[\S1.2]{KL21}) inside an otherwise open 2D space expands to a full-space bold-red relatively dense set with varying density and zero parallelograms (Theorem~\ref{thm:4}). (Panels~(A)--(C) benchmark our theorems against the published pre-2026 literature~\cite{LM91,KL96,KL21,Lev22}; Table~\ref{tab:before-after} and Section~\ref{sec:related} compare in detail against the independent concurrent preprints~\cite{Bjo26,Bor26}.)}
 \label{fig:before-after}
 \end{figure}
 
@@ -291,25 +291,27 @@ In their 2021 \emph{Discrete Analysis} survey, Kolountzakis and Lev then posed t
 \end{quote}
 The question was made subtle by Lev~\cite{Lev22} (cited as~\cite[Theorem~1.4]{KL21}), who constructed a bounded-density set $\Lambda \subset \R$ admitting level-zero tilings yet no nonzero-level tiling at all, showing that the nonzero-level uniform-density theorem cannot be applied directly.
 Because Lev's example was a perturbation of $\Z$ of uniform density~$1$, it remained open whether a spectral gap alone enforces uniform density.
-Subsequent to posting the first version of this paper, the author became aware of an independent contribution by Boruszewski~\cite{Bor26} (posted December~3, 2026), prompting this revision; \cite{Bor26} also answers~\cite[Section~6.1]{KL21} in the negative via a satellite-pair contraction on a narrow spectral band around $\pm 1/3$, establishing unbounded density ratios and radial non-product superpositions in $\R^2$ (see Section~\ref{sec:related} and Table~\ref{tab:before-after} for a detailed comparison).
+
+Subsequent to posting the first version of this paper, the author became aware of an independent contribution by Boruszewski~\cite{Bor26} (posted December~3, 2026), prompting this revision.
+Our independent diffeomorphism--Banach construction answers~\cite[Section~6.1]{KL21} in the negative and establishes four major results not addressed in~\cite{Bor26}: simultaneous realization of arbitrary compact Beurling and nested symmetric density spectra across all alias-free half-windows of every order $m \ge 0$ up to $b - a < D^-/2$ (Theorem~\ref{thm:1} and Corollaries~\ref{cor:1.1}--\ref{cor:1.2}); the sharp universal spectral-gap lower bound $D^-(\Lambda) \ge b - a$ and deterministic zero-adjacent single-lattice rigidity (Theorem~\ref{thm:2}); exponential decay as the exact threshold between forced uniform density (with $O(1)$ discrepancy) and stretched-exponential failure (Theorem~\ref{thm:3}); and zero-parallelogram totally irreducible tilings in every dimension $d \ge 2$ realizing prescribed cube and Euclidean-ball spectra (Theorem~\ref{thm:4}).
+Complementarily, \cite{Bor26} also answers~\cite[Section~6.1]{KL21} in the negative by a different method (a satellite-pair contraction on a narrow spectral band around $\pm 1/3$), establishing arbitrary density ratios $D^+(\Lambda)/D^-(\Lambda) \in [1, \infty)$ on a fixed Schwartz tile together with higher-dimensional relative-density characterizations, compact-support gap bounds, and radial 2D non-product superpositions (see Section~\ref{sec:related} and Table~\ref{tab:before-after} for a detailed comparison).
 
 \subsection{Main results}
-We answer the Kolountzakis--Lev problem in the negative.
-Beyond this disproof, we establish the sharp quantitative, decay-rate, and higher-dimensional theory of level-zero tilings.
-Figure~\ref{fig:before-after} provides a visual overview, and Table~\ref{tab:before-after} compares our theorems against the best prior results.
+Figure~\ref{fig:before-after} and Table~\ref{tab:before-after} summarize the landscape before and after this paper.
+We now state our four main theorems in detail.
 
 Throughout the paper, for $f \in L^1(\R^d)$ we normalize the Fourier transform by
 \[
 \widehat{f}(\xi) := \int_{\R^d} f(x)\, e^{-2\pi i x \cdot \xi}\, dx \qquad (\xi \in \R^d).
 \]
-For a discrete set $\Lambda \subset \R^d$ of bounded density, meaning $M(\Lambda) := \sup_{x \in \R^d} \#(\Lambda \cap (x + [0, 1)^d)) < \infty$, the counting measure $\delta_\Lambda := \sum_{\lambda \in \Lambda} \delta_\lambda$ belongs to $\Sc'(\R^d)$, and its distributional Fourier transform $\widehat{\delta_\Lambda} \in \Sc'(\R^d)$ is defined by $\langle \widehat{\delta_\Lambda}, \varphi \rangle := \langle \delta_\Lambda, \widehat{\varphi} \rangle = \sum_{\lambda \in \Lambda} \widehat{\varphi}(\lambda)$ for $\varphi \in \Sc(\R^d)$.
+More generally, in dimension $d \ge 1$, for a discrete set $\Lambda \subset \R^d$ of bounded density, meaning $M(\Lambda) := \sup_{x \in \R^d} \#(\Lambda \cap (x + [0, 1)^d)) < \infty$, the counting measure $\delta_\Lambda := \sum_{\lambda \in \Lambda} \delta_\lambda$ belongs to $\Sc'(\R^d)$, and its distributional Fourier transform $\widehat{\delta_\Lambda} \in \Sc'(\R^d)$ is defined by $\langle \widehat{\delta_\Lambda}, \varphi \rangle := \langle \delta_\Lambda, \widehat{\varphi} \rangle = \sum_{\lambda \in \Lambda} \widehat{\varphi}(\lambda)$ for $\varphi \in \Sc(\R^d)$.
 We write $\widehat{\delta_\Lambda} = 0$ on an open set $U \subset \R^d$ if $\langle \widehat{\delta_\Lambda}, \varphi \rangle = 0$ for every $\varphi \in C_c^\infty(U)$.
 In dimension one, define the \emph{Beurling (sliding-window) density spectrum} and \emph{symmetric density spectrum} of $\Lambda$ by
 \begin{align*}
 \ABeur(\Lambda) &:= \left\{L \in \R : \exists\, x_m \in \R,\; R_m \to +\infty \text{ with } \lim_{m \to \infty} \frac{\#(\Lambda \cap [x_m, x_m + R_m))}{R_m} = L\right\}, \\
 \Asym(\Lambda) &:= \left\{L \in \R : \exists\, R_m \to +\infty \text{ with } \lim_{m \to \infty} \frac{\#(\Lambda \cap [-R_m, R_m])}{2R_m} = L\right\}.
 \end{align*}
-Its lower and upper Beurling densities are $D^-(\Lambda) := \min \ABeur(\Lambda)$ and $D^+(\Lambda) := \max \ABeur(\Lambda)$.
+Its lower and upper Beurling densities are $D^-(\Lambda) := \min \ABeur(\Lambda)$ and $D^+(\Lambda) := \max \ABeur(\Lambda)$ (both attained since $\ABeur(\Lambda) \subset [0, M(\Lambda)]$ is nonempty and closed by diagonal extraction).
 Thus $\Lambda$ has a \emph{uniform density} $D(\Lambda)$ if and only if $D^-(\Lambda) = D^+(\Lambda)$, and an \emph{ordinary (symmetric) density} $d(\Lambda)$ if and only if $\Asym(\Lambda)$ is a singleton.
 
 \begin{theorem}[Negative resolution of~\cite{KL21}, prescribed density spectra, and multi-window gaps]\label{thm:1}
@@ -330,25 +332,25 @@ Then there exist a uniformly discrete set $\Lambda \subset \R$ and a nonzero rea
 
 \begin{table}[t]
 \centering
-\caption{Summary of main results versus the best prior results.}
+\caption{Best prior results (\emph{before}) versus main results of this paper (\emph{after}).}
 \label{tab:before-after}
 \small
-\renewcommand{\arraystretch}{1.24}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.47\textwidth}@{\hspace{1.4em}}>{\raggedright\arraybackslash}p{0.47\textwidth}@{}}
 \toprule
-\textbf{New result} & \textbf{Best result before this paper} \\
+\textbf{Best result before this paper} & \textbf{New result (this paper)} \\
 \midrule
-\textbf{Theorem~\ref{thm:1} (Disproof of \cite[\S1.2, \S6.1]{KL21}):} Uniformly discrete level-zero Schwartz tilings exist with arbitrary prescribed spectra $\ABeur(\Lambda) = [D^-, D^+]$ and nested $\Asym(\Lambda) = [d_-, d_+]$ across all alias-free half-windows of every order $m \ge 0$; separates $d(\Lambda)$ from $D(\Lambda)$ (Cor.~\ref{cor:1.1}) and gives an elementary proof of Lev's theorem (Cor.~\ref{cor:1.2}).
-& Open since Kolountzakis--Lev~\cite[\S1.2, \S6.1]{KL21} ($w \neq 0$ rigidity~\cite{KL96,KL21}; qualitative $D^-(\Lambda) > 0$~\cite[Thm.~1.3]{KL21}; uniform-density level-zero-only sets~\cite{Lev22}). Independently, Boruszewski~\cite{Bor26} (Dec.~3, 2026) refuted~\cite[\S6.1]{KL21} on $|t \pm 1/3| < 10^{-12}$ with arbitrary ratios $\rho \in [1, \infty)$, without dual spectra or arbitrary half-windows. \\
+Open since Kolountzakis--Lev~\cite[\S1.2, \S6.1]{KL21} ($w \neq 0$ rigidity~\cite{KL96,KL21}; qualitative $D^-(\Lambda) > 0$~\cite[Thm.~1.3]{KL21}; uniform-density level-zero-only sets~\cite{Lev22}). Independently, Boruszewski~\cite{Bor26} (concurrent preprint, Dec.~3, 2026) refuted~\cite[\S6.1]{KL21} on $|t \pm 1/3| < 10^{-12}$ with arbitrary ratios $D^+(\Lambda)/D^-(\Lambda) \in [1, \infty)$ on a fixed Schwartz tile.
+& \textbf{Theorem~\ref{thm:1} (Disproof of \cite[\S1.2, \S6.1]{KL21}):} Independent disproof realizing arbitrary prescribed compact spectra $\ABeur(\Lambda) = [D^-, D^+]$ and nested $\Asym(\Lambda) = [d_-, d_+]$ across all alias-free half-windows of every order $m \ge 0$ (up to $b - a < D^-/2$); separates $d(\Lambda)$ from $D(\Lambda)$ (Cor.~\ref{cor:1.1}) and gives an elementary proof of Lev's theorem (Cor.~\ref{cor:1.2}). \\
 \midrule
-\textbf{Theorem~\ref{thm:2} (Sharp bound \& lattice rigidity):} Every nonempty bounded-density $\Lambda \subset \R$ with $\widehat{\delta_\Lambda}|_{(a,b)} = 0$ satisfies $D^-(\Lambda) \ge b - a$ (deterministic, no uniform separation); at $a = 0$ and $D^-(\Lambda) = b$, $\Lambda$ itself must be a single translated lattice $\lambda_0 + b^{-1}\Z$.
-& Qualitative relative density $D^-(\Lambda) > 0$~\cite[Thm.~1.3]{KL21}; independently, Bj\"orklund~\cite{Bjo26} established lattice-induction characterizations and stealthy Delone realizations for stationary point processes whose Bartlett spectrum vanishes near~$0$. \\
+Qualitative relative density $D^-(\Lambda) > 0$~\cite[Thm.~1.3]{KL21}; independently, Bj\"orklund~\cite{Bjo26} established lattice-induction characterizations and stealthy Delone realizations for stationary point processes whose Bartlett spectrum vanishes near~$0$.
+& \textbf{Theorem~\ref{thm:2} (Sharp bound \& lattice rigidity):} Every nonempty bounded-density $\Lambda \subset \R$ with $\widehat{\delta_\Lambda}|_{(a,b)} = 0$ satisfies $D^-(\Lambda) \ge b - a$ (deterministic, no uniform separation); at $a = 0$ and $D^-(\Lambda) = b$, $\Lambda$ itself must be a single translated lattice $\lambda_0 + b^{-1}\Z$. \\
 \midrule
-\textbf{Theorem~\ref{thm:3} (Decay-rate dichotomy):} Exponential decay $\int |f(x)| e^{\delta|x|}\,dx < \infty$ forces uniform density with $O(1)$ discrepancy; every stretched-exponential rate $\exp(-c|x|^p)$ ($0 < p < 1$) refutes uniform density.
-& Compact support forced periodic structure~\cite{LM91,KL96}; the decay threshold between forced uniform density and failure was open. \\
+Compact support forced periodic structure~\cite{LM91,KL96}; the decay threshold between forced uniform density and failure was open.
+& \textbf{Theorem~\ref{thm:3} (Decay-rate dichotomy):} Exponential decay $\int |f(x)| e^{\delta|x|}\,dx < \infty$ forces uniform density with $O(1)$ discrepancy; every stretched-exponential rate $\exp(-c|x|^p)$ ($0 < p < 1$) refutes uniform density. \\
 \midrule
-\textbf{Theorem~\ref{thm:4} (Higher dimensions $\R^d$, $d \ge 2$):} Uniformly discrete, relatively dense level-zero Schwartz tilings in $\R^d$ realizing arbitrary cube and ball spectra $[D^-, D^+]$ and nested $[d_-, d_+]$ with the zero-parallelogram property (no affine product decomposition or nonzero translation symmetry).
-& Kolountzakis--Lev~\cite[\S1.2]{KL21} noted degenerate slices $\Gamma \times \{0\}$, and Boruszewski~\cite{Bor26} constructed non-product 2D superpositions $(\Lambda_1 \times \Z) \sqcup (\Z \times (\Lambda_2 + \frac{1}{2}))$ for radial tiles (which retain parallelograms); zero-parallelogram irreducible tilings in $\R^d$ were not established. \\
+Kolountzakis--Lev~\cite[\S1.2]{KL21} noted degenerate slices $\Gamma \times \{0\}$, and Boruszewski~\cite{Bor26} constructed non-product 2D superpositions $(\Lambda_1 \times \Z) \sqcup (\Z \times (\Lambda_2 + \frac{1}{2}))$ for radial tiles (which retain parallelograms); zero-parallelogram irreducible tilings in $\R^d$ were not established.
+& \textbf{Theorem~\ref{thm:4} (Higher dimensions $\R^d$, $d \ge 2$):} Uniformly discrete, relatively dense level-zero Schwartz tilings in $\R^d$ realizing arbitrary cube and ball spectra $[D^-, D^+]$ and nested $[d_-, d_+]$ with the zero-parallelogram property (no affine product decomposition or nonzero translation symmetry). \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -420,10 +422,11 @@ In particular, $\Lambda$ is not an invertible affine image $A(\Gamma_1 \times \G
 
 \subsection{Related recent literature and logical ingredients}\label{sec:related}
 Three recent preprints illuminate neighboring frontiers.
-Most directly, subsequent to posting the first version of this paper, the author became aware of an independent contribution by Boruszewski~\cite{Bor26} (posted December~3, 2026), which also answers~\cite[Section~6.1]{KL21} in the negative via a satellite-pair contraction on $|t \pm 1/3| < 10^{-12}$, achieving arbitrary density ratios $D^+(\Lambda)/D^-(\Lambda) \in [1, \infty)$ on a fixed Schwartz tile together with higher-dimensional relative-density characterizations, compact-support gap bounds, and radial 2D non-product superpositions $(\Lambda_1 \times \Z) \sqcup (\Z \times (\Lambda_2 + \frac{1}{2}))$.
-The diffeomorphism--Banach construction developed here is completely independent and establishes four major results not addressed in~\cite{Bor26}: simultaneous realization of arbitrary compact Beurling and nested symmetric density spectra across all alias-free half-windows of every order $m \ge 0$ up to the Landau barrier $b - a < D^-/2$ (Theorem~\ref{thm:1} and Corollary~\ref{cor:1.1}); the sharp quantitative spectral-gap lower bound $D^-(\Lambda) \ge b - a$, deterministic zero-adjacent single-lattice rigidity, and exact linearization obstructions (Theorem~\ref{thm:2} and Proposition~\ref{prop:obstructions}); the exact exponential versus stretched-exponential decay dichotomy (Theorem~\ref{thm:3}); and zero-parallelogram totally irreducible tilings in every dimension $d \ge 2$ realizing prescribed cube and Euclidean-ball spectra (Theorem~\ref{thm:4}(2)).
-Tselishchev~\cite{Tse26} constructs a crystalline-type measure of unbounded density and applies it to compact-support tilings of unbounded density, addressing~\cite[Section~6.3]{KL21} rather than the bounded-density problem~\cite[Section~6.1]{KL21} resolved here.
-Independently, Bj\"orklund~\cite{Bjo26} investigates stationary stealthy point processes (whose Bartlett spectrum vanishes near the origin), establishing stealthy Delone realizations with non-pure-point spectra and lattice-induction characterizations in the ergodic setting; by contrast, Theorem~\ref{thm:2}(1) is completely deterministic, requires neither stationarity nor uniform separation, and applies to arbitrary shifted intervals $(a, b) \subset \R$, while Theorem~\ref{thm:2}(2) proves deterministic lattice rigidity for $\Lambda$ itself.
+Most directly, Boruszewski~\cite{Bor26} (posted December~3, 2026) independently answers~\cite[Section~6.1]{KL21} in the negative.
+Our diffeomorphism--Banach framework independently resolves~\cite[Section~6.1]{KL21} and develops four technical directions not addressed in~\cite{Bor26}: exact prescription of simultaneous Beurling and nested symmetric density spectra across every alias-free half-window of order $m \ge 0$ up to the Landau barrier $b - a < D^-/2$ (Theorem~\ref{thm:1} and Corollary~\ref{cor:1.1}); the sharp quantitative bound $D^-(\Lambda) \ge b - a$, deterministic zero-adjacent single-lattice rigidity, and exact linearization obstructions (Theorem~\ref{thm:2} and Proposition~\ref{prop:obstructions}); the sharp exponential versus stretched-exponential decay dichotomy with $O(1)$ discrepancy (Theorem~\ref{thm:3}); and zero-parallelogram totally irreducible tilings in every $\R^d$ ($d \ge 2$) realizing prescribed cube and Euclidean-ball spectra (Theorem~\ref{thm:4}(2)).
+Complementarily, \cite{Bor26} uses a satellite-pair contraction on $|t \pm 1/3| < 10^{-12}$ to achieve arbitrary density ratios $D^+(\Lambda)/D^-(\Lambda) \in [1, \infty)$ on a single fixed Schwartz tile, together with higher-dimensional relative-density characterizations, compact-support gap bounds, and radial 2D non-product superpositions $(\Lambda_1 \times \Z) \sqcup (\Z \times (\Lambda_2 + \frac{1}{2}))$.
+For spectral-gap lower bounds and rigidity, Theorem~\ref{thm:2} is completely deterministic, requires neither stationarity nor uniform separation, applies to arbitrary shifted intervals $(a, b) \subset \R$, and proves single-lattice rigidity for $\Lambda$ itself; independently, Bj\"orklund~\cite{Bjo26} investigates stationary stealthy point processes (whose Bartlett spectrum vanishes near the origin), establishing stealthy Delone realizations with non-pure-point spectra and lattice-induction characterizations in the ergodic setting.
+Finally, whereas the present paper resolves the bounded-density problem~\cite[Section~6.1]{KL21}, Tselishchev~\cite{Tse26} constructs a crystalline-type measure of unbounded density and applies it to compact-support tilings of unbounded density, addressing~\cite[Section~6.3]{KL21}.
 
 All proofs are purely analytic and self-contained except for~\cite[Theorem~1.3]{KL21} and~\cite{Lan67}, relying otherwise only on classical Poisson summation on $\Sc(\R)$, Plancherel's theorem, Fubini--Tonelli, Banach's fixed-point theorem, the Paley--Wiener theorem (Theorem~\ref{thm:2}(1)), the classical structure theorem for distributions supported at a single point (Lemma~\ref{lem:isolated-origin}), and Hardy-space $H^1$ uniqueness~\cite{Gar07} (invoked in Remark~\ref{rem:weighted}).
 
@@ -524,7 +527,7 @@ Taking $C_0$ large lets Banach's fixed-point theorem produce a tiny $\ell^2$ shi
 
     \fill[failRedFill, draw=failRed!80!black, line width=0.8pt] (6.80, 0.72) rectangle (8.16, 2.02);
     \fill[pattern=north east lines, pattern color=failRed!45!black] (6.80, 0.72) rectangle (8.16, 2.02);
-    \node[fill=white, fill opacity=0.92, text opacity=1, rounded corners=1.2pt, inner xsep=0.5pt, inner ysep=1.2pt, scale=0.92, align=center, font=\scriptsize, text=failRed!70!black] at (7.48, 1.37) {\textbf{(I), $m=1$}\\$(D^+, \tfrac{3}{2}D^-)$};
+    \node[fill=white, fill opacity=0.92, text opacity=1, rounded corners=1.2pt, inner xsep=0.4pt, inner ysep=1.1pt, scale=0.80, align=center, font=\scriptsize, text=failRed!70!black] at (7.48, 1.37) {\textbf{(I), $m=1$}\\$(D^+, \tfrac{3}{2}D^-)$};
 
     \fill[openGray, draw=inkGray, dashed, line width=0.65pt] (8.16, 0.72) rectangle (10.20, 2.02);
     \fill[pattern=dots, pattern color=black!48] (8.16, 0.72) rectangle (10.20, 2.02);
@@ -671,7 +674,7 @@ Then there exists $K_{\mathrm{fr}} = K_{\mathrm{fr}}(a, b, m, D^-, D^+, \eta_0) 
 \;\le\; \|Ag\|_{\ell^2}^2
 \;\le\; \left(D^+ + \frac{K_{\mathrm{fr}}}{C_0}\right)\|g\|_{H_J}^2.
 \]
-\item \emph{(Explicit $C_0$-independent Wirtinger--Bernstein frame bound)} For every $0 < b < D^-/2$, on the space $H := L^2_{\mathrm{Herm}}([-b, b])$ (which contains $H_J$ when $[a, b] \subset (0, D^-/2)$), for every bi-infinite strictly increasing sequence $\Lambda_0 = \{\lambda_n\}_{n \in \Z}$ with consecutive gaps in $[1/D^+, 1/D^-]$ (requiring no smoothness of $\phi$),
+\item \emph{(Explicit $C_0$-independent Wirtinger--Bernstein frame bound)} For every $0 < b < D^-/2$, on the space $H := L^2_{\mathrm{Herm}}([-b, b])$ (which contains $H_J$ when $[a, b] \subset (0, D^-/2)$), for every bi-infinite strictly increasing sequence $\Lambda_0 = \{\lambda_n\}_{n \in \Z}$ with consecutive gaps in $[1/D^+, 1/D^-]$ (requiring no underlying diffeomorphism or smoothness),
 \[
 D^-\!\left(1 - \frac{2b}{D^-}\right)^2 \|g\|_H^2
 \;\le\; \sum_{n \in \Z} \left|\int_{-b}^b g(\xi) e^{2\pi i \lambda_n \xi}\,d\xi\right|^2
@@ -681,13 +684,13 @@ D^-\!\left(1 - \frac{2b}{D^-}\right)^2 \|g\|_H^2
 \[
 L \circ R = \mathrm{Id}_{H_J},
 \qquad
-\|R\| \le M_R := \frac{1}{2\pi a \sqrt{A_{\mathrm{fr}}}}.
+\|R\| \le C_R := \frac{1}{2\pi a \sqrt{A_{\mathrm{fr}}}}.
 \]
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-\emph{Proof of~(1).} Take first $g \in C_c^\infty(J^\circ) \cap H_J$ (dense in $H_J$), and put $f(u) := \int_J g(\xi) e^{2\pi i u \xi}\,d\xi \in \Sc(\R)$.
+\emph{Part~(1).} Take first $g \in C_c^\infty(J^\circ) \cap H_J$ (dense in $H_J$), and put $f(u) := \int_J g(\xi) e^{2\pi i u \xi}\,d\xi \in \Sc(\R)$.
 Then $|f(\phi(t))|^2 \in \Sc(\R)$ by Fa\`a di Bruno, so Poisson summation gives
 \[
 \|Ag\|_{\ell^2}^2 = \sum_{n \in \Z} |f(\phi(n))|^2 = \int_{\R} |f(\phi(t))|^2\,dt + \sum_{k \in \Z \setminus \{0\}} \int_{\R} |f(\phi(t))|^2 e^{2\pi i k t}\,dt.
@@ -713,17 +716,17 @@ for $\Psi(t) = \omega\phi(t) + kt$ (the first-IBP boundary terms decay super-pol
 Applying Lemma~\ref{lem:diffeo}(3), $|G(\omega)| \le \|g\|_{H_J}^2$, $|\omega| \le 2b$, $|J-J| \le 6(b-a)$, and $\sum_{k \neq 0} |k|^{-3} \le 3$ gives $|\sum_{k \neq 0} \int |f(\phi(t))|^2 e^{2\pi i k t}\,dt| \le (K_{\mathrm{fr}}/C_0)\|g\|_{H_J}^2$.
 By continuity, $A$ extends from $C_c^\infty(J^\circ) \cap H_J$ to all of $H_J$ (agreeing pointwise with $(Ag)_n = \int_J g(\xi) e^{2\pi i \lambda_n \xi}\,d\xi$), transferring both bounds to all $g \in H_J$.
 
-\emph{Proof of~(2).} First recall the one-dimensional Wirtinger inequality: for $u \in C^1([0, \ell]; \R)$ with $u(0) = 0$, reflect $u$ evenly across $\ell$ to $[0, 2\ell]$ (piecewise $C^1$ with $u(0) = u(2\ell) = 0$) and expand in the orthonormal sine basis $\{\frac{1}{\sqrt{\ell}}\sin(\frac{k\pi x}{2\ell})\}_{k \ge 1}$; Parseval gives $\int_0^\ell |u'|^2 = \frac{1}{2}\sum_{k=1}^\infty (\frac{k\pi}{2\ell})^2 |c_k|^2 \ge (\frac{\pi}{2\ell})^2 \int_0^\ell |u|^2$.
-For $g \in H$, the function $f(x) := \int_{-b}^b g(\xi) e^{2\pi i x \xi}\,d\xi$ satisfies $\|f\|_2 = \|g\|_H$ and $\|f'\|_2 \le 2\pi b \|f\|_2$.
+\emph{Part~(2).} First recall the one-dimensional Wirtinger inequality: for $u \in C^1([0, \ell]; \R)$ with $u(0) = 0$, reflect $u$ evenly across $\ell$ to $[0, 2\ell]$ (piecewise $C^1$ with $u(0) = u(2\ell) = 0$) and expand in the orthonormal sine basis $\{\frac{1}{\sqrt{\ell}}\sin(\frac{k\pi x}{2\ell})\}_{k \ge 1}$; Parseval gives $\int_0^\ell |u'|^2 = \frac{1}{2}\sum_{k=1}^\infty (\frac{k\pi}{2\ell})^2 |c_k|^2 \ge (\frac{\pi}{2\ell})^2 \int_0^\ell |u|^2$.
+For $g \in H$, the function $f(x) := \int_{-b}^b g(\xi) e^{2\pi i x \xi}\,d\xi$ (real-valued since $g \in H$) satisfies $\|f\|_2 = \|g\|_H$ and $\|f'\|_2 \le 2\pi b \|f\|_2$.
 Partition $\R = \bigsqcup_n I_n$ by midpoints $m_n = (\lambda_n + \lambda_{n+1})/2$; each $|I_n| \in [1/D^+, 1/D^-]$, and each of the two subintervals $[m_{n-1}, \lambda_n]$ and $[\lambda_n, m_n]$ of $I_n$ has length at most $\frac{1}{2D^-}$.
-Defining $s(x) := f(\lambda_n)$ on $I_n$, applying Wirtinger on both subintervals $[m_{n-1}, \lambda_n]$ and $[\lambda_n, m_n]$ of every $I_n$ gives $\|f - s\|_2 \le \frac{1}{\pi D^-}\|f'\|_2 \le \frac{2b}{D^-}\|g\|_H$, so $(1 - \frac{2b}{D^-})\|g\|_H \le \|s\|_2 \le (1 + \frac{2b}{D^-})\|g\|_H$.
+Defining $s(x) := f(\lambda_n)$ on $I_n$, applying Wirtinger to $t \mapsto f(\lambda_n \pm t) - f(\lambda_n)$ on both subintervals $[m_{n-1}, \lambda_n]$ and $[\lambda_n, m_n]$ of every $I_n$ gives $\|f - s\|_2 \le \frac{1}{\pi D^-}\|f'\|_2 \le \frac{2b}{D^-}\|g\|_H$, so $(1 - \frac{2b}{D^-})\|g\|_H \le \|s\|_2 \le (1 + \frac{2b}{D^-})\|g\|_H$.
 Since $\frac{1}{D^+}\sum_n |f(\lambda_n)|^2 \le \|s\|_2^2 \le \frac{1}{D^-}\sum_n |f(\lambda_n)|^2$, squaring gives~(2).
 
-\emph{Proof of~(3).} For finitely supported $\alpha \in \ell^2(\Z; \R)$, $\langle \sum_n \alpha_n e^{-2\pi i \lambda_n \xi}, g \rangle_{H_J} = \sum_n \alpha_n (Ag)_n = \langle \alpha, Ag \rangle_{\ell^2}$, so $(A^*\alpha)(\xi) = \sum_n \alpha_n e^{-2\pi i \lambda_n \xi}$ converges in $H_J$ with $\|A^*\| \le \sqrt{B_{\mathrm{fr}}}$.
+\emph{Part~(3).} For finitely supported $\alpha \in \ell^2(\Z; \R)$, $\langle \sum_n \alpha_n e^{-2\pi i \lambda_n \xi}, g \rangle_{H_J} = \sum_n \alpha_n (Ag)_n = \langle \alpha, Ag \rangle_{\ell^2}$, so $(A^*\alpha)(\xi) = \sum_n \alpha_n e^{-2\pi i \lambda_n \xi}$ converges in $H_J$ with $\|A^*\| \le \sqrt{B_{\mathrm{fr}}}$.
 Set $S := A^* A : H_J \to H_J$; then $A_{\mathrm{fr}} I \le S \le B_{\mathrm{fr}} I$, so $T_0 := I - B_{\mathrm{fr}}^{-1} S$ is self-adjoint with $\|T_0\| \le 1 - A_{\mathrm{fr}}/B_{\mathrm{fr}} < 1$.
 The Neumann series $S^{-1} = B_{\mathrm{fr}}^{-1} \sum_{k=0}^\infty T_0^k$ inverts $S$ with $\|S^{-1}\| \le A_{\mathrm{fr}}^{-1}$, and $B := A S^{-1}$ satisfies $A^* B = \mathrm{Id}_{H_J}$ and $\|Bh\|_{\ell^2}^2 = \langle S^{-1} h, h \rangle_{H_J} \le A_{\mathrm{fr}}^{-1}\|h\|_{H_J}^2$.
 Finally, for $h \in H_J$, set $(D_0 h)(\xi) := \frac{h(\xi)}{-2\pi i \xi} \in H_J$ (Hermitian since $\overline{-2\pi i \xi} = -2\pi i (-\xi)$) with $\|D_0 h\|_{H_J} \le \frac{1}{2\pi a}\|h\|_{H_J}$.
-Setting $R := B \circ D_0$ yields $L(R(h)) = h$ and $\|R\| \le \frac{1}{2\pi a \sqrt{A_{\mathrm{fr}}}} = M_R$.
+Setting $R := B \circ D_0$ yields $L(R(h)) = h$ and $\|R\| \le \frac{1}{2\pi a \sqrt{A_{\mathrm{fr}}}} = C_R$.
 \end{proof}
 
 \begin{lemma}[Quadratic remainder and Banach contraction in $H_J$]\label{lem:contraction}
@@ -734,9 +737,9 @@ Then $Q: \ell^2(\Z; \R) \to C(J) \cap H_J$ satisfies $Q(0) = 0$ and
 \qquad
 K_Q := 2\pi^2 b^2 \sqrt{2(b - a)}.
 \]
-With $A_{\mathrm{fr}} := D^-/2$, $M_R := \frac{1}{2\pi a \sqrt{D^-/2}}$,
+With $A_{\mathrm{fr}} := D^-/2$, $C_R := \frac{1}{2\pi a \sqrt{D^-/2}}$,
 \[
-\rho := \min\!\left(\frac{1}{4 K_Q M_R^2},\; \frac{1}{8 D^+ M_R}\right) > 0,
+\rho := \min\!\left(\frac{1}{4 K_Q C_R^2},\; \frac{1}{8 D^+ C_R}\right) > 0,
 \qquad
 C_0 := \max\!\left(1,\; \frac{2K_{\mathrm{fr}}}{D^-},\; \frac{K_{\mathrm{fr}}}{D^+},\; \frac{2\sqrt{2(b-a)}\, K_0}{\rho}\right),
 \]
@@ -751,8 +754,8 @@ By Cauchy--Schwarz, for $\xi \in J$ ($|\xi| \le b$),
 \sum_{n \in \Z} |q(2\pi \xi \alpha_n) - q(2\pi \xi \beta_n)| \le 2\pi^2 b^2 (\|\alpha\|_2 + \|\beta\|_2)\|\alpha - \beta\|_2,
 \]
 establishing uniform convergence on $J$, $Q(\alpha) \in C(J) \cap H_J$, $Q(0) = 0$, and the Lipschitz estimate.
-For our choice of $\rho$ and $C_0$, Lemma~\ref{lem:poisson} gives $\|F\|_{H_J} \le \rho/2$, and on $\overline{B}_{H_J}(0, \rho)$ we have $\|\mathcal{T}(y) - \mathcal{T}(z)\|_{H_J} \le K_Q (2 M_R \rho) M_R \|y - z\|_{H_J} \le \frac{1}{2}\|y - z\|_{H_J}$ and $\|\mathcal{T}(y)\|_{H_J} \le \rho$.
-Banach's fixed-point theorem yields a unique $y_* \in \overline{B}_{H_J}(0, \rho)$ with $\alpha := R(y_*)$ satisfying $\|\alpha\|_\infty \le \|\alpha\|_2 \le M_R \rho \le \frac{1}{8D^+}$ and $L(\alpha) + Q(\alpha) = -F$ in $H_J$.
+For our choice of $\rho$ and $C_0$, Lemma~\ref{lem:poisson} gives $\|F\|_{H_J} \le \rho/2$, and on $\overline{B}_{H_J}(0, \rho)$ we have $\|\mathcal{T}(y) - \mathcal{T}(z)\|_{H_J} \le K_Q (2 C_R \rho) C_R \|y - z\|_{H_J} \le \frac{1}{2}\|y - z\|_{H_J}$ and $\|\mathcal{T}(y)\|_{H_J} \le \rho$.
+Banach's fixed-point theorem yields a unique $y_* \in \overline{B}_{H_J}(0, \rho)$ with $\alpha := R(y_*)$ satisfying $\|\alpha\|_\infty \le \|\alpha\|_2 \le C_R \rho \le \frac{1}{8D^+}$ and $L(\alpha) + Q(\alpha) = -F$ in $H_J$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:1} and Corollary~\ref{cor:1.1}]
@@ -917,7 +920,7 @@ Figure~\ref{fig:thm2-phase} displays the exact spectral-gap phase diagram in the
   \draw[black!80] (-0.10, 2.60) -- (0.10, 2.60);
   \node[anchor=east, font=\scriptsize] at (-0.16, 2.60) {$\tfrac{1}{2}$};
   \draw[black!80] (-0.10, 5.20) -- (0.10, 5.20);
-  \node[anchor=east, font=\scriptsize] at (-0.26, 5.20) {$1$};
+  \node[anchor=east, font=\scriptsize] at (-0.22, 5.20) {$1$};
 
   \node[star, star points=5, star point ratio=2.1, fill=newGreen, draw=black, line width=0.7pt, inner sep=2.2pt] at (0.0, 5.20) {};
   \draw[->, line width=0.8pt, black] (0.72, 4.42) -- (0.20, 5.08);
@@ -960,27 +963,27 @@ Apply Lemma~\ref{lem:block-extraction} to obtain $L \ge L_{\min}(C)$ and $J_0 = 
 Pick $\lambda_0 \in \Lambda \cap [y + (\frac{C}{2} - \frac{1}{2})L,\; y + (\frac{C}{2} + \frac{1}{2})L)$ (nonempty by Lemma~\ref{lem:block-extraction}).
 Replacing $\Lambda$ by $\Lambda - \lambda_0$ preserves $D^-(\Lambda)$, $M$, and $\widehat{\delta_\Lambda}|_{(a, b)} = 0$, places $0 \in \Lambda$, and ensures
 \[
-J := [-C_1 L,\; C_1 L) \subset J_0 - \lambda_0,
+I_* := [-C_1 L,\; C_1 L) \subset J_0 - \lambda_0,
 \qquad C_1 := \frac{C}{2} - 1 \in \Z_{\ge 6},
 \]
-where every half-open subinterval $S = [s, s + L) \subset J$ satisfies $\#(\Lambda \cap S) \le (\alpha + \varepsilon) L$.
+where every half-open subinterval $S = [s, s + L) \subset I_*$ satisfies $\#(\Lambda \cap S) \le (\alpha + \varepsilon) L$.
 
-Partition $J \setminus [-\eta_0, \eta_0]$ into $2C_1$ pairwise disjoint blocks: $B_0^+ := (\eta_0, L)$, $B_0^- := [-L, -\eta_0)$, and $B_m := [mL, (m+1)L)$ for $1 \le m \le C_1 - 1$ and for $-C_1 \le m \le -2$.
-Put $\Lambda_J := (\Lambda \cap J) \setminus [-\eta_0, \eta_0]$ and $\Gamma_0 := \frac{1}{D}\Z$.
-Define an injective matching $\iota : \Lambda_J \hookrightarrow \Gamma_0 \setminus \{0\}$ block by block:
+Partition $I_* \setminus [-\eta_0, \eta_0]$ into $2C_1$ pairwise disjoint blocks: $B_0^+ := (\eta_0, L)$, $B_0^- := [-L, -\eta_0)$, and $B_m := [mL, (m+1)L)$ for $1 \le m \le C_1 - 1$ and for $-C_1 \le m \le -2$.
+Put $\Lambda_* := (\Lambda \cap I_*) \setminus [-\eta_0, \eta_0]$ and $\Gamma_0 := \frac{1}{D}\Z$.
+Define an injective matching $\iota : \Lambda_* \hookrightarrow \Gamma_0 \setminus \{0\}$ block by block:
 \begin{itemize}
 \item on $B_0^+$, enumerate $\Lambda \cap (\eta_0, L)$ as $\eta_0 < \lambda_1 < \dots < \lambda_{K_+} < L$ and set $\iota(\lambda_j) := j/D$ (since $K_+ \le (\alpha + \varepsilon) L$ and $D = \alpha + 2\varepsilon$, we have $K_+/D < L$, so $\iota(\Lambda \cap B_0^+) \subset (0, L)$);
 \item on $B_0^-$, enumerate $\Lambda \cap [-L, -\eta_0)$ as $-\eta_0 > \lambda_{-1} > \dots > \lambda_{-K_-} \ge -L$ and set $\iota(\lambda_{-j}) := -j/D \in (-L, 0)$;
 \item on each $B_m$ ($1 \le m \le C_1 - 1$ or $-C_1 \le m \le -2$), $\#(\Lambda \cap B_m) \le (\alpha + \varepsilon) L \le DL - 1 \le \#(\Gamma_0 \cap B_m)$ (since $L \ge 1/\varepsilon$), so choose any injection $\iota : \Lambda \cap B_m \hookrightarrow \Gamma_0 \cap B_m$.
 \end{itemize}
-Then $\iota$ maps injectively into $(\Gamma_0 \cap [-C_1 L, C_1 L)) \setminus \{0\}$, preserves signs ($\lambda \iota(\lambda) > 0$ with $|\iota(\lambda)| \ge 1/D > \eta_0$), and satisfies $|\lambda - \iota(\lambda)| \le L$ for all $\lambda \in \Lambda_J$.
+Then $\iota$ maps injectively into $(\Gamma_0 \cap [-C_1 L, C_1 L)) \setminus \{0\}$, preserves signs ($\lambda \iota(\lambda) > 0$ with $|\iota(\lambda)| \ge 1/D > \eta_0$), and satisfies $|\lambda - \iota(\lambda)| \le L$ for all $\lambda \in \Lambda_*$.
 
 Define the finite sine-quotient
 \[
-\widetilde{F}(z) := \frac{\sin(\pi D z)}{\pi D z} \cdot \prod_{\lambda \in \Lambda_J} \frac{z - \lambda}{z - \iota(\lambda)}.
+\widetilde{F}(z) := \frac{\sin(\pi D z)}{\pi D z} \cdot \prod_{\lambda \in \Lambda_*} \frac{z - \lambda}{z - \iota(\lambda)}.
 \]
-Since $\Lambda_J$ is finite and every pole $\iota(\lambda) \in \Gamma_0 \setminus \{0\}$ cancels a simple zero of $\sin(\pi D z)$, $\widetilde{F}$ is entire of exponential type $\pi D$ with $|\widetilde{F}(x)| = O(1/|x|)$ on $\R$; hence $\widetilde{F} \in L^2(\R)$ and $\supp(\widehat{\widetilde{F}}) \subseteq [-D/2, D/2]$ by the Paley--Wiener theorem.
-Moreover, $\widetilde{F}(x) > 0$ for all $x \in [-\eta_0, \eta_0]$ (since $\pi D \eta_0 \le \pi/4$ and each factor $(x - \lambda)/(x - \iota(\lambda))$ is positive by sign preservation), while $\widetilde{F}(\lambda) = 0$ for every $\lambda \in \Lambda_J$.
+Since $\Lambda_*$ is finite and every pole $\iota(\lambda) \in \Gamma_0 \setminus \{0\}$ cancels a simple zero of $\sin(\pi D z)$, $\widetilde{F}$ is entire of exponential type $\pi D$ with $|\widetilde{F}(x)| = O(1/|x|)$ on $\R$; hence $\widetilde{F} \in L^2(\R)$ and $\supp(\widehat{\widetilde{F}}) \subseteq [-D/2, D/2]$ by the Paley--Wiener theorem.
+Moreover, $\widetilde{F}(x) > 0$ for all $x \in [-\eta_0, \eta_0]$ (since $\pi D \eta_0 \le \pi/4$ and each factor $(x - \lambda)/(x - \iota(\lambda))$ is positive by sign preservation), while $\widetilde{F}(\lambda) = 0$ for every $\lambda \in \Lambda_*$.
 As verified by elementary product bounds in Appendix~\ref{app:block-sine}, there exist constants $\kappa_0 > 0$, $A_1 \ge 0$, and $A_2 > 0$ depending only on $M, \alpha, \varepsilon, c$ (independent of $C$ and $L$) such that
 \begin{align}
 \widetilde{F}(0) &\ge \kappa_0^{4M} \exp\bigl(-A_1 L - 2(\alpha + \varepsilon) L \log C_1\bigr), \label{eq:Ftilde-lower} \\
@@ -989,7 +992,7 @@ As verified by elementary product bounds in Appendix~\ref{app:block-sine}, there
 
 To crush the exterior tail $|x| \ge C_1 L$ exponentially in $C_1 L$, observe that $C_1 \ge 6$ and $L \ge 1/\varepsilon$ imply $\frac{\pi\varepsilon}{e} C_1 L \ge \frac{6\pi}{e} > 6$, so the unique even integer $K$ with $\frac{\pi\varepsilon}{e} C_1 L - 2 < K \le \frac{\pi\varepsilon}{e} C_1 L$ satisfies $K \ge 4$.
 Set $\psi(x) := \bigl(\frac{\sin(\frac{\pi\varepsilon}{K} x)}{\frac{\pi\varepsilon}{K} x}\bigr)^K$.
-Then $\psi \ge 0$, $\psi(0) = 1$, $\supp(\widehat{\psi}) = [-\varepsilon/2, \varepsilon/2]$, and for $|x| \ge C_1 L$,
+Then $\psi \ge 0$, $\psi(0) = 1$, $\supp(\widehat{\psi}) = [-\varepsilon/2, \varepsilon/2]$, and for $|x| \ge C_1 L$ (using $\frac{K}{\pi\varepsilon C_1 L} \le e^{-1}$, $K > \frac{\pi\varepsilon}{e} C_1 L - 2$, and $K \ge 4$),
 \[
 |\psi(x)| \le \left(\frac{K}{\pi\varepsilon C_1 L}\right)^K \left(\frac{C_1 L}{|x|}\right)^K
 \le e^{2 - \frac{\pi\varepsilon}{e} C_1 L} \left(\frac{C_1 L}{|x|}\right)^2.
@@ -1003,11 +1006,11 @@ Because $\widetilde{F}\psi \in L^1(\R) \cap L^2(\R)$ has $\supp(\widehat{\wideti
 Hence $g \in \Sc(\R)$ and $\varphi(\xi) := \widehat{g}(-\xi)$ belongs to $C_c^\infty(\R)$ with support in $[c - \frac{D}{2} - \frac{3}{2}\varepsilon, c + \frac{D}{2} + \frac{3}{2}\varepsilon] \subset (a, b)$, and satisfies $\widehat{\varphi} = g$.
 
 Since $\widehat{\delta_\Lambda} = 0$ on $(a, b)$, we have $0 = \langle \widehat{\delta_\Lambda}, \varphi \rangle = \sum_{\lambda \in \Lambda} g(\lambda)$.
-On $\Lambda \cap [-\eta_0, \eta_0]$, every term has $\widetilde{F}(\lambda) > 0$, $\psi(\lambda) \ge 0$, $\chi(\lambda) \ge 0$, and $\Re(e^{-2\pi i c \lambda}) = \cos(2\pi c \lambda) \ge \cos(\pi/4) > 0$, while $\lambda = 0 \in \Lambda$ contributes $\widetilde{F}(0)$; on $\Lambda_J$, $g(\lambda) = 0$.
-On $\Lambda \setminus J$ ($|\lambda| \ge C_1 L$), partitioning $[C_1 L, \infty)$ and $(-\infty, -C_1 L]$ into unit intervals gives $\sum_{|\lambda| \ge C_1 L} (C_1 L / |\lambda|)^2 \le 4 M C_1 L$.
+On $\Lambda \cap [-\eta_0, \eta_0]$, every term has $\widetilde{F}(\lambda) > 0$, $\psi(\lambda) \ge 0$, $\chi(\lambda) \ge 0$, and $\Re(e^{-2\pi i c \lambda}) = \cos(2\pi c \lambda) \ge \cos(\pi/4) > 0$, while $\lambda = 0 \in \Lambda$ contributes $\widetilde{F}(0)$; on $\Lambda_*$, $g(\lambda) = 0$.
+On $\Lambda \setminus I_*$ ($|\lambda| \ge C_1 L$), partitioning $[C_1 L, \infty)$ and $(-\infty, -C_1 L]$ into unit intervals (with $\sum_{m=0}^\infty \bigl(\frac{C_1 L}{C_1 L + m}\bigr)^2 \le 1 + \int_0^\infty \bigl(\frac{C_1 L}{C_1 L + u}\bigr)^2 du = 1 + C_1 L \le 2 C_1 L$ on each half-line) gives $\sum_{|\lambda| \ge C_1 L} (C_1 L / |\lambda|)^2 \le 4 M C_1 L$.
 Combining this with~\eqref{eq:Ftilde-lower} and~\eqref{eq:Ftilde-upper} gives
 \[
-\frac{\sum_{\lambda \in \Lambda \setminus J} |g(\lambda)|}{\widetilde{F}(0)}
+\frac{\sum_{\lambda \in \Lambda \setminus I_*} |g(\lambda)|}{\widetilde{F}(0)}
 \le \frac{16 M e^2 C_1 L}{\kappa_0^{4M}}
 \exp\!\Bigl(\Bigl[A_1 + A_2 + 2(\alpha + \varepsilon)\log\bigl(C_1(2C_1 + 1)\bigr) - \frac{\pi\varepsilon}{e} C_1\Bigr] L\Bigr).
 \]
@@ -1076,10 +1079,10 @@ By Landau's necessary density theorem~\cite{Lan67}, this requires $D^-(\Lambda_0
 \end{proposition}
 
 \begin{proof}
-For~(1), every $g \in L^2(J)$ decomposes uniquely as $g = g_1 + i g_2$ with $g_1, g_2 \in L^2_{\mathrm{Herm}}(J)$; because $\langle g_1, g_2 \rangle_{L^2(J)} \in \R$, the components $g_1$ and $i g_2$ are orthogonal in the real inner product $\Re\langle\cdot, \cdot\rangle_{L^2(J)}$, giving $\|g\|_2^2 = \|g_1\|_2^2 + \|i g_2\|_2^2 = \|g_1\|_2^2 + \|g_2\|_2^2$, and since $A g_1, A g_2 \in \ell^2(\Z; \R)$, also $\|Ag\|_2^2 = \|Ag_1\|_2^2 + \|Ag_2\|_2^2$.
+For~(1), since $\Lambda_0$ is uniformly discrete, $A : L^2(J) \to \ell^2(\Z)$ is bounded (so surjectivity of $A^*$ is equivalent to boundedness below of $A$). Every $g \in L^2(J)$ decomposes uniquely as $g = g_1 + i g_2$ with $g_1, g_2 \in L^2_{\mathrm{Herm}}(J)$; because $\langle g_1, g_2 \rangle_{L^2(J)} \in \R$, the components $g_1$ and $i g_2$ are orthogonal in the real inner product $\Re\langle\cdot, \cdot\rangle_{L^2(J)}$, giving $\|g\|_2^2 = \|g_1\|_2^2 + \|i g_2\|_2^2 = \|g_1\|_2^2 + \|g_2\|_2^2$, and since $A g_1, A g_2 \in \ell^2(\Z; \R)$, also $\|Ag\|_2^2 = \|Ag_1\|_2^2 + \|Ag_2\|_2^2$.
 Hence $A$ is bounded below on $L^2_{\mathrm{Herm}}(J)$ (equivalently $A^*$ is surjective) if and only if $\Lambda_0$ is a sampling set for $PW_J$, which forces $D^-(\Lambda_0) \ge |J| = 2(b-a)$ by~\cite{Lan67}.
 
-For~(2), pick $\delta \in (0, \xi_*)$ with $[\xi_* - \delta, \xi_* + \delta] \subset (a, b)$ and a nonzero real-valued $\widehat{\psi} \in \Sc(\R)$ with $\psi \in C_c^\infty((-\delta, \delta))$.
+For~(2), pick $\delta \in (0, \xi_*)$ with $[\xi_* - \delta, \xi_* + \delta] \subset (a, b)$ and a nonzero real even $\psi \in C_c^\infty((-\delta, \delta))$ (so $\widehat{\psi} \in \Sc(\R)$ is real-valued).
 For all $j$ large enough that $L_j \ge 1$, on the $j$-th density-$D$ plateau $[c_j - L_j/2, c_j + L_j/2]$ (where $\Lambda_0$ agrees with $\frac{1}{D}\Z + \tau_j$), define
 \[
 f_j(x) := \sin\bigl(\pi k D(x - \tau_j)\bigr)\,\widehat{\psi}\!\left(\frac{x - c_j}{\sqrt{L_j}}\right) \in PW_J.
@@ -1097,7 +1100,7 @@ Since $\int_{\R} |f(x)| e^{\delta|x|}\,dx < \infty$, the Fourier transform $\wid
 We next show $\supp(\widehat{\delta_\Lambda}) \subseteq Z(\widehat{f})$ directly without invoking Wiener's Tauberian theorem (note that $\supp(\widehat{\delta_\Lambda}) \setminus \{0\} \subseteq Z(\widehat{f})$ is already a special case of~\cite[Theorem~2.1]{KL21}).
 For any $\psi \in C_c^\infty(\R)$, put $\varphi := \widehat{f} \cdot \psi \in C_c^\infty(\R)$.
 By Fubini's theorem, $\widehat{\varphi}(\lambda) = \int_{\R} f(x)\widehat{\psi}(x + \lambda)\,dx = \int_{\R} f(u - \lambda)\widehat{\psi}(u)\,du$.
-Since $\widehat{\psi} \in \Sc(\R)$ and $M(\Lambda) = M < \infty$, we have $\sup_x \sum_{\lambda \in \Lambda} |\widehat{\psi}(x + \lambda)| \le C(\psi, M) < \infty$; substituting $x = u - \lambda$ and applying Tonelli's theorem gives $\sum_{\lambda \in \Lambda} \int_{\R} |f(u - \lambda)|\,|\widehat{\psi}(u)|\,du = \int_{\R} |f(x)| \sum_{\lambda \in \Lambda} |\widehat{\psi}(x + \lambda)|\,dx \le C(\psi, M)\|f\|_1 < \infty$.
+Since $\widehat{\psi} \in \Sc(\R)$ and $M(\Lambda) = M < \infty$, by~\eqref{eq:centered-tail} we have $\sup_x \sum_{\lambda \in \Lambda} |\widehat{\psi}(x + \lambda)| \le C(\psi, M) < \infty$; substituting $x = u - \lambda$ and applying Tonelli's theorem gives $\sum_{\lambda \in \Lambda} \int_{\R} |f(u - \lambda)|\,|\widehat{\psi}(u)|\,du = \int_{\R} |f(x)| \sum_{\lambda \in \Lambda} |\widehat{\psi}(x + \lambda)|\,dx \le C(\psi, M)\|f\|_1 < \infty$.
 Fubini--Tonelli therefore yields
 \[
 \langle \widehat{\delta_\Lambda}, \widehat{f} \cdot \psi \rangle
@@ -1113,7 +1116,7 @@ Then $\supp(\widehat{\delta_\Lambda}) \cap (-\eta, \eta) \subseteq \{0\}$, and L
 
 \begin{proof}[Proof of Theorem~\ref{thm:3}(2)]
 Fix $p \in (0, 1)$, $0 < D^- < D^+ < \infty$, and $[a, b] \subset (0, D^-/2)$, and take $\Lambda$ from Theorem~\ref{thm:1} with $\widehat{\delta_\Lambda}|_{(-b,-a)\cup(a,b)} = 0$.
-Put $s := 1/p > 1$, choose $A = A(p, b - a) > 0$ small enough that $R := \sum_{j=1}^\infty r_j < \frac{b-a}{4}$ where $r_j := A j^{-s}$, and define the infinite sinc product
+Put $s := 1/p > 1$, set $r_j := A j^{-s}$ ($j \ge 1$) with $A = A(p, b - a) > 0$ small enough that $R := \sum_{j=1}^\infty r_j < \frac{b-a}{4}$, and define the infinite sinc product (with the convention $\frac{\sin 0}{0} := 1$)
 \[
 h(x) := \prod_{j=1}^\infty \frac{\sin(2\pi r_j x)}{2\pi r_j x},
 \qquad
@@ -1125,10 +1128,10 @@ Each factor has modulus at most~$1$, and for any $x \in \R$, setting $N := \lflo
 \qquad
 |f(x)| \le 4\exp\bigl(-c |x|^p\bigr) \quad \bigl(c := (\log 2)(\pi A)^p > 0\bigr).
 \]
-In particular, since $\sum_{j=1}^\infty r_j^2 < \infty$ (as $s = 1/p > 1$) and $1 - \frac{\sin t}{t} = O(t^2)$ (with $\frac{\sin 0}{0} := 1$), the partial products $h_m(x) := \prod_{j=1}^m \frac{\sin(2\pi r_j x)}{2\pi r_j x}$ converge uniformly on compact subsets of $\R$ to $h$, so $h$ is continuous on $\R$ and $h \in L^1(\R)$ decays faster than every polynomial.
+In particular, since $\sum_{j=1}^\infty r_j^2 < \infty$ (as $s = 1/p > 1$) and $1 - \frac{\sin t}{t} = O(t^2)$, the partial products $h_m(x) := \prod_{j=1}^m \frac{\sin(2\pi r_j x)}{2\pi r_j x}$ converge uniformly on compact subsets of $\R$ to $h$, so $h$ is continuous on $\R$ and $h \in L^1(\R)$ decays faster than every polynomial.
 For every $m \ge 2$, the convolution $\mu_m := u_1 * \dots * u_m$ of compactly supported $L^2$ probability densities $u_j := \frac{1}{2r_j}\one_{[-r_j, r_j]}$ is continuous with $\supp(\mu_m) \subseteq [-R, R]$ and satisfies $\widehat{\mu_m} = h_m$, where $h_m \in L^1(\R)$ converges pointwise to $h$ and is uniformly dominated by $|h_m(x)| \le \min(1, (2\pi r_1 |x|)^{-1})\min(1, (2\pi r_2 |x|)^{-1}) \in L^1(\R)$.
 By pointwise Fourier inversion and Dominated Convergence, $\mu_m(\xi) = \int_{\R} h_m(x) e^{2\pi i x \xi}\,dx$ converges uniformly on $\R$ to $g_0(\xi) := \int_{\R} h(x) e^{2\pi i x \xi}\,dx$, so $g_0(\xi) = 0$ for every $|\xi| > R$.
-Because $x^k h(x) \in L^1(\R)$ for all $k \ge 0$ and $h$ is even and continuous, $\widehat{h} = g_0 \in C_c^\infty(\R)$ with $\supp(g_0) \subseteq [-R, R]$, so Fourier inversion $h(x) = \int_{\R} g_0(\xi) e^{2\pi i x \xi}\,d\xi$ holds pointwise everywhere and $h \in \Sc(\R)$.
+Because $x^k h(x) \in L^1(\R)$ for all $k \ge 0$ and $h$ is even and continuous, $\widehat{h} = g_0 \in C_c^\infty(\R)$ with $\supp(g_0) \subseteq [-R, R]$, so Fourier inversion $h(x) = \int_{\R} g_0(\xi) e^{2\pi i x \xi}\,d\xi$ holds pointwise everywhere and $h \in \Sc(\R)$ (since $g_0 \in C_c^\infty(\R) \subset \Sc(\R)$).
 Thus $f \in \Sc(\R)$ is real, even, nonzero ($f(0) = 2$), and satisfies $\supp(\widehat{f}) \subseteq \pm[\frac{a+b}{2} - R, \frac{a+b}{2} + R] \subset (-b, -a) \cup (a, b)$, whence $\sum_{\lambda \in \Lambda} f(x - \lambda) = 0$ everywhere with the convergence properties of~\eqref{eq:centered-tail}.
 \end{proof}
 
@@ -1194,7 +1197,7 @@ We first verify Theorem~\ref{thm:4}(1) for the product set $\Lambda_{\mathrm{pro
 
     \fill[black!8] (2.02, 1.7148) -- (3.40, 1.6432) -- (2.92, 2.7266) -- (2.47, 2.9269) -- cycle;
     \draw[inkSlate, line width=1.0pt, dotted] (2.02, 1.7148) -- (3.40, 1.6432) -- (2.92, 2.7266) -- (2.47, 2.9269) -- cycle;
-    \node[font=\tiny\bfseries, text=inkSlate, fill=white, inner sep=1pt] at (2.70, 2.24) {no parallelogram};
+    \node[font=\tiny\bfseries, text=inkSlate, fill=white, inner sep=1pt] at (2.70, 2.30) {no parallelogram};
 
     \foreach \bx/\by/\dx/\dy in {
       1.02/1.45/0.14/0.3708, 1.56/1.45/0.16/0.3373, 2.24/1.45/-0.22/0.2648, 3.16/1.45/0.24/0.1932, 4.22/1.45/-0.24/0.1506, 5.44/1.45/0.24/0.1638,
@@ -1207,15 +1210,15 @@ We first verify Theorem~\ref{thm:4}(1) for the product set $\Lambda_{\mathrm{pro
       \fill[failRed!85!black] (\bx+\dx, \by+\dy) circle (1.95pt);
     }
 
-    \draw[black!35, fill=white, rounded corners=2pt, line width=0.5pt] (3.04, 4.18) rectangle (6.86, 5.06);
-    \draw[shiftBlue, densely dashed, line width=1.0pt] (3.20, 4.88) -- (3.72, 4.88);
-    \node[anchor=west, font=\tiny, inner sep=0pt] at (3.82, 4.88) {Sidon seed $\beta_n^{(2)} e_2$ (Step~2)};
-    \draw[black!85, line width=1.0pt] (3.20, 4.62) -- (3.72, 4.62);
-    \node[anchor=west, font=\tiny, inner sep=0pt] at (3.82, 4.62) {Banach shift $\alpha_n e_1$ (Step~3)};
-    \draw[black!45, fill=white] (3.28, 4.36) circle (1.35pt);
-    \draw[->, black!65, line width=0.6pt] (3.36, 4.36) -- (3.60, 4.36);
-    \fill[failRed!85!black] (3.68, 4.36) circle (1.75pt);
-    \node[anchor=west, font=\tiny, inner sep=0pt] at (3.82, 4.36) {base $\mu_n \to$ final $\Lambda$};
+    \draw[black!35, fill=white, rounded corners=2pt, line width=0.5pt] (3.04, 4.24) rectangle (6.86, 5.06);
+    \draw[shiftBlue, densely dashed, line width=1.0pt] (3.20, 4.90) -- (3.72, 4.90);
+    \node[anchor=west, font=\tiny, inner sep=0pt] at (3.82, 4.90) {Sidon seed $\beta_n^{(2)} e_2$ (Step~2)};
+    \draw[black!85, line width=1.0pt] (3.20, 4.66) -- (3.72, 4.66);
+    \node[anchor=west, font=\tiny, inner sep=0pt] at (3.82, 4.66) {Banach shift $\alpha_n e_1$ (Step~3)};
+    \draw[black!45, fill=white] (3.28, 4.42) circle (1.35pt);
+    \draw[->, black!65, line width=0.6pt] (3.36, 4.42) -- (3.60, 4.42);
+    \fill[failRed!85!black] (3.68, 4.42) circle (1.75pt);
+    \node[anchor=west, font=\tiny, inner sep=0pt] at (3.82, 4.42) {base $\mu_n \to$ final $\Lambda$};
 
     \node[font=\scriptsize, text=black!82] at (3.48, 0.30) {All $x_2$-coordinates Sidon-distinct; $\#(\Lambda \cap \{x_2 = c\}) \le 1$};
   \end{scope}
@@ -1226,8 +1229,8 @@ We first verify Theorem~\ref{thm:4}(1) for the product set $\Lambda_{\mathrm{pro
 \end{figure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:4}(1)]
-Uniform discreteness, relative density, the tensor identity $\widehat{\delta_{\Lambda_{\mathrm{prod}}}} = \widehat{\delta_{\Lambda_1}} \otimes \delta_{\Z^{d-1}} = 0$ on $((-b_1, -a_1) \cup (a_1, b_1)) \times \R^{d-1}$, and the cube density spectra $\ABeur^{\mathrm{cube}}(\Lambda_{\mathrm{prod}}) = [D^-, D^+]$, $\Asym^{\mathrm{cube}}(\Lambda_{\mathrm{prod}}) = [d_-, d_+]$ follow immediately from Theorem~\ref{thm:1} (and non-existence of nonzero-level tilings when $D^- < D^+$ follows from~\cite[Theorem~1.1 and Section~1.1]{KL21}, as the Fubini argument of Corollary~\ref{cor:1.2} carries over verbatim to cubes in $\R^d$).
-Both the sliding and centered Euclidean-ball density spectra $\ABeur^{\mathrm{ball}}(\Lambda_{\mathrm{prod}}) = [D^-, D^+]$ and $\Asym^{\mathrm{ball}}(\Lambda_{\mathrm{prod}}) = [d_-, d_+]$ are verified in Appendix~\ref{app:ball-slabs}.
+Uniform discreteness, relative density, the tensor identity $\widehat{\delta_{\Lambda_{\mathrm{prod}}}} = \widehat{\delta_{\Lambda_1}} \otimes \delta_{\Z^{d-1}} = 0$ on $((-b_1, -a_1) \cup (a_1, b_1)) \times \R^{d-1}$ (using Poisson summation $\widehat{\delta_{\Z^{d-1}}} = \delta_{\Z^{d-1}}$), and the cube density spectra $\ABeur^{\mathrm{cube}}(\Lambda_{\mathrm{prod}}) = [D^-, D^+]$, $\Asym^{\mathrm{cube}}(\Lambda_{\mathrm{prod}}) = [d_-, d_+]$ follow immediately from Theorem~\ref{thm:1} (and non-existence of nonzero-level tilings when $D^- < D^+$ follows from~\cite[Theorem~1.1 and Section~1.1]{KL21}, as the Fubini argument of Corollary~\ref{cor:1.2} carries over verbatim to cubes in $\R^d$).
+The sliding and centered Euclidean-ball density spectra $\ABeur^{\mathrm{ball}}(\Lambda_{\mathrm{prod}}) = [D^-, D^+]$ and $\Asym^{\mathrm{ball}}(\Lambda_{\mathrm{prod}}) = [d_-, d_+]$ follow from Appendix~\ref{app:ball-slabs}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:4}(2)]
@@ -1235,16 +1238,16 @@ We proceed in four steps.
 
 \emph{Step 1 (Base gaps and tensor-product Wirtinger--Bernstein frame).}
 Fix $\delta_1 := \frac{1}{2}\min\bigl(\frac{1}{4D^+},\; \frac{1}{4}(\frac{1}{2b_1} - \frac{1}{D^-})\bigr) > 0$.
-Replacing $\frac{1}{8D^+ M_R}$ by $\frac{\delta_1}{M_R}$ in Lemma~\ref{lem:contraction} (and taking $C_0$ correspondingly larger) yields $\Lambda_1 = \{\lambda_{n_1}^{(1)}\}$ from Theorem~\ref{thm:1} with 1D perturbation $\|\alpha^{(1)}\|_\infty \le \delta_1$, so consecutive gaps of $\Lambda_1$ lie in $[g_{\min}, g_{\max}] := [\frac{1}{D^+} - 2\delta_1,\; \frac{1}{D^-} + 2\delta_1]$ with $g_{\min} \ge \frac{1}{2D^+}$ and $2b_1 g_{\max} < 1$.
+Replacing $\frac{1}{8D^+ C_R}$ by $\frac{\delta_1}{C_R}$ in Lemma~\ref{lem:contraction} (and taking $C_0$ correspondingly larger) yields $\Lambda_1 = \{\lambda_{n_1}^{(1)}\}$ from Theorem~\ref{thm:1} with 1D perturbation $\|\alpha^{(1)}\|_\infty \le \delta_1$, so consecutive gaps of $\Lambda_1$ lie in $[g_{\min}, g_{\max}] := [\frac{1}{D^+} - 2\delta_1,\; \frac{1}{D^-} + 2\delta_1]$ with $g_{\min} \ge \frac{1}{2D^+}$ and $2b_1 g_{\max} < 1$.
 Put $\mu_n := (\lambda_{n_1}^{(1)}, n_2, \dots, n_d)$ for $n = (n_1, \dots, n_d) \in \Z^d$, $\Omega := [-b_1, b_1] \times [-1/4, 1/4]^{d-1}$, $H_\Omega := L^2_{\mathrm{Herm}}(\Omega)$, and $H_Q := L^2_{\mathrm{Herm}}(Q_{\mathrm{axis}}^*)$, and define the sampling operator $A_d : H_Q \to \ell^2(\Z^d; \R)$ by $(A_d G)_n := \int_{Q_{\mathrm{axis}}^*} G(\xi) e^{2\pi i \mu_n \cdot \xi}\,d\xi$.
 
 Take first $G \in C_c^\infty(\Omega^\circ) \cap H_\Omega$ (dense in $H_\Omega$) and $h(x) := \int_\Omega G(\xi) e^{2\pi i x \cdot \xi}\,d\xi \in \Sc(\R^d; \R)$.
-For each fixed $x' = (x_1, \dots, x_{d-1}) \in \R^{d-1}$, apply Lemma~\ref{lem:frame}(2) in coordinate $x_d$ (gaps~$1$, band $[-1/4, 1/4]$, constants $1/4$ and $9/4$) and integrate over $x' \in \R^{d-1}$ by Tonelli's theorem to obtain $\frac{1}{4}\|h\|_{L^2(\R^d)}^2 \le \sum_{n_d \in \Z} \int_{\R^{d-1}} |h(x', n_d)|^2\,dx' \le \frac{9}{4}\|h\|_{L^2(\R^d)}^2$.
-By Fubini's theorem, for every fixed $n_d \in \Z$ the real-valued slice $x' \mapsto h(x', n_d)$ has $(d-1)$-dimensional Fourier transform in $H_{\Omega'}$ ($\Omega' := [-b_1, b_1] \times [-1/4, 1/4]^{d-2}$).
-Inducting down to coordinate~$1$ (where Lemma~\ref{lem:frame}(2) gives constants $c_1 := (1 - 2b_1 g_{\max})^2 / g_{\max} > 0$ and $C_1 := (1 + 2b_1 g_{\max})^2 / g_{\min}$), applying Plancherel's theorem, and extending by continuity to all $G \in H_\Omega$ (and restricting to $H_Q \subseteq H_\Omega$) yield
+For each fixed $\tilde{x} = (x_1, \dots, x_{d-1}) \in \R^{d-1}$, apply Lemma~\ref{lem:frame}(2) in coordinate $x_d$ (gaps~$1$, band $[-1/4, 1/4]$, constants $1/4$ and $9/4$) and integrate over $\tilde{x} \in \R^{d-1}$ by Tonelli's theorem to obtain $\frac{1}{4}\|h\|_{L^2(\R^d)}^2 \le \sum_{n_d \in \Z} \int_{\R^{d-1}} |h(\tilde{x}, n_d)|^2\,d\tilde{x} \le \frac{9}{4}\|h\|_{L^2(\R^d)}^2$.
+By Fubini's theorem, for every fixed $n_d \in \Z$ the real-valued slice $\tilde{x} \mapsto h(\tilde{x}, n_d)$ has $(d-1)$-dimensional Fourier transform in $H_{\Omega'}$ ($\Omega' := [-b_1, b_1] \times [-1/4, 1/4]^{d-2}$).
+Inducting down to coordinate~$1$ (where Lemma~\ref{lem:frame}(2), applied with effective density bounds $g_{\max}^{-1}$ and $g_{\min}^{-1}$, gives constants $c_{\mathrm{1D}} := (1 - 2b_1 g_{\max})^2 / g_{\max} > 0$ and $C_{\mathrm{1D}} := (1 + 2b_1 g_{\max})^2 / g_{\min}$), applying Plancherel's theorem, and extending by continuity to all $G \in H_\Omega$ (and restricting to $H_Q \subseteq H_\Omega$) yield
 \[
 c_{\mathrm{tot}} \|G\|_{H_\Omega}^2 \;\le\; \sum_{n \in \Z^d} |h(\mu_n)|^2 \;\le\; C_{\mathrm{tot}} \|G\|_{H_\Omega}^2,
-\qquad c_{\mathrm{tot}} := c_1 4^{-(d-1)}, \quad C_{\mathrm{tot}} := C_1 (9/4)^{d-1}.
+\qquad c_{\mathrm{tot}} := c_{\mathrm{1D}} 4^{-(d-1)}, \quad C_{\mathrm{tot}} := C_{\mathrm{1D}} (9/4)^{d-1}.
 \]
 In particular, $\|A_d^*\| = \|A_d\| \le \sqrt{C_{\mathrm{tot}}}$, and by the Neumann-series argument of Lemma~\ref{lem:frame}(3), the operator $L_d(\alpha)(\xi) := (-2\pi i \xi_1 (A_d^*\alpha)(\xi))|_{Q_{\mathrm{axis}}^*}$ admits a bounded right inverse $R_d : H_Q \to \ell^2(\Z^d; \R)$ with $\|R_d\| \le \frac{1}{2\pi a_1 \sqrt{c_{\mathrm{tot}}}}$.
 
@@ -1252,16 +1255,17 @@ In particular, $\|A_d^*\| = \|A_d\| \le \sqrt{C_{\mathrm{tot}}}$, and by the Neu
 Enumerate $\Z^d = \{n^{(1)}, n^{(2)}, \dots\}$.
 Given $\varepsilon_0 > 0$ (fixed in Step~3), inductively choose $\beta_{n^{(k)}}^{(2)} \in (0, \varepsilon_0 2^{-k})$ so that $y_k := n_2^{(k)} + \beta_{n^{(k)}}^{(2)}$ avoids the finite set
 \[
-E_k := \{y_i : i < k\} \cup \{y_i + y_j - y_\ell : i, j, \ell < k\} \cup \{(y_i + y_j)/2 : i, j < k\}.
+\mathcal{E}_k := \{y_i : i < k\} \cup \{y_i + y_j - y_\ell : i, j, \ell < k\} \cup \{(y_i + y_j)/2 : i, j < k\}.
 \]
-Then $\|\beta^{(2)}\|_2 \le \varepsilon_0/\sqrt{3} < \varepsilon_0$, all $y_k$ are pairwise distinct, and $y_a + y_d = y_b + y_c$ forces $\{a, d\} = \{b, c\}$ (otherwise, after cancelling any common index via pairwise distinctness so $\{a, d\} \cap \{b, c\} = \emptyset$, the maximum index $k := \max(a, b, c, d)$ occurs on only one side and satisfies $y_k \in E_k$).
+Then $\|\beta^{(2)}\|_2 \le \varepsilon_0/\sqrt{3} < \varepsilon_0$, all $y_k$ are pairwise distinct, and $y_a + y_d = y_b + y_c$ forces $\{a, d\} = \{b, c\}$ (otherwise, after cancelling any common index via pairwise distinctness so $\{a, d\} \cap \{b, c\} = \emptyset$, the maximum index $k := \max(a, b, c, d)$ occurs on only one side and satisfies $y_k \in \mathcal{E}_k$).
 
 \emph{Step 3 (Coordinate-$1$ Banach contraction).}
 Put $\lambda_n := \mu_n + \alpha_n e_1 + \beta_n^{(2)} e_2$ and $\Lambda := \{\lambda_n : n \in \Z^d\}$, and decompose
-\[
+\begin{align*}
 e^{-2\pi i(\xi_1\alpha_n + \xi_2\beta_n^{(2)})} - 1
-= -2\pi i \xi_1 \alpha_n + (e^{-2\pi i \xi_2 \beta_n^{(2)}} - 1) + q(2\pi \xi_1 \alpha_n) + (e^{-2\pi i \xi_1 \alpha_n} - 1)(e^{-2\pi i \xi_2 \beta_n^{(2)}} - 1).
-\]
+&= -2\pi i \xi_1 \alpha_n + \bigl(e^{-2\pi i \xi_2 \beta_n^{(2)}} - 1\bigr) \\
+&\quad + q(2\pi \xi_1 \alpha_n) + \bigl(e^{-2\pi i \xi_1 \alpha_n} - 1\bigr)\bigl(e^{-2\pi i \xi_2 \beta_n^{(2)}} - 1\bigr).
+\end{align*}
 Define
 \begin{align*}
 G_\beta(\xi) &:= \sum_{n \in \Z^d} \bigl(e^{-2\pi i \xi_2 \beta_n^{(2)}} - 1\bigr) e^{-2\pi i \xi \cdot \mu_n} \in H_Q, \\
@@ -1274,21 +1278,21 @@ Writing $e^{-2\pi i \xi_2 \beta_n^{(2)}} - 1 = -2\pi i \xi_2 \beta_n^{(2)} + q(2
 \end{align*}
 Choose $r_d > 0$ small enough that $r_d \|R_d\| < \frac{1}{8}\min(g_{\min}, 1)$ and $2\sqrt{|Q_{\mathrm{axis}}^*|}(2\pi b_1)^2 r_d \|R_d\|^2 < \frac{1}{4}$, and then choose $\varepsilon_0 > 0$ small enough that $\varepsilon_0 < \frac{1}{8}\min(g_{\min}, 1)$, $\sqrt{|Q_{\mathrm{axis}}^*|}\pi^2 b_1 \|R_d\| \varepsilon_0 < \frac{1}{4}$, and $\|G_\beta\|_{H_Q} \le r_d/2$.
 Then $\mathcal{T}_d(y) := -G_\beta - Q_d(R_d(y); \beta)$ is a $\frac{1}{2}$-contraction on $\overline{B}_{H_Q}(0, r_d)$.
-Its fixed point $y_*$ gives $\alpha := R_d(y_*) \in \ell^2(\Z^d; \R)$ with $\|\alpha\|_\infty + \|\beta^{(2)}\|_\infty < \frac{1}{4}\min(g_{\min}, 1)$ and $L_d(\alpha) + G_\beta + Q_d(\alpha; \beta) = 0$ in $H_Q$.
+Its fixed point $y_*$ gives $\alpha := R_d(y_*) \in \ell^2(\Z^d; \R)$ with $\|\alpha\|_\infty + \|\beta^{(2)}\|_\infty < \frac{1}{4}\min(g_{\min}, 1)$ and $L_d(\alpha) + G_\beta + Q_d(\alpha; \beta) = 0$.
 
 \emph{Step 4 (Verification).}
 Fix $\varphi \in C_c^\infty(Q_{\mathrm{axis}}^*)$.
 Since $\widehat{\varphi} \in \Sc(\R^d)$, the Mean Value Theorem gives $|\widehat{\varphi}(\mu_n + \alpha_n e_1 + \beta_n^{(2)} e_2) - \widehat{\varphi}(\mu_n)| = O((1 + |n|)^{-(d+1)})$, so the series $\sum_{n \in \Z^d} (\widehat{\varphi}(\mu_n + \alpha_n e_1 + \beta_n^{(2)} e_2) - \widehat{\varphi}(\mu_n))$ converges absolutely.
 Truncating to $|n|_\infty \le N$ and letting $N \to \infty$ (using continuity of $L_d$, $G_\beta$, and $Q_d$ in $(\alpha^{(N)}, \beta^{(2,N)}) \to (\alpha, \beta^{(2)})$ in $\ell^2(\Z^d; \R)$) yields $\langle \widehat{\delta_\Lambda} - \widehat{\delta_{\Lambda_{\mathrm{prod}}}}, \varphi \rangle = \int_{Q_{\mathrm{axis}}^*} \varphi (L_d(\alpha) + G_\beta + Q_d(\alpha; \beta)) = 0$, whence $\widehat{\delta_\Lambda}|_{Q_{\mathrm{axis}}^*} = 0$.
-Every displacement $\alpha_n e_1 + \beta_n^{(2)} e_2$ has both $\ell^\infty$ and Euclidean $\ell^2$ norm at most $|\alpha_n| + |\beta_n^{(2)}| < \rho := \frac{1}{4}\min(g_{\min}, 1)$, while distinct base points $\mu_n, \mu_m$ have $\|\mu_n - \mu_m\|_\infty \ge \min(g_{\min}, 1)$, so distinct perturbed points $\lambda_n, \lambda_m$ stay separated by $> \frac{1}{2}\min(g_{\min}, 1) > 0$ (in particular, $n \mapsto \lambda_n$ is injective with no collisions).
+Every displacement $\alpha_n e_1 + \beta_n^{(2)} e_2$ has both $\ell^\infty$ and Euclidean $\ell^2$ norm at most $|\alpha_n| + |\beta_n^{(2)}| < \delta_{\mathrm{pert}} := \frac{1}{4}\min(g_{\min}, 1)$, while distinct base points $\mu_n, \mu_m$ have $\|\mu_n - \mu_m\|_\infty \ge \min(g_{\min}, 1)$, so distinct perturbed points $\lambda_n, \lambda_m$ stay separated by $> \frac{1}{2}\min(g_{\min}, 1) > 0$ (in particular, $n \mapsto \lambda_n$ is injective with no collisions).
 Hence $\Lambda$ is uniformly discrete, relatively dense, and satisfies
 \[
-\#\bigl(\Lambda_{\mathrm{prod}} \cap B_K(x, R - \rho)\bigr)
+\#\bigl(\Lambda_{\mathrm{prod}} \cap B_K(x, R - \delta_{\mathrm{pert}})\bigr)
 \le \#\bigl(\Lambda \cap B_K(x, R)\bigr)
-\le \#\bigl(\Lambda_{\mathrm{prod}} \cap B_K(x, R + \rho)\bigr)
+\le \#\bigl(\Lambda_{\mathrm{prod}} \cap B_K(x, R + \delta_{\mathrm{pert}})\bigr)
 \]
 for both $K = \mathrm{cube}$ and $K = \mathrm{ball}$.
-Because $\Lambda_{\mathrm{prod}}$ has bounded density, the boundary shell $B_K(x, R + \rho) \setminus B_K(x, R - \rho)$ contains $O_d(R^{d-1})$ points uniformly in $x \in \R^d$; dividing by $\Vol_d(B_K(x, R))$ gives $\bigl|\#(\Lambda \cap B_K(x, R)) - \#(\Lambda_{\mathrm{prod}} \cap B_K(x, R))\bigr| / \Vol_d(B_K(x, R)) = O_d(R^{-1}) \to 0$ uniformly in $x$, preserving $\ABeur^K$ and $\Asym^K$ identically.
+Because $\Lambda_{\mathrm{prod}}$ has bounded density, the boundary shell $B_K(x, R + \delta_{\mathrm{pert}}) \setminus B_K(x, R - \delta_{\mathrm{pert}})$ contains $O_d(R^{d-1})$ points uniformly in $x \in \R^d$; dividing by $\Vol_d(B_K(x, R))$ gives $\bigl|\#(\Lambda \cap B_K(x, R)) - \#(\Lambda_{\mathrm{prod}} \cap B_K(x, R))\bigr| / \Vol_d(B_K(x, R)) = O_d(R^{-1}) \to 0$ uniformly in $x$, preserving $\ABeur^K$ and $\Asym^K$ identically.
 
 Finally, coordinate~$2$ is untouched by $\alpha_n e_1$, so projecting any relation $\lambda_{n^{(a)}} + \lambda_{n^{(d)}} = \lambda_{n^{(b)}} + \lambda_{n^{(c)}}$ onto coordinate~$2$ yields $y_a + y_d = y_b + y_c$, forcing $\{a, d\} = \{b, c\}$.
 Any invertible affine image $A(\Gamma_1 \times \Gamma_2) + v$ ($A \in \mathrm{GL}_d(\R)$, $u_1 \neq u_2 \in \Gamma_1$, $w_1 \neq w_2 \in \Gamma_2$) contains the non-degenerate parallelogram $(A(u_1, w_1) + v) + (A(u_2, w_2) + v) = (A(u_1, w_2) + v) + (A(u_2, w_1) + v)$, which is impossible.
@@ -1301,6 +1305,7 @@ Pairwise distinctness of $\{y_k\}$ gives $\#(\Lambda \cap \{x_2 = c\}) \le 1$ fo
 The results above complete the basic density picture for bounded-density level-zero tilings of $\R$.
 At nonzero levels, uniform density is automatic~\cite{KL96,KL21}; at level zero, uniform density fails completely in the Schwartz class (Theorem~\ref{thm:1}) and even for every stretched-exponential decay rate $\exp(-c|x|^p)$ with $p \in (0, 1)$ (Theorem~\ref{thm:3}(2)), yet is sharply restored with uniformly bounded $O(1)$ discrepancy as soon as $f$ has exponential decay (Theorem~\ref{thm:3}(1)).
 Meanwhile, a spectral gap $(a, b)$ still enforces the sharp universal lower bound $D^-(\Lambda) \ge b - a$, with exact deterministic lattice rigidity at the zero-adjacent endpoint $a = 0$ (Theorem~\ref{thm:2}).
+In every higher dimension $d \ge 2$, Theorem~\ref{thm:4} further shows that failure of uniform density is not a one-dimensional or product artifact: uniformly discrete, relatively dense level-zero Schwartz tilings realize arbitrary cube and Euclidean-ball density spectra while avoiding all non-degenerate parallelograms and nonzero translation symmetries.
 
 Two natural open questions emerge directly from the remaining gaps between our theorems:
 \begin{enumerate}
@@ -1316,6 +1321,7 @@ Motivated by Theorem~\ref{thm:2}(2) and this periodic family, we ask whether eve
 
 \appendix
 
+\needspace{6\baselineskip}
 \section{Technical Estimates and Density-Spectrum Bookkeeping}\label{app:technical}
 
 \subsection{\texorpdfstring{Proof of Lemma~\ref{lem:diffeo}}{Proof of Lemma 2.1}}\label{app:diffeo}
@@ -1406,22 +1412,22 @@ Hence at least one block $J_0 = J_i$ is good.\nobreak\hfill$\square$
 On $B_0^+$, bounded density implies $\lambda_j \ge \lfloor (j-1)/M \rfloor \ge \frac{j}{2M}$ for every $j \ge 2M$ (writing $j - 1 = qM + r$ with $q \ge 1$ gives $j \le (q+1)M \le 2qM$), hence $\lambda_j / \iota(\lambda_j) \ge \frac{D}{2M}$, while for $1 \le j < 2M$ we have $\lambda_j/\iota(\lambda_j) \ge \frac{\eta_0 D}{2M}$; identically on $B_0^-$.
 Setting $\kappa_0 := \min(1, \frac{\eta_0 D}{2M})$ and $\kappa_1 := \min(1, \frac{D}{2M})$ gives $\prod_{\lambda \in B_0^+ \cup B_0^-} \frac{\lambda}{\iota(\lambda)} \ge \kappa_0^{4M} \kappa_1^{2(\alpha+\varepsilon)L}$.
 On $B_m$ ($1 \le m \le C_1 - 1$), $|\lambda| \ge mL$ and $|\iota(\lambda)| \le (m+1)L$ give $\frac{\lambda}{\iota(\lambda)} \ge \frac{m}{m+1}$; symmetrically on $B_m$ ($-C_1 \le m \le -2$), putting $k := |m| - 1 \in \{1, \dots, C_1 - 1\}$ gives $\frac{\lambda}{\iota(\lambda)} \ge \frac{k}{k+1}$.
-Multiplying over all blocks yields~\eqref{eq:Ftilde-lower} with $A_1 := 2(\alpha + \varepsilon)\log(1/\kappa_1)$.
+Since each block contains at most $(\alpha + \varepsilon) L$ points and $\prod_{m=1}^{C_1-1} \frac{m}{m+1} = C_1^{-1}$ telescopes on both sides, multiplying over all blocks yields~\eqref{eq:Ftilde-lower} with $A_1 := 2(\alpha + \varepsilon)\log(1/\kappa_1)$.
 
 \medskip
 \emph{Verification of~\eqref{eq:Ftilde-upper} (uniform upper bound for $|x| \ge C_1 L$).}
 By symmetry, consider $x \ge C_1 L$ (for $x \le -C_1 L$, the endpoint $x = -C_1 L$ may coincide with $\iota(\lambda_*)$, a removable singularity handled continuously by $0 \le |x - \iota(\lambda_*)| < \frac{1}{2D}$).
 \begin{itemize}
-\item \emph{Closest point:} There is at most one $\lambda_* \in \Lambda_J$ with $0 \le |x - \iota(\lambda_*)| < \frac{1}{2D}$; pairing it with $\sin(\pi D x)$ gives $\bigl|\frac{\sin(\pi D x)}{\pi D x} \cdot \frac{x - \lambda_*}{x - \iota(\lambda_*)}\bigr| \le \frac{|x - \lambda_*|}{|x|} \le \frac{\frac{1}{2D} + L}{C_1 L} \le 1$ (since $L \ge 1/D, C_1 \ge 6$). If no such $\lambda_*$ exists, use $|\frac{\sin(\pi D x)}{\pi D x}| \le 1$.
-\item \emph{Near points ($|x - \iota(\lambda)| \le 2L$, $\lambda \neq \lambda_*$):} All $\iota(\lambda) \in \Gamma_0 \cap [-C_1 L, C_1 L)$ lie on one side of $x$ at distinct lattice points at distances at least $\frac{k}{2D}$ ($k = 1, \dots, K := \lceil 2DL \rceil$), so with $|\lambda - \iota(\lambda)| \le L$,
+\item \emph{Closest point:} There is at most one $\lambda_* \in \Lambda_*$ with $0 \le |x - \iota(\lambda_*)| < \frac{1}{2D}$; pairing it with $\sin(\pi D x)$ (using $|\sin(\pi D x)| = |\sin(\pi D(x - \iota(\lambda_*)))| \le \pi D |x - \iota(\lambda_*)|$) gives $\bigl|\frac{\sin(\pi D x)}{\pi D x} \cdot \frac{x - \lambda_*}{x - \iota(\lambda_*)}\bigr| \le \frac{|x - \lambda_*|}{|x|} \le \frac{\frac{1}{2D} + L}{C_1 L} \le 1$ (since $L \ge 1/D, C_1 \ge 6$). If no such $\lambda_*$ exists, use $|\frac{\sin(\pi D x)}{\pi D x}| \le 1$.
+\item \emph{Near points ($|x - \iota(\lambda)| \le 2L$, $\lambda \neq \lambda_*$):} All $\iota(\lambda) \in \Gamma_0 \cap [-C_1 L, C_1 L)$ lie on one side of $x$ at distinct lattice points at distances $d_k \ge \frac{1}{2D} + \frac{k-1}{D} \ge \frac{k}{2D}$ (so $d_k \le 2L$ forces $k \le \lfloor 2DL + \frac{1}{2}\rfloor \le K := \lceil 2DL \rceil$), whence with $|\lambda - \iota(\lambda)| \le L$,
 \[
 \prod_{\text{near }\lambda} \frac{|x - \lambda|}{|x - \iota(\lambda)|}
 \le \prod_{k=1}^K \left(1 + \frac{2DL}{k}\right)
 \le \binom{2K}{K}
 \le 4^{2DL + 1}.
 \]
-\item \emph{Far points ($|x - \iota(\lambda)| > 2L$):} Since $\iota(\Lambda_J) \subset [-C_1 L, C_1 L)$ has diameter $2C_1 L$, the integers $j = \lfloor |x - \iota(\lambda)|/L \rfloor \ge 2$ take at most $2C_1 + 1$ distinct values $2 \le j_1 < \dots < j_t$ ($j_r \ge r+1$).
-Each band $|x - \iota(\lambda)| \in [j_r L, (j_r + 1)L)$ lies in an interval of length $L$, meeting at most two blocks $B_m$ (or $B_0^\pm$) and hence containing at most $2(\alpha + \varepsilon) L$ points of $\Lambda_J$:
+\item \emph{Far points ($|x - \iota(\lambda)| > 2L$):} Since $\iota(\Lambda_*) \subset [-C_1 L, C_1 L)$ has diameter $2C_1 L$, the integers $j = \lfloor |x - \iota(\lambda)|/L \rfloor \ge 2$ take at most $2C_1 + 1$ distinct values $2 \le j_1 < \dots < j_t$ ($j_r \ge r+1$).
+Each band $|x - \iota(\lambda)| \in [j_r L, (j_r + 1)L)$ lies in an interval of length $L$, meeting at most two blocks $B_m$ (or $B_0^\pm$), and since $\iota$ maps each block into itself, containing at most $2(\alpha + \varepsilon) L$ points of $\Lambda_*$:
 \[
 \prod_{\text{far }\lambda} \frac{|x - \lambda|}{|x - \iota(\lambda)|}
 \le \prod_{r=1}^{2C_1+1} \left(1 + \frac{1}{r+1}\right)^{2(\alpha+\varepsilon)L}
