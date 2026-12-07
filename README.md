@@ -20,6 +20,7 @@ Main results in version 1.21 (24 pages, 4 figures):
 
 ## Persistent Identifiers
 
+- **Hexagon Math:** https://hexagonmath.org/2612.00652
 - **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24915694
 - **Zenodo (v1.21):** https://doi.org/10.5281/zenodo.24915695
 
