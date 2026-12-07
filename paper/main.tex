@@ -34,7 +34,7 @@
 
 \title[The Kolountzakis--Lev (2021) level-zero uniform-density problem]{The Kolountzakis--Lev (2021) level-zero uniform-density problem has a negative answer}
 \author{Dave Goel}
-\date{\small First version: December 6, 2026. This version: December 6, 2026.}
+\date{\small First version: December 6, 2026. This version: December 7, 2026.}
 \subjclass[2020]{Primary 42A38, 52C22; Secondary 42B10, 42C15, 46F10}
 \keywords{Translational tiling, level-zero tiling, uniform density, Beurling density, spectral gap, lattice rigidity}
 
@@ -291,6 +291,7 @@ In their 2021 \emph{Discrete Analysis} survey, Kolountzakis and Lev then posed t
 \end{quote}
 The question was made subtle by Lev~\cite{Lev22} (cited as~\cite[Theorem~1.4]{KL21}), who constructed a bounded-density set $\Lambda \subset \R$ admitting level-zero tilings yet no nonzero-level tiling at all, showing that the nonzero-level uniform-density theorem cannot be applied directly.
 Because Lev's example was a perturbation of $\Z$ of uniform density~$1$, it remained open whether a spectral gap alone enforces uniform density.
+Subsequent to posting the first version of this paper, the author became aware of an independent contribution by Boruszewski~\cite{Bor26} (posted December~3, 2026), prompting this revision; \cite{Bor26} also answers~\cite[Section~6.1]{KL21} in the negative via a satellite-pair contraction on a narrow spectral band around $\pm 1/3$, establishing unbounded density ratios and radial non-product superpositions in $\R^2$ (see Section~\ref{sec:related} and Table~\ref{tab:before-after} for a detailed comparison).
 
 \subsection{Main results}
 We answer the Kolountzakis--Lev problem in the negative.
@@ -338,7 +339,7 @@ Then there exist a uniformly discrete set $\Lambda \subset \R$ and a nonzero rea
 \textbf{New result} & \textbf{Best result before this paper} \\
 \midrule
 \textbf{Theorem~\ref{thm:1} (Disproof of \cite[\S1.2, \S6.1]{KL21}):} Uniformly discrete level-zero Schwartz tilings exist with arbitrary prescribed spectra $\ABeur(\Lambda) = [D^-, D^+]$ and nested $\Asym(\Lambda) = [d_-, d_+]$ across all alias-free half-windows of every order $m \ge 0$; separates $d(\Lambda)$ from $D(\Lambda)$ (Cor.~\ref{cor:1.1}) and gives an elementary proof of Lev's theorem (Cor.~\ref{cor:1.2}).
-& Open since Kolountzakis--Lev~\cite[\S1.2, \S6.1]{KL21}. Prior work proved uniform density for $w \neq 0$~\cite{KL96,KL21}, qualitative $D^-(\Lambda) > 0$ at $w = 0$~\cite[Thm.~1.3]{KL21}, and level-zero-only sets of \emph{uniform} density~$1$~\cite{Lev22}. \\
+& Open since Kolountzakis--Lev~\cite[\S1.2, \S6.1]{KL21} ($w \neq 0$ rigidity~\cite{KL96,KL21}; qualitative $D^-(\Lambda) > 0$~\cite[Thm.~1.3]{KL21}; uniform-density level-zero-only sets~\cite{Lev22}). Independently, Boruszewski~\cite{Bor26} (Dec.~3, 2026) refuted~\cite[\S6.1]{KL21} on $|t \pm 1/3| < 10^{-12}$ with arbitrary ratios $\rho \in [1, \infty)$, without dual spectra or arbitrary half-windows. \\
 \midrule
 \textbf{Theorem~\ref{thm:2} (Sharp bound \& lattice rigidity):} Every nonempty bounded-density $\Lambda \subset \R$ with $\widehat{\delta_\Lambda}|_{(a,b)} = 0$ satisfies $D^-(\Lambda) \ge b - a$ (deterministic, no uniform separation); at $a = 0$ and $D^-(\Lambda) = b$, $\Lambda$ itself must be a single translated lattice $\lambda_0 + b^{-1}\Z$.
 & Qualitative relative density $D^-(\Lambda) > 0$~\cite[Thm.~1.3]{KL21}; independently, Bj\"orklund~\cite{Bjo26} established lattice-induction characterizations and stealthy Delone realizations for stationary point processes whose Bartlett spectrum vanishes near~$0$. \\
@@ -347,7 +348,7 @@ Then there exist a uniformly discrete set $\Lambda \subset \R$ and a nonzero rea
 & Compact support forced periodic structure~\cite{LM91,KL96}; the decay threshold between forced uniform density and failure was open. \\
 \midrule
 \textbf{Theorem~\ref{thm:4} (Higher dimensions $\R^d$, $d \ge 2$):} Uniformly discrete, relatively dense level-zero Schwartz tilings in $\R^d$ realizing arbitrary cube and ball spectra $[D^-, D^+]$ and nested $[d_-, d_+]$ with the zero-parallelogram property (no affine product decomposition or nonzero translation symmetry).
-& Kolountzakis--Lev~\cite[\S1.2]{KL21} noted degenerate density-zero slices $\Gamma \times \{0\}$, while reducible non-uniform products $\Z \times S \times \Z^{d-2}$ follow trivially from 1D periodic tilings; irreducible non-uniform constructions were not established. \\
+& Kolountzakis--Lev~\cite[\S1.2]{KL21} noted degenerate slices $\Gamma \times \{0\}$, and Boruszewski~\cite{Bor26} constructed non-product 2D superpositions $(\Lambda_1 \times \Z) \sqcup (\Z \times (\Lambda_2 + \frac{1}{2}))$ for radial tiles (which retain parallelograms); zero-parallelogram irreducible tilings in $\R^d$ were not established. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -417,8 +418,10 @@ In particular, $\Lambda$ is not an invertible affine image $A(\Gamma_1 \times \G
 \end{enumerate}
 \end{theorem}
 
-\subsection{Related recent literature and logical ingredients}
-Two recent preprints illuminate neighboring frontiers.
+\subsection{Related recent literature and logical ingredients}\label{sec:related}
+Three recent preprints illuminate neighboring frontiers.
+Most directly, subsequent to posting the first version of this paper, the author became aware of an independent contribution by Boruszewski~\cite{Bor26} (posted December~3, 2026), which also answers~\cite[Section~6.1]{KL21} in the negative via a satellite-pair contraction on $|t \pm 1/3| < 10^{-12}$, achieving arbitrary density ratios $D^+(\Lambda)/D^-(\Lambda) \in [1, \infty)$ on a fixed Schwartz tile together with higher-dimensional relative-density characterizations, compact-support gap bounds, and radial 2D non-product superpositions $(\Lambda_1 \times \Z) \sqcup (\Z \times (\Lambda_2 + \frac{1}{2}))$.
+The diffeomorphism--Banach construction developed here is completely independent and establishes four major results not addressed in~\cite{Bor26}: simultaneous realization of arbitrary compact Beurling and nested symmetric density spectra across all alias-free half-windows of every order $m \ge 0$ up to the Landau barrier $b - a < D^-/2$ (Theorem~\ref{thm:1} and Corollary~\ref{cor:1.1}); the sharp quantitative spectral-gap lower bound $D^-(\Lambda) \ge b - a$, deterministic zero-adjacent single-lattice rigidity, and exact linearization obstructions (Theorem~\ref{thm:2} and Proposition~\ref{prop:obstructions}); the exact exponential versus stretched-exponential decay dichotomy (Theorem~\ref{thm:3}); and zero-parallelogram totally irreducible tilings in every dimension $d \ge 2$ realizing prescribed cube and Euclidean-ball spectra (Theorem~\ref{thm:4}(2)).
 Tselishchev~\cite{Tse26} constructs a crystalline-type measure of unbounded density and applies it to compact-support tilings of unbounded density, addressing~\cite[Section~6.3]{KL21} rather than the bounded-density problem~\cite[Section~6.1]{KL21} resolved here.
 Independently, Bj\"orklund~\cite{Bjo26} investigates stationary stealthy point processes (whose Bartlett spectrum vanishes near the origin), establishing stealthy Delone realizations with non-pure-point spectra and lattice-induction characterizations in the ergodic setting; by contrast, Theorem~\ref{thm:2}(1) is completely deterministic, requires neither stationarity nor uniform separation, and applies to arbitrary shifted intervals $(a, b) \subset \R$, while Theorem~\ref{thm:2}(2) proves deterministic lattice rigidity for $\Lambda$ itself.
 
@@ -1452,6 +1455,11 @@ This work was done overwhelmingly by AI models, steered by the author in a conti
 M.~Bj\"orklund,
 \emph{Stealthy point processes and lattice induction},
 preprint, \url{https://arxiv.org/abs/2607.25616} (2026).
+
+\bibitem{Bor26}
+K.~Boruszewski,
+\emph{Level-zero tilings by translates: relative-density rigidity, gap thresholds, unbounded ratios, and radial non-uniformity},
+preprint, \url{https://doi.org/10.5281/zenodo.24788182} (December~3, 2026).
 
 \bibitem{Gar07}
 J.~B.~Garnett,

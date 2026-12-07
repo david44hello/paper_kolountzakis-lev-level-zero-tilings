@@ -2,11 +2,17 @@
 
 Author: Dave Goel (ORCID: 0009-0008-7568-1943)
 
+## Persistent Identifiers
+
+- **Hexagon Math:** https://hexagonmath.org/2612.00652
+- **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24915694
+- **Zenodo (v1.21):** https://doi.org/10.5281/zenodo.24915695
+
 ## Overview
 
 We answer the level-zero uniform-density problem of Kolountzakis and Lev (*Discrete Analysis* 2021:12, Sections 1.2 and 6.1) in the negative. Whereas every bounded-density translational tiling of the real line at a nonzero level forces the translation set to possess a uniform density, at level zero uniform density fails completely, even for uniformly discrete sets and real even Schwartz tiles.
 
-Main results in version 1.21 (24 pages, 4 figures):
+Main results in version 1.22 (24 pages, 4 figures; adds citation to the independent December 3, 2026 preprint by Boruszewski):
 
 1. **Disproof and prescribed density spectra (Theorem 1):** Uniformly discrete level-zero Schwartz tilings realize every compact positive Beurling density interval $[D^-, D^+]$ together with any nested compact symmetric-density interval $[d_-, d_+]$ across all alias-free half-windows of every order $m \ge 0$, separating ordinary symmetric density from uniform density and yielding an elementary proof of Lev's (2022) theorem.
 2. **Sharp universal spectral-gap bound and lattice rigidity (Theorem 2):** Every nonempty bounded-density set $\Lambda \subset \mathbb{R}$ with $\widehat{\delta_\Lambda} = 0$ on $(a, b)$ satisfies $D^-(\Lambda) \ge b - a$; at a zero-adjacent gap $a = 0$, equality $D^-(\Lambda) = b$ forces $\Lambda$ to be a single translated lattice $\lambda_0 + b^{-1}\mathbb{Z}$.
@@ -15,14 +21,8 @@ Main results in version 1.21 (24 pages, 4 figures):
 
 ## Files
 
-- `paper/Goel_Kolountzakis_Lev_Level_Zero_Tilings.pdf` — Version 1.21 preprint PDF (24 pages).
+- `paper/Goel_Kolountzakis_Lev_Level_Zero_Tilings.pdf` — Version 1.22 preprint PDF (24 pages).
 - `paper/main.tex` — Standalone single-file LaTeX source reproducing the preprint PDF.
-
-## Persistent Identifiers
-
-- **Hexagon Math:** https://hexagonmath.org/2612.00652
-- **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24915694
-- **Zenodo (v1.21):** https://doi.org/10.5281/zenodo.24915695
 
 ## License
 
