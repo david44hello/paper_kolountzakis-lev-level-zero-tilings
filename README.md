@@ -6,7 +6,7 @@ Author: Dave Goel (ORCID: 0009-0008-7568-1943)
 
 - **Hexagon Math:** https://hexagonmath.org/2612.00652
 - **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24915694
-- **Zenodo (v1.21):** https://doi.org/10.5281/zenodo.24915695
+- **Zenodo (v1.22):** https://doi.org/10.5281/zenodo.24916932
 
 ## Overview
 
