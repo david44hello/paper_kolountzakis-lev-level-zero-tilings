@@ -227,8 +227,9 @@ theorem thm_2_spectral_gap_and_rigidity :
 /-- **Theorem 3:** Exact exponential versus stretched-exponential decay dichotomy: any level-zero
 tiling over a nonempty bounded-density set `Λ` by an integrable function `f` that is nonzero on a
 set of positive measure (`¬ f =ᵐ 0`) and has an integrable exponential moment (`δ > 0`) forces
-`c₀ δ_0`, uniform density with `O(1)` discrepancy, and a nonnegative nonzero-level Schwartz tiling,
-while every stretched-exponential rate `p ∈ (0, 1)` refutes uniform density. -/
+`δ̂_Λ = c₀ δ_0` on some open neighborhood `(-η, η)` of zero (`η > 0`), uniform density with `O(1)`
+discrepancy, and a nonnegative nonzero-level Schwartz tiling, while every rate `p ∈ (0, 1)` refutes
+uniform density. -/
 theorem thm_3_decay_dichotomy :
     (∀ (Λ : Set ℝ), Λ.Nonempty → BoundedDensity1D Λ →
       ∀ (f : ℝ → ℂ) (δ : ℝ), 0 < δ → Integrable f → ¬ (f =ᵐ[volume] 0) →
@@ -248,9 +249,11 @@ theorem thm_3_decay_dichotomy :
         TilesEverywhereWithTail1D (fun x => f x) Λ 0) :=
   sorry
 
-/-- **Theorem 4:** Higher-dimensional (`d ≥ 2`) product (with no nonzero-level `L¹` tiling when
-`Dmin < Dmax`) and zero-parallelogram totally irreducible level-zero Schwartz tilings realizing
-arbitrary cube and Euclidean-ball spectra. -/
+/-- **Theorem 4:** Higher-dimensional (`d ≥ 2`) level-zero Schwartz tilings realizing arbitrary
+cube and Euclidean-ball spectra, stated as two separately quantified existence claims: (1) a
+product set `Λprod` (no nonzero-level `L¹` tiling when `Dmin < Dmax`), and (2) an `ℓ²(ℤ^d)`-
+perturbed product set `Λ` with `ZeroParallelogram`, no affine product image, and trivial
+translation symmetry (built from the same 1D base family in the proof). -/
 theorem thm_4_higher_dim_irreducible
     (d : ℕ) (hd : 2 ≤ d)
     (Dmin dmin dmax Dmax a₁ b₁ : ℝ)

@@ -2,7 +2,7 @@ version: v0.4
 project:
   name: "The Kolountzakis-Lev (2021) level-zero uniform-density problem has a negative answer"
   description: >-
-    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 292 lines,
+    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 295 lines,
     module mode, pure term-mode definitions with zero tactic proof blocks and 5 deliberate sorry
     placeholders as statement-side Comparator scaffolding, zero external hypotheses) directly
     compares 5 flagship 100%-unconditional main theorems against lean/RegistrySolution.lean in
@@ -96,7 +96,7 @@ sources:
   note: Classical background on uniform partitions of unity and translational tiling structure.
 status:
   scope: >-
-    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 292 lines,
+    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 295 lines,
     module mode, pure term-mode definitions with zero tactic proof blocks and 5 deliberate sorry
     placeholders as statement-side Comparator scaffolding, namespace KLLevelZeroRegistry)
     compares 5 flagship 100%-unconditional main theorems of the v1.32 paper (Theorem 1,
@@ -144,6 +144,10 @@ fidelity:
     LandauNecessaryDensity for the final density inequality b - a <= D^-(Lambda_0) / 2.
     Distributional Fourier vanishing is formulated directly on C_c^infty(U) test functions
     (IsSmoothCompactSupportIn), equivalent to the tempered-distribution formulation in Section 1.
+    In Theorem 4 (thm_4_higher_dim_irreducible), the compared declaration states Part (1) (product
+    set) and Part (2) (l^2(Z^d)-perturbed irreducible set) as two separately quantified existence
+    claims, each binding its own 1D base sequence lam_1 : Z -> R (in the underlying proof
+    construction, both parts are built from the same 1D base family).
     Representation details and Mathlib credits are documented in lean/WHAT_TO_READ.md,
     lean/AUDIT_NOTES.md, and lean/PROOF_STEPS.tsv.
 review:
@@ -188,9 +192,9 @@ alignment:
     lean: KLLevelZeroRegistry.thm_3_decay_dichotomy
     module: RegistryChallenge
     status: proved
-    note: "Proved 100% unconditionally: Part (1) shows that any level-zero tiling (TilesAtLevel1D f Lambda 0) over a nonempty translation set of bounded density (Lambda.Nonempty, BoundedDensity1D Lambda) by an integrable function f that is nonzero on a set of positive measure (not vanishing almost everywhere) and has an integrable exponential moment (integral of ||f x|| exp(delta |x|) < infinity for some delta > 0) forces isolated origin support, pure Dirac mass c_0 delta_0, uniform density c_0 with O(1) discrepancy, and a nonnegative nonzero-level Schwartz tiling; Part (2) constructs stretched-exponential Schwartz tiles ||f x|| <= 4 exp(-c |x|^p) for every p in (0, 1) with D^-(Lambda) = Dmin < Dmax = D^+(Lambda)."
+    note: "Proved 100% unconditionally: Part (1) shows that any level-zero tiling (TilesAtLevel1D f Lambda 0) over a nonempty translation set of bounded density (Lambda.Nonempty, BoundedDensity1D Lambda) by an integrable function f that is nonzero on a set of positive measure (not vanishing almost everywhere) and has an integrable exponential moment (integral of ||f x|| exp(delta |x|) < infinity for some delta > 0) forces isolated origin support and the local Dirac identity delta_hat_Lambda = c_0 delta_0 on some open neighborhood (-eta, eta) of zero (eta > 0, FourierEqDiracOn1D Lambda (Set.Ioo (-eta) eta) c_0), uniform density c_0 with O(1) discrepancy, and a nonnegative nonzero-level Schwartz tiling; Part (2) constructs stretched-exponential Schwartz tiles ||f x|| <= 4 exp(-c |x|^p) for every p in (0, 1) with D^-(Lambda) = Dmin < Dmax = D^+(Lambda)."
   - source: "Theorem 4: Higher-dimensional (d >= 2) product and zero-parallelogram totally irreducible level-zero Schwartz tilings realizing arbitrary cube and Euclidean-ball spectra"
     lean: KLLevelZeroRegistry.thm_4_higher_dim_irreducible
     module: RegistryChallenge
     status: proved
-    note: "Proved 100% unconditionally for all d >= 2, 0 < Dmin <= dmin <= dmax <= Dmax, and 0 < a_1 < b_1 < Dmin / 2: Part (1) proves the product construction Lambda_prod = Lambda_1 x Z^{d-1} with cube and ball spectra and, whenever Dmin < Dmax, no nonzero-level L^1 tiling; Part (2) proves the l^2(Z^d) Sidon + Banach perturbation Lambda with delta_hat_Lambda = 0 on axisSlab, everywhere Schwartz tiling, preserved cube and ball spectra, ZeroParallelogram, no affine product image, trivial translation symmetry, and subsingleton coordinate-2 hyperplanes."
+    note: "Proved 100% unconditionally for all d >= 2, 0 < Dmin <= dmin <= dmax <= Dmax, and 0 < a_1 < b_1 < Dmin / 2 as two separately quantified existence claims, each binding its own 1D base sequence lam_1 : Z -> R (in the underlying proof construction, both parts arise from the same 1D base family): Part (1) proves existence of a product set Lambda_prod = range (prodPoint d lam_1) with cube and ball spectra and, whenever Dmin < Dmax, no nonzero-level L^1 tiling; Part (2) separately proves existence of a 1D base sequence lam_1 and l^2(Z^d) Sidon + Banach perturbation (alpha, beta_2) whose perturbed product set Lambda has delta_hat_Lambda = 0 on axisSlab, everywhere Schwartz tiling, cube and ball spectra [Dmin, Dmax] and [dmin, dmax], ZeroParallelogram, no affine product image, trivial translation symmetry, and subsingleton coordinate-2 hyperplanes."

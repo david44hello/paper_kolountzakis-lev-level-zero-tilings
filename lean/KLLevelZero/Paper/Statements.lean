@@ -337,7 +337,8 @@ theorem prop_3_5_obstructions :
 (1) If `Λ ⊂ ℝ` is a nonempty translation set of bounded density, `f ∈ L¹(ℝ)` is nonzero on a set
     of positive measure (`¬ f =ᵐ 0`) with an integrable exponential moment
     `∫ ‖f x‖ exp(δ |x|) dx < ∞` (`δ > 0`), and `f + Λ` tiles `ℝ` at level `0`, then there
-    exist `η > 0` and `c₀ > 0` with `δ̂_Λ|_{(-η, η)} = c₀ δ_0`, uniform density `c₀` with
+    exist `η > 0` and `c₀ > 0` with `δ̂_Λ = c₀ δ_0` on the open neighborhood `(-η, η)` of zero
+    (`FourierEqDiracOn1D Λ (Set.Ioo (-η) η) c₀`), uniform density `c₀` with
     uniformly bounded `O(1)` discrepancy, and a nonnegative nonzero-level Schwartz tiling
     `θ + Λ = c₀`.
 (2) Conversely, for every `p ∈ (0, 1)`, `0 < Dmin < Dmax < ∞`, and `[a, b] ⊂ (0, Dmin/2)`,
@@ -372,13 +373,18 @@ theorem thm_3_decay_dichotomy :
 
 /-- **Theorem 4 (Higher-dimensional product and zero-parallelogram irreducible tilings):**
 100% unconditional for every `d ≥ 2`, `0 < Dmin ≤ dmin ≤ dmax ≤ Dmax < ∞`, and
-`[a₁, b₁] ⊂ (0, Dmin/2)`:
-(1) Product `Λ_prod = Λ₁ × ℤ^{d-1}` is uniformly discrete and relatively dense, has
+`[a₁, b₁] ⊂ (0, Dmin/2)`, stated as two separately quantified existence claims (each binding its
+own 1D base sequence `lam₁ : ℤ → ℝ`; in the underlying proof construction, both parts arise from
+the same 1D base family):
+(1) Existence of a 1D base sequence `lam₁ : ℤ → ℝ` whose product
+    `Λ_prod = Set.range (prodPoint d lam₁)` is uniformly discrete and relatively dense, has
     `δ̂_{Λ_prod} = 0` on `((-b₁, -a₁) ∪ (a₁, b₁)) × ℝ^{d-1}`, realizes `𝒜_Beur^K = [Dmin, Dmax]`
     and `𝒜_sym^K = [dmin, dmax]` for both `K = cube` and `K = ball`, and admits no nonzero-level
     `L¹(ℝ^d)` tiling when `Dmin < Dmax`.
-(2) Perturbing `Λ_prod` by `ℓ²(ℤ^d; ℝ)` sequences `(α_n) e₁ + (β_n^{(2)}) e₂` yields a
-    uniformly discrete, relatively dense set `Λ ⊂ ℝ^d` satisfying:
+(2) Separately quantified existence of a 1D base sequence `lam₁ : ℤ → ℝ` and `ℓ²(ℤ^d; ℝ)`
+    sequences `(α_n), (β_n^{(2)})` whose perturbed product set
+    `Λ = Set.range (fun n => prodPoint d lam₁ n + α n • e₁ + β₂ n • e₂)` is uniformly discrete
+    and relatively dense and satisfies:
     (a) `δ̂_Λ = 0` on `axisSlab d a₁ b₁` and every real even `F ∈ 𝒮(ℝ^d)` with
         `tsupport (𝓕 F) ⊆ axisSlab d a₁ b₁` tiles `ℝ^d` at level `0` everywhere with tail decay;
     (b) `𝒜_Beur^K(Λ) = [Dmin, Dmax]` and `𝒜_sym^K(Λ) = [dmin, dmax]` for both `K = cube` and
