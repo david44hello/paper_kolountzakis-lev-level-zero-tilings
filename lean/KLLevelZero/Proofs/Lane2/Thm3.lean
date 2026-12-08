@@ -37,7 +37,7 @@ namespace KLLevelZero.Lane2
 open MeasureTheory Filter Topology Set
 open scoped SchwartzMap FourierTransform
 
-/-! ### Part 1: Exponential Decay Forces Uniform Density and `O(1)` Discrepancy -/
+/-! ### Part 1: Exponential-Moment Level-Zero Tilings Force Uniform Density and `O(1)` Discrepancy -/
 
 /-- Elementary bound `|x| * exp(a * |x|) ≤ (1 / (δ - a)) * exp(δ * |x|)` for `0 ≤ a < δ`. -/
 lemma abs_mul_exp_le_exp {a δ : ℝ} (had : a < δ) (x : ℝ) :
@@ -156,8 +156,10 @@ lemma differentiableOn_fourier_strip {f : ℝ → ℂ} {δ : ℝ} (_hδ : 0 < δ
   exact ((hasDerivAt_integral_of_dominated_loc_of_deriv_le (Metric.ball_mem_nhds z₀ hr)
     hF_meas hF_int hF'_meas hbound hbound_int hdiff_pt).2).differentiableAt.differentiableWithinAt
 
-/-- **Theorem 3 (Part 1):** Exponential decay forces `δ̂_Λ|_{(-η, η)} = c₀ δ_0`, uniform density
-with `O(1)` discrepancy, and a nonnegative nonzero-level Schwartz tiling. -/
+/-- **Theorem 3 (Part 1):** Any level-zero tiling over a nonempty bounded-density set `Λ` by an
+integrable function `f` that is nonzero on a set of positive measure (`¬ f =ᵐ 0`) with an
+integrable exponential moment (`δ > 0`) forces `δ̂_Λ|_{(-η, η)} = c₀ δ_0`, uniform density with
+`O(1)` discrepancy, and a nonnegative nonzero-level Schwartz tiling. -/
 theorem thm_3_part1
     (Λ : Set ℝ) (hNe : Λ.Nonempty) (hBD : BoundedDensity1D Λ)
     (f : ℝ → ℂ) (δ : ℝ) (hδ : 0 < δ) (hf_int : Integrable f) (hf_nz : ¬ (f =ᵐ[volume] 0))

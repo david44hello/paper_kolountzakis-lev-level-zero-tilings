@@ -23,7 +23,8 @@ and the zero-parallelogram irreducibility property, together with five flagship 
 main theorems of the paper:
 - `thm_1_level_zero_spectra` (Theorem 1 — negative resolution of Kolountzakis–Lev (2021) with
   prescribed Beurling and nested symmetric density spectra across all alias-free half-windows);
-- `cor_1_2_lev_level_zero_only` (Corollary 1.2 — elementary proof of Lev's level-zero-only sets);
+- `cor_1_2_lev_level_zero_only` (Corollary 1.2 — Fubini–Tonelli uniform-density step for
+  bounded-density sets, reproving Lev's existence theorem for level-zero-only sets);
 - `thm_2_spectral_gap_and_rigidity` (Theorem 2 — sharp spectral-gap lower bound `D⁻(Λ) ≥ b - a`
   for relatively dense bounded-density sets, sharpness on `s⁻¹ ℤ`, and deterministic
   zero-adjacent single-lattice rigidity);
@@ -190,8 +191,9 @@ theorem thm_1_level_zero_spectra
       beurlingSpectrum1D Λ = Set.Icc Dmin Dmax ∧ symSpectrum1D Λ = Set.Icc dmin dmax :=
   sorry
 
-/-- **Corollary 1.2:** Every nonzero-level `L¹` tiling forces uniform density, yielding an
-elementary proof of Lev's theorem that uniformly discrete level-zero-only sets exist. -/
+/-- **Corollary 1.2:** Every nonzero-level `L¹` tiling over a bounded-density set `Λ` forces
+uniform density via Fubini–Tonelli averaging, yielding an elementary reproof of Lev's existence
+theorem for uniformly discrete level-zero-only sets. -/
 theorem cor_1_2_lev_level_zero_only :
     (∀ (Λ : Set ℝ), BoundedDensity1D Λ →
       ∀ (g : ℝ → ℂ) (w : ℂ), Integrable g → w ≠ 0 → TilesAtLevel1D g Λ w →
@@ -222,9 +224,11 @@ theorem thm_2_spectral_gap_and_rigidity :
         ∀ x₀ ∈ Λ, Λ = Set.range (fun n : ℤ => x₀ + (n : ℝ) / b)) :=
   sorry
 
-/-- **Theorem 3:** Exact exponential versus stretched-exponential decay dichotomy: exponential
-decay forces `c₀ δ_0`, uniform density with `O(1)` discrepancy, and a nonzero-level Schwartz
-tiling, while every stretched-exponential rate `p ∈ (0, 1)` refutes uniform density. -/
+/-- **Theorem 3:** Exact exponential versus stretched-exponential decay dichotomy: any level-zero
+tiling over a nonempty bounded-density set `Λ` by an integrable function `f` that is nonzero on a
+set of positive measure (`¬ f =ᵐ 0`) and has an integrable exponential moment (`δ > 0`) forces
+`c₀ δ_0`, uniform density with `O(1)` discrepancy, and a nonnegative nonzero-level Schwartz tiling,
+while every stretched-exponential rate `p ∈ (0, 1)` refutes uniform density. -/
 theorem thm_3_decay_dichotomy :
     (∀ (Λ : Set ℝ), Λ.Nonempty → BoundedDensity1D Λ →
       ∀ (f : ℝ → ℂ) (δ : ℝ), 0 < δ → Integrable f → ¬ (f =ᵐ[volume] 0) →
@@ -244,8 +248,9 @@ theorem thm_3_decay_dichotomy :
         TilesEverywhereWithTail1D (fun x => f x) Λ 0) :=
   sorry
 
-/-- **Theorem 4:** Higher-dimensional (`d ≥ 2`) product and zero-parallelogram totally
-irreducible level-zero Schwartz tilings realizing arbitrary cube and Euclidean-ball spectra. -/
+/-- **Theorem 4:** Higher-dimensional (`d ≥ 2`) product (with no nonzero-level `L¹` tiling when
+`Dmin < Dmax`) and zero-parallelogram totally irreducible level-zero Schwartz tilings realizing
+arbitrary cube and Euclidean-ball spectra. -/
 theorem thm_4_higher_dim_irreducible
     (d : ℕ) (hd : 2 ≤ d)
     (Dmin dmin dmax Dmax a₁ b₁ : ℝ)

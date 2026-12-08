@@ -211,11 +211,12 @@ theorem cor_1_1_ordinary_vs_uniform
       (∀ D : ℝ, ¬ HasUniformDensity1D Λ D) :=
   Lane1.cor_1_1_ordinary_vs_uniform_proof Dmin Dmax d hDmin hD hd₁ hd₂
 
-/-- **Corollary 1.2 (Elementary proof of Lev's theorem on level-zero-only sets):**
-100% unconditional: every bounded-density set `Λ ⊂ ℝ` with `D⁻(Λ) < D⁺(Λ)` admits no tiling
-`g + Λ = w` (`g ∈ L¹(ℝ)`, `w ≠ 0`) at any nonzero level; in particular, there exist uniformly
-discrete bounded-density sets admitting level-zero Schwartz tilings yet no nonzero-level `L¹`
-tiling at all. -/
+/-- **Corollary 1.2 (Elementary reproof of Lev's existence theorem on level-zero-only sets):**
+100% unconditional: Part (1) shows via Fubini–Tonelli averaging that every nonzero-level `L¹`
+tiling `g + Λ = w` (`g ∈ L¹(ℝ)`, `w ≠ 0`) over a bounded-density set `Λ ⊂ ℝ` forces uniform
+density; Part (2) combines this with Theorem 1 to reprove Lev's existence theorem, yielding
+uniformly discrete bounded-density sets admitting level-zero Schwartz tilings yet no nonzero-level
+`L¹` tiling at all. -/
 theorem cor_1_2_lev_level_zero_only :
     (∀ (Λ : Set ℝ), BoundedDensity1D Λ →
       ∀ (g : ℝ → ℂ) (w : ℂ), Integrable g → w ≠ 0 → TilesAtLevel1D g Λ w →
@@ -333,10 +334,12 @@ theorem prop_3_5_obstructions :
 
 /-- **Theorem 3 (Exact exponential versus stretched-exponential decay dichotomy):**
 100% unconditional:
-(1) If `Λ ⊂ ℝ` is nonempty of bounded density, `f ∈ L¹(ℝ) \ {0}` satisfies
-    `∫ |f(x)| exp(δ |x|) dx < ∞` (`δ > 0`), and `f + Λ` tiles `ℝ` at level `0`, then there
+(1) If `Λ ⊂ ℝ` is a nonempty translation set of bounded density, `f ∈ L¹(ℝ)` is nonzero on a set
+    of positive measure (`¬ f =ᵐ 0`) with an integrable exponential moment
+    `∫ ‖f x‖ exp(δ |x|) dx < ∞` (`δ > 0`), and `f + Λ` tiles `ℝ` at level `0`, then there
     exist `η > 0` and `c₀ > 0` with `δ̂_Λ|_{(-η, η)} = c₀ δ_0`, uniform density `c₀` with
-    uniformly bounded `O(1)` discrepancy, and a nonzero-level Schwartz tiling `θ + Λ = c₀`.
+    uniformly bounded `O(1)` discrepancy, and a nonnegative nonzero-level Schwartz tiling
+    `θ + Λ = c₀`.
 (2) Conversely, for every `p ∈ (0, 1)`, `0 < Dmin < Dmax < ∞`, and `[a, b] ⊂ (0, Dmin/2)`,
     there exist `c > 0`, a uniformly discrete bounded-density set `Λ` with
     `D⁻(Λ) = Dmin < Dmax = D⁺(Λ)`, and a nonzero real even `f ∈ 𝒮(ℝ)` with

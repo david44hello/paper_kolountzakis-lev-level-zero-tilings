@@ -479,8 +479,9 @@ lemma nonzero_level_tiling_discrepancy {Λ : Set ℝ} {M : ℕ}
     _ = 2 * (M : ℝ) * (1 + 2 / R) * ε + 4 * (M : ℝ) * (L + 2) * (∫ u : ℝ, ‖g u‖) / R := by
         field_simp [hRpos.ne']
 
-/-- **Corollary 1.2 (Part 1):** Every nonzero-level `L¹` tiling forces `∫ g ≠ 0`,
-`(w / ∫ g).im = 0`, `HasUniformDensity1D Λ (w / ∫ g).re`, and `D⁻(Λ) = D⁺(Λ)`. -/
+/-- **Corollary 1.2 (Part 1):** Every nonzero-level `L¹` tiling over a bounded-density set `Λ`
+forces `∫ g ≠ 0`, `(w / ∫ g).im = 0`, `HasUniformDensity1D Λ (w / ∫ g).re`, and
+`D⁻(Λ) = D⁺(Λ)`. -/
 theorem cor_1_2_part1
     (Λ : Set ℝ) (hBD : BoundedDensity1D Λ)
     (g : ℝ → ℂ) (w : ℂ) (hg : Integrable g) (hw : w ≠ 0) (hTile : TilesAtLevel1D g Λ w) :

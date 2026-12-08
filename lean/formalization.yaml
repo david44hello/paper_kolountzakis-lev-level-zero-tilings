@@ -2,7 +2,7 @@ version: v0.4
 project:
   name: "The Kolountzakis-Lev (2021) level-zero uniform-density problem has a negative answer"
   description: >-
-    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 287 lines,
+    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 292 lines,
     module mode, pure term-mode definitions with zero tactic proof blocks and 5 deliberate sorry
     placeholders as statement-side Comparator scaffolding, zero external hypotheses) directly
     compares 5 flagship 100%-unconditional main theorems against lean/RegistrySolution.lean in
@@ -12,13 +12,17 @@ project:
     (1) Theorem 1 (negative resolution of Kolountzakis-Lev 2021 realizing arbitrary Beurling
     [Dmin, Dmax] and nested symmetric [dmin, dmax] density spectra across every alias-free
     half-window with a real even Schwartz level-zero tile and distributional gap);
-    (2) Corollary 1.2 (elementary Fubini-Tonelli proof of Lev's theorem that nonzero-level L^1
-    tilings force uniform density, yielding uniformly discrete level-zero-only sets);
+    (2) Corollary 1.2 (elementary Fubini-Tonelli uniform-density step showing that every
+    nonzero-level L^1 tiling over a bounded-density set forces uniform density, used to reprove
+    Lev's existence theorem for uniformly discrete level-zero-only sets);
     (3) Theorem 2 Unconditional Core (sharp spectral-gap bound b - a <= D^-(Lambda) for
     relatively dense bounded-density sets, sharpness on s^{-1} Z, and deterministic
     zero-adjacent single-lattice rigidity Lambda = x_0 + b^{-1} Z);
-    (4) Theorem 3 (exact exponential versus stretched-exponential decay dichotomy with O(1)
-    discrepancy and explicit infinite sinc-product stretched-exponential tiles); and
+    (4) Theorem 3 (exact exponential versus stretched-exponential decay dichotomy: any level-zero
+    tiling over a nonempty bounded-density set by an integrable function nonzero on a set of
+    positive measure with an integrable exponential moment forces uniform density with O(1)
+    discrepancy, while explicit infinite sinc-product stretched-exponential tiles refute uniform
+    density for every p in (0, 1)); and
     (5) Theorem 4 (higher-dimensional d >= 2 product and zero-parallelogram totally irreducible
     level-zero Schwartz tilings realizing arbitrary cube and Euclidean-ball spectra).
     The companion library KLLevelZero.Paper.Statements and 13-target comparator under
@@ -80,8 +84,8 @@ sources:
   - Nir Lev
   id: 10.4171/rmi/1318
   type: paper
-  relationship: background
-  note: Original existence theorem for sets admitting level-zero tilings yet no nonzero-level tiling, reproved elementarily via Corollary 1.2.
+  relationship: independently-proves
+  note: Original existence theorem for sets admitting level-zero tilings yet no nonzero-level tiling, reproved elementarily via the Fubini-Tonelli uniform-density step of Corollary 1.2.
 - title: "Uniform partitions of unity on locally compact groups"
   authors:
   - Horst Leptin
@@ -92,7 +96,7 @@ sources:
   note: Classical background on uniform partitions of unity and translational tiling structure.
 status:
   scope: >-
-    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 287 lines,
+    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 292 lines,
     module mode, pure term-mode definitions with zero tactic proof blocks and 5 deliberate sorry
     placeholders as statement-side Comparator scaffolding, namespace KLLevelZeroRegistry)
     compares 5 flagship 100%-unconditional main theorems of the v1.32 paper (Theorem 1,
@@ -170,11 +174,11 @@ alignment:
     module: RegistryChallenge
     status: proved
     note: "Proved 100% unconditionally for every m : Nat, 0 < Dmin <= dmin <= dmax <= Dmax, 0 < a, and InHalfWindow m Dmin Dmax a b: yields uniformly discrete bounded-density Lambda and nonzero real even Schwartz f with tsupport(F f) subset symBandOpen a b, everywhere tiling with centered tail decay, FourierVanishesOn1D, Beurling spectrum [Dmin, Dmax], and symmetric spectrum [dmin, dmax]."
-  - source: "Corollary 1.2: Elementary proof of Lev's theorem on level-zero-only sets"
+  - source: "Corollary 1.2: Elementary reproof of Lev's existence theorem for level-zero-only sets"
     lean: KLLevelZeroRegistry.cor_1_2_lev_level_zero_only
     module: RegistryChallenge
     status: proved
-    note: "Proved 100% unconditionally: Part (1) shows every nonzero-level L^1 tiling forces uniform density via Fubini-Tonelli averaging; Part (2) yields uniformly discrete bounded-density sets with level-zero Schwartz tilings and no nonzero-level L^1 tiling."
+    note: "Proved 100% unconditionally: Part (1) shows that every nonzero-level L^1 tiling over a bounded-density translation set Lambda (BoundedDensity1D Lambda) forces uniform density via Fubini-Tonelli averaging; Part (2) combines this uniform-density step with Theorem 1 to reprove Lev's existence theorem, yielding uniformly discrete bounded-density sets with level-zero Schwartz tilings and no nonzero-level L^1 tiling."
   - source: "Theorem 2 (Unconditional Core): Sharp spectral-gap lower bound b - a <= D^-(Lambda) for relatively dense sets, sharpness on s^{-1} Z, and deterministic zero-adjacent lattice rigidity"
     lean: KLLevelZeroRegistry.thm_2_spectral_gap_and_rigidity
     module: RegistryChallenge
@@ -184,9 +188,9 @@ alignment:
     lean: KLLevelZeroRegistry.thm_3_decay_dichotomy
     module: RegistryChallenge
     status: proved
-    note: "Proved 100% unconditionally: Part (1) derives isolated origin support, pure Dirac mass c_0 delta_0, uniform density c_0 with O(1) discrepancy, and a nonnegative Schwartz tiling from exponential decay; Part (2) constructs stretched-exponential Schwartz tiles ||f x|| <= 4 exp(-c |x|^p) for every p in (0, 1) with D^-(Lambda) = Dmin < Dmax = D^+(Lambda)."
+    note: "Proved 100% unconditionally: Part (1) shows that any level-zero tiling (TilesAtLevel1D f Lambda 0) over a nonempty translation set of bounded density (Lambda.Nonempty, BoundedDensity1D Lambda) by an integrable function f that is nonzero on a set of positive measure (not vanishing almost everywhere) and has an integrable exponential moment (integral of ||f x|| exp(delta |x|) < infinity for some delta > 0) forces isolated origin support, pure Dirac mass c_0 delta_0, uniform density c_0 with O(1) discrepancy, and a nonnegative nonzero-level Schwartz tiling; Part (2) constructs stretched-exponential Schwartz tiles ||f x|| <= 4 exp(-c |x|^p) for every p in (0, 1) with D^-(Lambda) = Dmin < Dmax = D^+(Lambda)."
   - source: "Theorem 4: Higher-dimensional (d >= 2) product and zero-parallelogram totally irreducible level-zero Schwartz tilings realizing arbitrary cube and Euclidean-ball spectra"
     lean: KLLevelZeroRegistry.thm_4_higher_dim_irreducible
     module: RegistryChallenge
     status: proved
-    note: "Proved 100% unconditionally for all d >= 2, 0 < Dmin <= dmin <= dmax <= Dmax, and 0 < a_1 < b_1 < Dmin / 2: Part (1) proves the product construction Lambda_prod = Lambda_1 x Z^{d-1} with cube and ball spectra and no nonzero-level L^1 tiling; Part (2) proves the l^2(Z^d) Sidon + Banach perturbation Lambda with delta_hat_Lambda = 0 on axisSlab, everywhere Schwartz tiling, preserved cube and ball spectra, ZeroParallelogram, no affine product image, trivial translation symmetry, and subsingleton coordinate-2 hyperplanes."
+    note: "Proved 100% unconditionally for all d >= 2, 0 < Dmin <= dmin <= dmax <= Dmax, and 0 < a_1 < b_1 < Dmin / 2: Part (1) proves the product construction Lambda_prod = Lambda_1 x Z^{d-1} with cube and ball spectra and, whenever Dmin < Dmax, no nonzero-level L^1 tiling; Part (2) proves the l^2(Z^d) Sidon + Banach perturbation Lambda with delta_hat_Lambda = 0 on axisSlab, everywhere Schwartz tiling, preserved cube and ball spectra, ZeroParallelogram, no affine product image, trivial translation symmetry, and subsingleton coordinate-2 hyperplanes."
