@@ -147,9 +147,21 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pending independent verifier cold check.sh, whole-library kernel_replay.sh, standalone
-    nanoda 0.4.32, and sandboxed 3-mode lake comparator verification on both
-    lean/comparator.json (5 targets) and comparator/comparator.json (13 targets).
+    Independent verifier audited definitions and all 13 statements against v1.32 before proving
+    (zero drift confirmed on final commit) and verified a cold checkout in Lean 4.35.0:
+    scripts/check.sh passed in 22m09s (3,282 jobs, 0 errors, 0 warnings, default 200k heartbeats,
+    0 set_option/maxHeartbeats overrides, AUDIT.md exact match across 13 mapped + 4 unmapped rows);
+    independent 18-declaration probe (13 KLLevelZero + 5 KLLevelZeroRegistry) confirmed strictly
+    [propext, Classical.choice, Quot.sound]; whole-library scripts/kernel_replay.sh passed 6/6
+    export checkers plus standalone nanoda 0.4.32 = 7/7 whole-library acceptances on one
+    547,777,478-byte export (SHA-256 6d4a06a8..., 586/586 safe names, 60,088 records; leanchecker
+    26 modules + 1 declaration-free parent, leanchecker --from-export, leanchecker-paranoid,
+    lean4lean 60,085, toolchain nanoda 62,269, con-leche --verified 60,088, con-ron --verified
+    60,088, standalone nanoda 0.4.32 62,269); sandboxed lake comparator passed 7/7 runs:
+    lean/comparator.json (5 targets: standard 6m25s, external nanoda 0.4.32 9m30s, --paranoid
+    23m38s [lean4lean 59,753, nanoda, con-leche/con-ron 59,756], plus mutated-definition negative
+    control rejected exit 1) and comparator/comparator.json (13 targets: standard 7m00s, external
+    nanoda 0.4.32 8m37s, --paranoid 24m29s [lean4lean 60,013, nanoda, con-leche/con-ron 60,016]).
 alignment:
   namespace: KLLevelZeroRegistry
   statements:
