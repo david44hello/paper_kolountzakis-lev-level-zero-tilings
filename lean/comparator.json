@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "KLLevelZeroRegistry.thm_1_level_zero_spectra",
+    "KLLevelZeroRegistry.cor_1_2_lev_level_zero_only",
+    "KLLevelZeroRegistry.thm_2_spectral_gap_and_rigidity",
+    "KLLevelZeroRegistry.thm_3_decay_dichotomy",
+    "KLLevelZeroRegistry.thm_4_higher_dim_irreducible"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "KLLevelZero",
+  "theorem_names": [
+    "KLLevelZero.lem_2_1_diffeo",
+    "KLLevelZero.lem_2_2_poisson",
+    "KLLevelZero.lem_2_3_frame",
+    "KLLevelZero.lem_2_4_contraction",
+    "KLLevelZero.thm_1_level_zero_spectra",
+    "KLLevelZero.cor_1_1_ordinary_vs_uniform",
+    "KLLevelZero.cor_1_2_lev_level_zero_only",
+    "KLLevelZero.lem_3_1_isolated_origin",
+    "KLLevelZero.lem_3_2_block_extraction",
+    "KLLevelZero.thm_2_spectral_gap_and_rigidity",
+    "KLLevelZero.prop_3_5_obstructions",
+    "KLLevelZero.thm_3_decay_dichotomy",
+    "KLLevelZero.thm_4_higher_dim_irreducible"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
