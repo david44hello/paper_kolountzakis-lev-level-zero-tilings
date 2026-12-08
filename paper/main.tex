@@ -34,7 +34,7 @@
 
 \title[The Kolountzakis--Lev (2021) level-zero uniform-density problem]{The Kolountzakis--Lev (2021) level-zero uniform-density problem has a negative answer}
 \author{Dave Goel}
-\date{\small First version: December 6, 2026. This version: December 7, 2026.}
+\date{\small First version: December 6, 2026. This version: December 8, 2026.}
 \subjclass[2020]{Primary 42A38, 52C22; Secondary 42B10, 42C15, 46F10}
 \keywords{Translational tiling, level-zero tiling, uniform density, Beurling density, spectral gap, lattice rigidity}
 
@@ -43,225 +43,110 @@
 
 \begin{abstract}
 We answer the level-zero uniform-density problem of Kolountzakis and Lev (2021) in the negative.
-Whereas every bounded-density translational tiling of the real line at a nonzero level forces the translation set to possess a uniform density, we prove that at level zero uniform density fails completely, even for uniformly discrete sets and real even Schwartz tiles.
-In fact, any compact interval of positive sliding-window (Beurling) limit densities and any nested compact interval of symmetric limit densities can be realized simultaneously, separating ordinary symmetric density from uniform density and yielding an elementary proof of Lev's theorem that sets admitting only level-zero tilings exist.
-We also prove the sharp universal spectral-gap bound: every nonempty bounded-density set whose distributional Fourier transform vanishes on an open interval has lower Beurling density at least the length of that interval, and equality at a zero-adjacent gap forces the set itself to be a single translated lattice.
-Along the decay-rate hierarchy, exponential decay restores uniform density with uniformly bounded discrepancy, whereas every stretched-exponential rate already refutes uniform density.
-In all higher dimensions, we construct uniformly discrete, relatively dense level-zero tilings realizing arbitrary prescribed cube and Euclidean-ball limit-density intervals whose point sets contain no non-degenerate parallelogram, ruling out every affine product decomposition and every nonzero translation symmetry.
+Whereas every bounded-density translational tiling of the real line at a nonzero level forces uniform density, uniform density fails completely at level zero, even for uniformly discrete sets and real even Schwartz tiles.
+In fact, arbitrary prescribed closed intervals are realized simultaneously as Beurling and nested symmetric density spectra across every spectral gap avoiding half-integer aliasing, yielding an elementary proof of Lev's theorem on level-zero-only sets.
+Beyond the disproof, we establish the sharp universal spectral-gap lower density bound with single-lattice rigidity for gaps adjacent to the origin, pinpoint exponential decay as the exact threshold on the stretched-exponential scale between forced uniform density and failure, and construct parallelogram-free (Sidon) irreducible tilings in every higher dimension.
+These results are verified in Lean.\footnotemark
 \end{abstract}
 
 \maketitle
+\setcounter{footnote}{1}
+\footnotetext[1]{\raggedright Theorems~1, 3, and~4, Corollary~1.2, and Theorem~2 (relatively dense sets, sharpness, and zero-adjacent rigidity) are proved in Lean~4 from Lean's three standard axioms alone, checked with \texttt{lake comparator} (\texttt{nanoda 0.4.32}), and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-08-000040&version=1} (full 13-result library: Corollary~1.1 also unconditional; \cite[Theorem~1.3]{KL21} in Theorem~2(1) and~\cite{Lan67} in Proposition~3.5(1) as explicit hypotheses); Lean source: {\scriptsize\url{https://github.com/david44hello/paper_kolountzakis-lev-level-zero-tilings/tree/v2.00/lean}}}
 
 \section{Introduction}
 
 We answer the Kolountzakis--Lev (2021) level-zero uniform-density problem~\cite[Sections~1.2 and~6.1]{KL21} in the negative: bounded-density translational tilings of $\R$ at level zero need not have uniform density.
 
-\begin{figure}[p]
+\begin{figure}[t]
 \centering
-\resizebox{0.76\textwidth}{!}{%
-\begin{tikzpicture}[>=Stealth, x=1.18cm, y=1.08cm, font=\small]
-  \definecolor{priorGreen}{RGB}{192,226,196}
-  \definecolor{newGreen}{RGB}{36,134,68}
-  \definecolor{newGreenFill}{RGB}{126,204,148}
-  \definecolor{priorRed}{RGB}{246,194,194}
-  \definecolor{priorRedInk}{RGB}{176,92,92}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth, x=1.08cm, y=1.04cm, font=\small]
   \definecolor{failRed}{RGB}{198,52,52}
   \definecolor{failRedFill}{RGB}{244,186,186}
   \definecolor{slateFill}{RGB}{216,222,230}
   \definecolor{openGray}{RGB}{238,240,242}
   \definecolor{inkGray}{RGB}{82,88,96}
 
-  \draw[black!35, rounded corners=3pt, fill=white, line width=0.6pt] (0.0, 17.55) rectangle (15.8, 18.82);
-  \node[anchor=west, font=\bfseries\scriptsize] at (0.22, 18.50) {Unified status:};
+  \node[font=\bfseries\normalsize] at (7.90, 6.72) {Kolountzakis--Lev (2021) Level-Zero Uniform-Density Problem ($w = 0$, shifted gap $(a, b)$)};
+  \node[font=\footnotesize, text=black!72] at (7.90, 6.32) {Nonzero level ($w \neq 0$): uniform density~\cite{KL96,KL21}. \quad Zero-adjacent ($a = 0$): uniform density~\cite[Lem.~3.2]{KL21}, $O(1)$ (Lem.~\ref{lem:isolated-origin}), lattice at $b = D^-$ (Thm.~\ref{thm:2}(2)).};
 
-  \fill[priorGreen, draw=green!45!black, line width=0.5pt] (2.48, 18.36) rectangle (2.98, 18.64);
-  \node[anchor=west, font=\scriptsize] at (3.10, 18.50) {Holds (prior)};
+  \node[font=\bfseries\small] at (3.65, 5.76) {BEFORE (Prior Literature)};
+  \node[font=\bfseries\small] at (12.15, 5.76) {AFTER (This Paper: Theorems~\ref{thm:1} \&~\ref{thm:2})};
+  \draw[-{Stealth[length=2.8mm,width=2.2mm]}, line width=1.3pt, black!75] (7.22, 5.76) -- (8.58, 5.76);
 
-  \fill[newGreenFill, draw=newGreen!80!black, line width=1.0pt] (5.65, 18.36) rectangle (6.15, 18.64);
-  \node[anchor=west, font=\scriptsize] at (6.28, 18.50) {\textbf{NEW:} Uniform density / rigidity};
+  \begin{scope}[shift={(0.20, 0.78)}]
+    \draw[black!35, rounded corners=3pt, fill=white, line width=0.6pt] (0.0, 0.0) rectangle (6.90, 4.74);
+    \begin{scope}[shift={(1.20, 0.58)}, x=1.0cm, y=1.0cm]
+      \fill[openGray] (0.0, 0.0) rectangle (5.25, 3.50);
+      \draw[inkGray, dashed, line width=0.65pt] (0.0, 3.50) -- (5.25, 3.50) -- (5.25, 0.0);
 
-  \fill[slateFill, draw=black!65, line width=0.8pt] (10.85, 18.36) rectangle (11.35, 18.64);
-  \fill[pattern=north west lines, pattern color=black!50] (10.85, 18.36) rectangle (11.35, 18.64);
-  \node[anchor=west, font=\scriptsize] at (11.48, 18.50) {\textbf{FORBIDDEN} (impossible)};
+      \draw[black!85, line width=2.5pt] (0.0, 0.0) -- (0.0, 3.50);
+      \node[rotate=90, anchor=south, font=\scriptsize\bfseries, text=black!78] at (-0.38, 1.75) {$D^- = 0$ forbidden (\cite{KL21})};
 
-  \fill[priorRed, draw=priorRedInk, dashed, line width=0.65pt] (2.48, 17.74) rectangle (2.98, 18.02);
-  \fill[pattern=horizontal lines, pattern color=priorRedInk!65] (2.48, 17.74) rectangle (2.98, 18.02);
-  \node[anchor=west, font=\scriptsize] at (3.10, 17.88) {Degenerate failure (prior)};
+      \node[font=\LARGE\bfseries, text=inkGray] at (2.68, 2.52) {?};
+      \node[align=center, font=\footnotesize, text=black!86] at (2.68, 1.48) {\textbf{Open (\cite[\S1.2 \& \S6.1]{KL21}):}\\Must $\Lambda$ have uniform density?\\No bound linking $b - a$ and $D^-$};
 
-  \fill[failRedFill, draw=failRed!85!black, line width=1.0pt] (6.80, 17.74) rectangle (7.30, 18.02);
-  \fill[pattern=north east lines, pattern color=failRed!80!black] (6.80, 17.74) rectangle (7.30, 18.02);
-  \node[anchor=west, font=\scriptsize] at (7.43, 17.88) {\textbf{NEW: FAILS} (non-uniform)};
-
-  \fill[openGray, draw=inkGray, dashed, line width=0.7pt] (11.55, 17.74) rectangle (12.05, 18.02);
-  \node[anchor=west, font=\scriptsize] at (12.18, 17.88) {Open / unknown};
-
-  \node[font=\bfseries\normalsize] at (3.65, 17.08) {BEFORE (Prior Literature)};
-  \node[font=\bfseries\normalsize] at (12.15, 17.08) {AFTER (This Paper)};
-  \draw[-{Stealth[length=3mm,width=2.4mm]}, line width=1.4pt, black!75] (7.20, 17.08) -- (8.60, 17.08);
-
-  \draw[black!25, rounded corners=4pt, fill=black!2] (0.0, 10.75) rectangle (15.8, 16.72);
-  \node[anchor=west, font=\bfseries\small] at (0.28, 16.38) {(A) Level-zero 1D phase diagram: $D^-(\Lambda)$ vs.\ spectral gap length $b-a$ (Theorems~\ref{thm:1} \&~\ref{thm:2})};
-  \node[anchor=west, font=\scriptsize, text=black!72] at (0.28, 16.02) {Nonzero level ($w \neq 0$): uniform density holds~\cite{KL96,KL21}. \quad Level zero ($w = 0$): shifted gaps $a > 0$ ($a = 0 \Rightarrow$ uniform density, Lem.~\ref{lem:isolated-origin}).};
-
-  \begin{scope}[shift={(0.32, 10.98)}]
-    \draw[black!35, rounded corners=2pt, fill=white] (0.0, 0.0) rectangle (6.72, 4.82);
-    \begin{scope}[shift={(1.20, 0.62)}, x=1.0cm, y=1.0cm]
-      \fill[openGray] (0.0, 0.0) rectangle (5.40, 3.60);
-      \draw[inkGray, dashed, line width=0.6pt] (0.0, 3.60) -- (5.40, 3.60) -- (5.40, 0.0);
-
-      \draw[black!80, line width=2.4pt] (0.0, 0.0) -- (0.0, 3.60);
-      \node[rotate=90, anchor=south, font=\tiny\bfseries, text=black!75] at (-0.36, 1.48) {$D^- = 0$ forbidden (\cite{KL21})};
-
-      \node[font=\Large\bfseries, text=inkGray] at (2.75, 2.55) {?};
-      \node[align=center, font=\scriptsize, text=black!84] at (2.75, 1.65) {\textbf{Open (\cite[\S1.2 \& \S6.1]{KL21}):}\\Must $\Lambda$ have uniform density?\\No bound linking $b - a$ and $D^-$};
-
-      \draw[->, black!85, line width=0.85pt] (0.0, 0.0) -- (5.75, 0.0) node[below left, font=\scriptsize] {$D^-(\Lambda)$};
-      \draw[->, black!85, line width=0.85pt] (0.0, 0.0) -- (0.0, 4.05) node[right, font=\scriptsize] {$b - a$ (gap length)};
-      \node[below, font=\tiny] at (0.0, -0.08) {$0$};
+      \draw[->, black!85, line width=0.9pt] (0.0, 0.0) -- (5.58, 0.0) node[below left, font=\footnotesize] {$D^-(\Lambda)$};
+      \draw[->, black!85, line width=0.9pt] (0.0, 0.0) -- (0.0, 3.92) node[right, font=\footnotesize] {$b - a$ (gap length)};
+      \node[below, font=\scriptsize] at (0.0, -0.08) {$0$};
       \draw[black!75] (3.00, -0.08) -- (3.00, 0.08);
-      \node[below, font=\tiny] at (3.00, -0.08) {$1$};
+      \node[below, font=\scriptsize] at (3.00, -0.08) {$1$};
       \draw[black!75] (-0.08, 3.00) -- (0.08, 3.00);
-      \node[left, font=\tiny] at (-0.14, 3.00) {$1$};
+      \node[left, font=\scriptsize] at (-0.12, 3.00) {$1$};
     \end{scope}
   \end{scope}
 
-  \draw[-{Stealth[length=2.8mm,width=2.2mm]}, line width=1.2pt, black!60] (7.42, 13.38) -- (8.38, 13.38);
+  \draw[-{Stealth[length=3.0mm,width=2.4mm]}, line width=1.35pt, black!65] (7.38, 3.15) -- (8.42, 3.15);
 
-  \begin{scope}[shift={(8.76, 10.98)}]
-    \draw[black!35, rounded corners=2pt, fill=white] (0.0, 0.0) rectangle (6.72, 4.82);
-    \begin{scope}[shift={(1.20, 0.62)}, x=1.0cm, y=1.0cm]
-      \fill[slateFill] (0.0, 0.0) -- (0.0, 3.60) -- (3.60, 3.60) -- cycle;
-      \fill[pattern=north west lines, pattern color=black!45] (0.0, 0.0) -- (0.0, 3.60) -- (3.60, 3.60) -- cycle;
+  \begin{scope}[shift={(8.70, 0.78)}]
+    \draw[black!35, rounded corners=3pt, fill=white, line width=0.6pt] (0.0, 0.0) rectangle (6.90, 4.74);
+    \begin{scope}[shift={(1.20, 0.58)}, x=1.0cm, y=1.0cm]
+      \fill[slateFill] (0.0, 0.0) -- (0.0, 3.50) -- (3.50, 3.50) -- cycle;
+      \fill[pattern=north west lines, pattern color=black!48] (0.0, 0.0) -- (0.0, 3.50) -- (3.50, 3.50) -- cycle;
 
-      \fill[openGray] (0.0, 0.0) -- (3.60, 3.60) -- (5.40, 3.60) -- (5.40, 2.70) -- cycle;
-      \draw[inkGray, dashed, line width=0.55pt] (3.60, 3.60) -- (5.40, 3.60) -- (5.40, 2.70);
+      \fill[openGray] (0.0, 0.0) -- (3.50, 3.50) -- (5.25, 3.50) -- (5.25, 2.625) -- cycle;
+      \draw[inkGray, dashed, line width=0.6pt] (3.50, 3.50) -- (5.25, 3.50) -- (5.25, 2.625);
 
-      \fill[failRedFill] (0.0, 0.0) -- (5.40, 2.70) -- (5.40, 0.0) -- cycle;
-      \fill[pattern=north east lines, pattern color=failRed!55!black] (0.0, 0.0) -- (5.40, 2.70) -- (5.40, 0.0) -- cycle;
+      \fill[failRedFill] (0.0, 0.0) -- (5.25, 2.625) -- (5.25, 0.0) -- cycle;
+      \fill[pattern=north east lines, pattern color=failRed!58!black] (0.0, 0.0) -- (5.25, 2.625) -- (5.25, 0.0) -- cycle;
 
-      \node[anchor=west, align=left, font=\tiny, text=black!88, fill=white, fill opacity=0.94, text opacity=1, draw=black!45, line width=0.5pt, rounded corners=1.5pt, inner sep=1.3pt] at (0.08, 3.16) {\textbf{FORBIDDEN}\\$b - a > D^-$\\(Thm.~\ref{thm:2}(1))};
+      \node[anchor=west, align=left, font=\scriptsize, text=black!90, fill=white, fill opacity=0.95, text opacity=1, draw=black!50, line width=0.55pt, rounded corners=2pt, inner sep=1.5pt] at (0.10, 2.94) {\textbf{FORBIDDEN}\\$b - a > D^-$\\(Thm.~\ref{thm:2}(1))};
 
-      \draw[black!85, line width=1.9pt] (0.0, 0.0) -- (3.60, 3.60)
-        node[pos=0.46, sloped, font=\tiny\bfseries, text=black!88, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.0pt, rounded corners=1pt] {$b{-}a = D^-$ ($a{=}0 \Rightarrow$ lattice)};
-      \draw[failRed!85!black, dashed, line width=1.15pt] (0.0, 0.0) -- (5.40, 2.70)
-        node[pos=0.68, sloped, font=\tiny\bfseries, text=failRed!80!black, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.4pt, rounded corners=1pt] {$b - a = \frac{1}{2}D^-$};
+      \draw[black!88, line width=2.0pt] (0.0, 0.0) -- (3.50, 3.50)
+        node[pos=0.52, sloped, font=\scriptsize\bfseries, text=black!90, fill=white, fill opacity=0.96, text opacity=1, inner sep=1.2pt, rounded corners=1.2pt] {$b - a = D^-$};
 
-      \node[align=center, font=\tiny, text=inkGray] at (4.50, 3.08) {\textbf{? Open}\\non-uniform\\($a > 0$)};
+      \draw[failRed!85!black, dashed, line width=1.25pt] (0.0, 0.0) -- (5.25, 2.625)
+        node[pos=0.68, sloped, above, yshift=1.2pt, font=\scriptsize\bfseries, text=failRed!82!black, fill=white, fill opacity=0.96, text opacity=1, inner sep=1.2pt, rounded corners=1.2pt] {$b - a = \frac{1}{2}D^-$};
 
-      \node[anchor=east, align=center, font=\tiny, scale=0.80, text=failRed!75!black, fill=white, fill opacity=0.95, text opacity=1, draw=failRed!80!black, line width=0.7pt, rounded corners=1.5pt, inner sep=1.4pt] at (5.30, 0.62) {\textbf{DISPROVED (Thm.~\ref{thm:1})}\\All $[D^-, D^+]$, nested\\$[d_-, d_+]$ ($a > 0$)};
+      \node[align=center, font=\scriptsize, text=inkGray] at (4.30, 3.06) {\textbf{? Open}\\non-uniform};
 
-      \draw[->, black!85, line width=0.85pt] (0.0, 0.0) -- (5.75, 0.0) node[below left, font=\scriptsize] {$D^-(\Lambda)$};
-      \draw[->, black!85, line width=0.85pt] (0.0, 0.0) -- (0.0, 4.05) node[right, font=\scriptsize] {$b - a$ (gap length)};
-      \node[below, font=\tiny] at (0.0, -0.08) {$0$};
+      \node[anchor=east, align=center, font=\tiny, text=failRed!78!black, fill=white, fill opacity=0.96, text opacity=1, draw=failRed!82!black, line width=0.75pt, rounded corners=2pt, inner sep=1.5pt] at (5.16, 0.62) {\textbf{DISPROVED (Thm.~\ref{thm:1})}\\All Beurling \& nested\\symmetric intervals};
+
+      \draw[->, black!85, line width=0.9pt] (0.0, 0.0) -- (5.58, 0.0) node[below left, font=\footnotesize] {$D^-(\Lambda)$};
+      \draw[->, black!85, line width=0.9pt] (0.0, 0.0) -- (0.0, 3.92) node[right, font=\footnotesize] {$b - a$ (gap length)};
+      \node[below, font=\scriptsize] at (0.0, -0.08) {$0$};
       \draw[black!75] (3.00, -0.08) -- (3.00, 0.08);
-      \node[below, font=\tiny] at (3.00, -0.08) {$1$};
+      \node[below, font=\scriptsize] at (3.00, -0.08) {$1$};
       \draw[black!75] (-0.08, 3.00) -- (0.08, 3.00);
-      \node[left, font=\tiny] at (-0.12, 3.00) {$1$};
+      \node[left, font=\scriptsize] at (-0.12, 3.00) {$1$};
     \end{scope}
   \end{scope}
 
-  \draw[black!25, rounded corners=4pt, fill=black!2] (0.0, 5.55) rectangle (15.8, 10.48);
-  \node[anchor=west, font=\bfseries\small] at (0.28, 10.14) {(B) Tile decay-rate phase diagram: $|x|$ vs.\ $-\log|f(x)|$ (sharp wall at $p = 1$, Theorem~\ref{thm:3})};
+  \draw[black!30, rounded corners=3pt, fill=white, line width=0.55pt] (0.20, 0.00) rectangle (15.60, 0.54);
 
-  \begin{scope}[shift={(0.32, 5.80)}]
-    \draw[black!35, rounded corners=2pt, fill=white] (0.0, 0.0) rectangle (6.72, 4.06);
-    \begin{scope}[shift={(1.10, 0.56)}, x=1.0cm, y=1.0cm]
-      \fill[priorGreen] (0.0, 0.0) rectangle (1.32, 3.05);
-      \draw[green!45!black, line width=0.9pt] (1.32, 0.0) -- (1.32, 3.05);
-      \node[align=center, font=\tiny, text=green!20!black] at (0.66, 1.85) {\textbf{Compact}\\support\\Periodic\\[-1pt]\cite{LM91,KL96}};
+  \fill[slateFill, draw=black!65, line width=0.7pt] (0.55, 0.15) rectangle (1.05, 0.39);
+  \fill[pattern=north west lines, pattern color=black!50] (0.55, 0.15) rectangle (1.05, 0.39);
+  \node[anchor=west, font=\scriptsize] at (1.16, 0.27) {\textbf{Forbidden} ($b - a > D^-$, Thm.~\ref{thm:2}(1))};
 
-      \fill[openGray] (1.32, 0.0) rectangle (5.35, 3.05);
-      \draw[inkGray, dashed, line width=0.6pt] (1.32, 3.05) -- (5.35, 3.05) -- (5.35, 0.0);
+  \fill[failRedFill, draw=failRed!85!black, line width=0.85pt] (6.55, 0.15) rectangle (7.05, 0.39);
+  \fill[pattern=north east lines, pattern color=failRed!80!black] (6.55, 0.15) rectangle (7.05, 0.39);
+  \node[anchor=west, font=\scriptsize] at (7.16, 0.27) {\textbf{Disproved} (non-uniform, Thm.~\ref{thm:1})};
 
-      \node[font=\Large\bfseries, text=inkGray] at (3.34, 2.05) {?};
-      \node[align=center, font=\scriptsize, text=black!82] at (3.34, 1.15) {\textbf{Open:}\\Exact decay threshold\\for uniform density unknown};
-
-      \draw[->, black!85, line width=0.85pt] (0.0, 0.0) -- (5.70, 0.0) node[below left, font=\scriptsize] {$|x|$};
-      \draw[->, black!85, line width=0.85pt] (0.0, 0.0) -- (0.0, 3.38) node[right, font=\scriptsize] {$-\log|f(x)|$ (faster decay $\uparrow$)};
-      \node[below, font=\tiny] at (1.32, -0.06) {$R_0$};
-    \end{scope}
-  \end{scope}
-
-  \draw[-{Stealth[length=2.8mm,width=2.2mm]}, line width=1.2pt, black!60] (7.42, 7.82) -- (8.38, 7.82);
-
-  \begin{scope}[shift={(8.76, 5.80)}]
-    \draw[black!35, rounded corners=2pt, fill=white] (0.0, 0.0) rectangle (6.72, 4.06);
-    \begin{scope}[shift={(1.10, 0.56)}, x=1.0cm, y=1.0cm]
-      \fill[priorGreen] (0.0, 0.0) rectangle (1.32, 3.05);
-      \draw[green!45!black, line width=0.85pt] (1.32, 0.0) -- (1.32, 0.78);
-      \draw[newGreen!70!black, line width=1.2pt] (1.32, 0.78) -- (1.32, 3.05);
-
-      \fill[newGreenFill] (1.32, 0.78) -- (1.32, 3.05) -- (5.15, 3.05) -- cycle;
-
-      \fill[failRedFill] (1.32, 0.0) -- (1.32, 0.78) -- (5.15, 3.05) -- (5.35, 3.05) -- (5.35, 0.0) -- cycle;
-      \fill[pattern=north east lines, pattern color=failRed!36!black] (1.32, 0.0) -- (1.32, 0.78) -- (5.15, 3.05) -- (5.35, 3.05) -- (5.35, 0.0) -- cycle;
-
-      \draw[newGreen!60!black, line width=1.2pt, domain=1.32:3.98, samples=45] plot (\x, {0.78 + 0.5927*(\x - 1.32) + 0.10*(\x - 1.32)^2});
-      \node[font=\tiny\bfseries, scale=0.88, text=green!14!black] at (2.26, 2.18) {$|x|^2$ ($p{=}2$)};
-
-      \draw[failRed!80!black, line width=1.25pt, domain=1.32:5.30, samples=45] plot (\x, {0.62*(\x)^0.70});
-      \draw[failRed!75!black, densely dashed, line width=1.2pt, domain=1.32:5.30, samples=45] plot (\x, {0.58*(\x)^0.45});
-      \draw[black!78, densely dotted, line width=1.25pt, domain=1.32:5.30, samples=45] plot (\x, {0.46*ln(1+\x)});
-      \node[font=\tiny\bfseries, text=failRed!75!black, fill=white, fill opacity=0.92, text opacity=1, inner sep=0.7pt, rounded corners=0.8pt] at (4.76, 2.02) {$|x|^{0.7}$};
-      \node[font=\tiny\bfseries, text=failRed!75!black, fill=white, fill opacity=0.92, text opacity=1, inner sep=0.7pt, rounded corners=0.8pt] at (3.56, 1.24) {$|x|^{0.45}$};
-      \node[font=\tiny\bfseries, text=black!80, fill=white, fill opacity=0.92, text opacity=1, inner sep=0.7pt, rounded corners=0.8pt] at (4.92, 0.96) {$\Sc(\R)$};
-
-      \draw[black, line width=1.9pt] (1.32, 0.78) -- (5.15, 3.05)
-        node[pos=0.50, sloped, below, yshift=-2.0pt, font=\tiny\bfseries, text=black, fill=white, fill opacity=0.95, text opacity=1, inner sep=1pt, rounded corners=1pt] {Sharp wall: $\delta|x|$ ($p = 1$)};
-
-      \node[align=center, font=\tiny, text=green!20!black] at (0.66, 1.85) {\textbf{Compact}\\support\\Periodic\\[-1pt]\cite{LM91,KL96}};
-
-      \node[anchor=west, align=center, font=\tiny, scale=0.78, text=green!14!black, fill=white, fill opacity=0.95, text opacity=1, draw=newGreen!80!black, line width=0.55pt, rounded corners=1.2pt, inner sep=1.4pt] at (1.38, 2.74) {\textbf{NEW (Thm.~\ref{thm:3}(1))}\\Uniform, $O(1)$};
-
-      \node[anchor=east, align=center, font=\tiny\bfseries, scale=0.78, text=failRed!75!black, fill=white, fill opacity=0.95, text opacity=1, draw=failRed!80!black, line width=0.6pt, rounded corners=1.2pt, inner sep=1.3pt] at (5.26, 0.30) {NEW (Thm.~\ref{thm:3}(2)): FAILS\\$0 < p < 1$ \& $\Sc(\R)$};
-
-      \draw[->, black!85, line width=0.85pt] (0.0, 0.0) -- (5.70, 0.0) node[below left, font=\scriptsize] {$|x|$};
-      \draw[->, black!85, line width=0.85pt] (0.0, 0.0) -- (0.0, 3.38) node[right, font=\scriptsize] {$-\log|f(x)|$ (faster decay $\uparrow$)};
-      \node[below, font=\tiny] at (1.32, -0.06) {$R_0$};
-    \end{scope}
-  \end{scope}
-
-  \draw[black!25, rounded corners=4pt, fill=black!2] (0.0, 0.0) rectangle (15.8, 5.30);
-  \node[anchor=west, font=\bfseries\small] at (0.28, 4.98) {(C) Higher dimensions $\R^d$ ($d \ge 2$): degenerate 1D prior strip vs.\ full-space irreducible set (Theorem~\ref{thm:4})};
-
-  \begin{scope}[shift={(0.32, 0.24)}]
-    \draw[inkGray, dashed, line width=0.85pt, rounded corners=2pt, fill=openGray] (0.0, 0.0) rectangle (6.72, 4.44);
-    \fill[priorRed, draw=priorRedInk, dashed, line width=0.65pt] (0.48, 2.26) rectangle (6.00, 2.66);
-    \fill[pattern=horizontal lines, pattern color=priorRedInk!65] (0.48, 2.26) rectangle (6.00, 2.66);
-    \draw[->, black!75, line width=0.7pt] (0.45, 2.46) -- (6.10, 2.46) node[right, font=\tiny] {$x_1$};
-    \draw[->, black!75, line width=0.7pt] (3.40, 0.96) -- (3.40, 4.22) node[right, font=\tiny] {$x_2$};
-    \foreach \x in {0.90, 1.40, 1.90, 2.40, 2.90, 3.40, 3.90, 4.40, 4.90, 5.40, 5.86} {
-      \fill[white] (\x, 2.46) circle (2.4pt);
-      \fill[priorRedInk] (\x, 2.46) circle (1.95pt);
-    }
-    \node[fill=white, draw=priorRedInk, line width=0.7pt, rounded corners=2pt, inner sep=2.2pt, font=\scriptsize, text=failRed!60!black, align=center] at (3.36, 3.34) {Prior degenerate 1D strip $\Gamma \times \{0\}$ (\cite[\S1.2]{KL21})\\or trivial reducible products $\Z \times S$};
-    \node[fill=white, draw=inkGray, dashed, rounded corners=2pt, inner sep=2.4pt, font=\scriptsize, text=inkGray, align=center] at (3.36, 0.56) {\textbf{? Open:} Full-space relatively dense,\\irreducible non-uniform $\Lambda \subset \R^d$?};
-  \end{scope}
-
-  \draw[-{Stealth[length=2.8mm,width=2.2mm]}, line width=1.2pt, black!60] (7.42, 2.46) -- (8.38, 2.46);
-
-  \begin{scope}[shift={(8.76, 0.24)}]
-    \draw[failRed!85!black, rounded corners=2pt, fill=white, line width=1.0pt] (0.0, 0.0) rectangle (6.72, 4.44);
-    \fill[failRedFill, opacity=0.22, rounded corners=2pt] (0.0, 0.0) rectangle (6.72, 4.44);
-    \fill[pattern=north east lines, pattern color=failRed!68, rounded corners=2pt] (0.0, 0.0) rectangle (6.72, 4.44);
-    \draw[->, black!75, line width=0.7pt] (0.45, 2.46) -- (6.10, 2.46) node[right, font=\tiny, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.8pt] {$x_1$};
-    \draw[->, black!75, line width=0.7pt] (3.40, 0.96) -- (3.40, 4.22) node[right, font=\tiny, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.8pt] {$x_2$};
-    \node[font=\tiny\bfseries, text=failRed!75!black, fill=white, fill opacity=0.90, text opacity=1, inner sep=1pt] at (1.55, 4.14) {dense ($D^+$)};
-    \node[font=\tiny\bfseries, text=failRed!75!black, fill=white, fill opacity=0.90, text opacity=1, inner sep=1pt] at (5.18, 4.14) {sparse ($D^-$)};
-    \foreach \x/\y in {
-      0.69/1.2019, 0.95/1.3970, 1.21/1.2531, 1.66/1.4917, 1.92/1.3600, 2.37/1.3451, 2.89/1.2010, 3.68/1.3496, 4.64/1.4923, 5.71/1.1792,
-      0.71/2.0455, 0.97/2.0462, 1.32/1.9924, 1.56/2.0623, 1.92/2.1504, 2.42/2.1106, 2.99/2.0440, 3.68/1.8526, 4.69/2.1423, 5.75/2.0897,
-      0.67/2.8372, 0.90/2.9854, 1.20/2.9315, 1.63/3.0020, 1.95/2.8574, 2.40/2.7962, 2.89/2.8220, 3.67/2.7965, 4.71/3.0441, 5.81/2.9946,
-      0.71/3.6351, 0.92/3.8191, 1.20/3.6782, 1.66/3.5252, 1.94/3.5513, 2.37/3.6469, 2.95/3.7939, 3.77/3.5250, 4.70/3.5190, 5.79/3.6046
-    } {
-      \fill[white] (\x, \y) circle (2.35pt);
-      \fill[failRed!85!black] (\x, \y) circle (1.85pt);
-    }
-    \node[fill=white, draw=failRed!85!black, line width=0.8pt, rounded corners=2pt, inner sep=2.2pt, font=\scriptsize, align=center] at (3.36, 0.56) {\textbf{NEW (Thm.~\ref{thm:4}):} Full-space, relatively dense,\\arbitrary $[D^-, D^+]$; \textbf{zero parallelograms}};
-  \end{scope}
+  \fill[openGray, draw=inkGray, dashed, line width=0.7pt] (12.30, 0.15) rectangle (12.80, 0.39);
+  \node[anchor=west, font=\scriptsize] at (12.91, 0.27) {Open / unknown (?)};
 \end{tikzpicture}%
 }
-\caption{Visual phase diagrams comparing our main results against prior literature (\emph{BEFORE} on the left, \emph{AFTER} on the right). (A)~In the isotropic $(D^-(\Lambda), b-a)$ plane for level-zero tilings with shifted spectral gap $(a, b)$ ($a > 0$; for $a = 0$, Lemma~\ref{lem:isolated-origin} forces uniform density for all $b \le D^-$), prior work ruled out only the vertical boundary $D^- = 0$ (\cite[Theorem~1.3]{KL21}; Lev~\cite{Lev22} constructed a single uniform-density-$1$ level-zero-only set). Theorem~\ref{thm:2}(1) forbids the entire slate-hatched wedge $b - a > D^-$ (with single-lattice rigidity at $a = 0$ on the sharp diagonal $b - a = D^-$, Theorem~\ref{thm:2}(2)), while Theorem~\ref{thm:1} disproves uniform density throughout the red-hatched wedge $0 < b - a < \frac{1}{2}D^-$ for arbitrary $[D^-, D^+]$ and nested $[d_-, d_+]$, leaving non-uniform existence open only for $\frac{1}{2}D^- \le b - a \le D^-$ ($a > 0$). (B)~In the semilog tile-decay plane $(|x|, -\log|f(x)|)$, the straight exponential line $\delta|x|$ ($p = 1$) forms a sharp linear wall separating convex/exponential decay (uniform density with $O(1)$ discrepancy, Theorem~\ref{thm:3}(1)) from every concave stretched-exponential rate $\exp(-c|x|^p)$ ($0 < p < 1$) and $\Sc(\R)$ (non-uniform density, Theorem~\ref{thm:3}(2)). (C)~In $\R^d$ ($d \ge 2$), the known pale-red degenerate 1D slice $\Gamma \times \{0\}$ (\cite[\S1.2]{KL21}) inside an otherwise open 2D space expands to a full-space bold-red relatively dense set with varying density and zero parallelograms (Theorem~\ref{thm:4}). (Panels~(A)--(C) benchmark our theorems against the published pre-2026 literature~\cite{LM91,KL96,KL21,Lev22}; Table~\ref{tab:before-after} and Section~\ref{sec:related} compare in detail against the independent concurrent preprints~\cite{Bjo26,Bor26}.)}
+\caption{Phase diagram of the Kolountzakis--Lev (2021) level-zero uniform-density problem in the $(D^-(\Lambda), b - a)$ plane for shifted spectral gaps $(a, b)$ ($a > 0$; at $a = 0$, uniform density holds by~\cite[Lemma~3.2]{KL21} and Lemma~\ref{lem:isolated-origin} upgrades this to $O(1)$ discrepancy, with single-lattice rigidity at $b = D^-$ by Theorem~\ref{thm:2}(2)). Prior published work ruled out only $D^- = 0$~\cite[Theorem~1.3]{KL21}; Theorem~\ref{thm:2}(1) forbids $b - a > D^-$ (see Figure~\ref{fig:thm2-phase} for shifted-gap equality examples) and Theorem~\ref{thm:1} disproves uniform density throughout $0 < b - a < \frac{1}{2}D^-$ for arbitrary prescribed Beurling and nested symmetric density intervals. See Figures~\ref{fig:decay-phase} and~\ref{fig:thm4-2d} for Theorems~\ref{thm:3} and~\ref{thm:4}, and Table~\ref{tab:before-after} for recent preprints~\cite{Bjo26,Bor26} (independent negative resolution in~\cite{Bor26}).}
 \label{fig:before-after}
 \end{figure}
 
@@ -275,29 +160,28 @@ We say that $f + \Lambda$ is a \emph{tiling of $\R$ at level $w \in \C$} if
 \end{equation}
 with the series converging absolutely almost everywhere.
 When $f = \one_\Omega$ and $w = 1$, this reduces to a geometric tiling of $\R$ by translates of $\Omega$.
-For general integrable functions $f$, the translated copies may overlap and cancel harmonically, connecting translational tiling to Fourier quasicrystals~\cite{KL21,Tse26}, uncertainty principles~\cite{HJ94}, sampling and interpolation~\cite{Lan67,OU16}, and stealthy point configurations~\cite{Bjo26}.
+For general $f \in L^1(\R)$, translates may overlap and cancel harmonically, linking translational tiling to Fourier quasicrystals~\cite{KL21,Tse26}, uncertainty principles~\cite{HJ94}, sampling~\cite{Lan67,OU16}, and stealthy point processes~\cite{Bjo26}.
 
-A central theme since the foundational work of Leptin and M\"uller (1991)~\cite{LM91} and Kolountzakis and Lagarias (1996)~\cite{KL96} is how rigidly~\eqref{eq:tiling} constrains the spatial distribution of $\Lambda$.
-At any \emph{nonzero} level $w \neq 0$, Kolountzakis and Lagarias~\cite[Lemma~2.3]{KL96} proved that $\int_{\R} f \neq 0$ and $\Lambda$ has an ordinary density; Kolountzakis and Lev~\cite[Theorem~1.1]{KL21} upgraded this to \emph{uniform density}:
+Since Leptin--M\"uller~\cite{LM91} and Kolountzakis--Lagarias~\cite{KL96}, a central question is how rigidly~\eqref{eq:tiling} constrains $\Lambda$.
+At any \emph{nonzero} level $w \neq 0$, \cite[Lemma~2.3]{KL96} proved $\int_{\R} f \neq 0$ and existence of ordinary density, which Kolountzakis and Lev~\cite[Theorem~1.1]{KL21} upgraded to \emph{uniform density} with $D(\Lambda) = w / \int_{\R} f$:
 \[
-\#\bigl(\Lambda \cap [x, x+R)\bigr) = D(\Lambda)\,R + o(R) \qquad (R \to +\infty, \text{ uniformly in } x \in \R),
+\#\bigl(\Lambda \cap [x, x+R)\bigr) = D(\Lambda)\,R + o(R) \qquad (R \to +\infty, \text{ uniformly in } x \in \R).
 \]
-with $D(\Lambda) = w / \int_{\R} f$.
 At \emph{level zero} ($w = 0$), this formula breaks down.
 Kolountzakis and Lagarias~\cite[Lemma~2.4 and p.~660]{KL96} proved $\int_{\R} f = 0$ for compactly supported tiles and conjectured it for all $f \in L^1(\R)$; Kolountzakis and Lev~\cite[Theorems~1.2 and~1.3]{KL21} proved that conjecture in full generality and showed further that every nonempty bounded-density level-zero tiling set $\Lambda \subset \R$ must be \emph{relatively dense} (meaning its lower Beurling density satisfies $D^-(\Lambda) > 0$), ruling out density-zero sets in dimension one.
-In their 2021 \emph{Discrete Analysis} survey, Kolountzakis and Lev then posed the flagship open problem~\cite[Sections~1.2 and~6.1]{KL21}:
+In their 2021 \emph{Discrete Analysis} survey, Kolountzakis and Lev then posed the central open problem~\cite[Sections~1.2 and~6.1]{KL21}:
 \begin{quote}
 \emph{If $f + \Lambda$ is a bounded-density tiling of $\R$ at level zero---that is, $\Lambda$ admits a level-zero tiling by some nonzero $f \in L^1(\R)$, which is equivalent to $\widehat{\delta_\Lambda} = 0$ on some open interval $(a, b)$---must $\Lambda$ have a uniform density $D(\Lambda)$?}
 \end{quote}
 The question was made subtle by Lev~\cite{Lev22} (cited as~\cite[Theorem~1.4]{KL21}), who constructed a bounded-density set $\Lambda \subset \R$ admitting level-zero tilings yet no nonzero-level tiling at all, showing that the nonzero-level uniform-density theorem cannot be applied directly.
 Because Lev's example was a perturbation of $\Z$ of uniform density~$1$, it remained open whether a spectral gap alone enforces uniform density.
 
-Subsequent to posting the first version of this paper, the author became aware of an independent contribution by Boruszewski~\cite{Bor26} (posted December~3, 2026), prompting this revision.
-Our independent diffeomorphism--Banach construction answers~\cite[Section~6.1]{KL21} in the negative and establishes four major results not addressed in~\cite{Bor26}: simultaneous realization of arbitrary compact Beurling and nested symmetric density spectra across all alias-free half-windows of every order $m \ge 0$ up to $b - a < D^-/2$ (Theorem~\ref{thm:1} and Corollaries~\ref{cor:1.1}--\ref{cor:1.2}); the sharp universal spectral-gap lower bound $D^-(\Lambda) \ge b - a$ and deterministic zero-adjacent single-lattice rigidity (Theorem~\ref{thm:2}); exponential decay as the exact threshold between forced uniform density (with $O(1)$ discrepancy) and stretched-exponential failure (Theorem~\ref{thm:3}); and zero-parallelogram totally irreducible tilings in every dimension $d \ge 2$ realizing prescribed cube and Euclidean-ball spectra (Theorem~\ref{thm:4}).
-Complementarily, \cite{Bor26} also answers~\cite[Section~6.1]{KL21} in the negative by a different method (a satellite-pair contraction on a narrow spectral band around $\pm 1/3$), establishing arbitrary density ratios $D^+(\Lambda)/D^-(\Lambda) \in [1, \infty)$ on a fixed Schwartz tile together with higher-dimensional relative-density characterizations, compact-support gap bounds, and radial 2D non-product superpositions (see Section~\ref{sec:related} and Table~\ref{tab:before-after} for a detailed comparison).
+An independent concurrent preprint by Boruszewski~\cite{Bor26} (December~3, 2026) also answers~\cite[Section~6.1]{KL21} in the negative.
+Our independent diffeomorphism--Banach construction establishes four main results not addressed in~\cite{Bor26}: simultaneous prescription of arbitrary compact Beurling and nested symmetric density intervals across all alias-free half-windows up to $b - a < D^-/2$ (Theorem~\ref{thm:1} and Corollaries~\ref{cor:1.1}--\ref{cor:1.2}); the sharp universal spectral-gap bound $D^-(\Lambda) \ge b - a$ with deterministic zero-adjacent single-lattice rigidity (Theorem~\ref{thm:2}); the exact exponential versus stretched-exponential decay dichotomy with $O(1)$ discrepancy (Theorem~\ref{thm:3}); and parallelogram-free (Sidon) irreducible tilings in every dimension $d \ge 2$ with prescribed cube and Euclidean-ball spectra (Theorem~\ref{thm:4}).
+Complementarily, \cite{Bor26} achieves arbitrary density ratios $D^+(\Lambda)/D^-(\Lambda) \in [1, \infty)$ on a fixed Schwartz tile around $\pm 1/3$, together with higher-dimensional relative-density characterizations, compact-support gap bounds, and radial 2D non-product superpositions (see Table~\ref{tab:before-after} and Section~\ref{sec:related}).
 
 \subsection{Main results}
-Figure~\ref{fig:before-after} and Table~\ref{tab:before-after} summarize the landscape before and after this paper.
+Figure~\ref{fig:before-after} and Table~\ref{tab:before-after} summarize our main results alongside prior work.
 We now state our four main theorems in detail.
 
 Throughout the paper, for $f \in L^1(\R^d)$ we normalize the Fourier transform by
@@ -341,16 +225,16 @@ Then there exist a uniformly discrete set $\Lambda \subset \R$ and a nonzero rea
 \textbf{Best result before this paper} & \textbf{New result (this paper)} \\
 \midrule
 Open since Kolountzakis--Lev~\cite[\S1.2, \S6.1]{KL21} ($w \neq 0$ rigidity~\cite{KL96,KL21}; qualitative $D^-(\Lambda) > 0$~\cite[Thm.~1.3]{KL21}; uniform-density level-zero-only sets~\cite{Lev22}). Independently, Boruszewski~\cite{Bor26} (concurrent preprint, Dec.~3, 2026) refuted~\cite[\S6.1]{KL21} on $|t \pm 1/3| < 10^{-12}$ with arbitrary ratios $D^+(\Lambda)/D^-(\Lambda) \in [1, \infty)$ on a fixed Schwartz tile.
-& \textbf{Theorem~\ref{thm:1} (Disproof of \cite[\S1.2, \S6.1]{KL21}):} Independent disproof realizing arbitrary prescribed compact spectra $\ABeur(\Lambda) = [D^-, D^+]$ and nested $\Asym(\Lambda) = [d_-, d_+]$ across all alias-free half-windows of every order $m \ge 0$ (up to $b - a < D^-/2$); separates $d(\Lambda)$ from $D(\Lambda)$ (Cor.~\ref{cor:1.1}) and gives an elementary proof of Lev's theorem (Cor.~\ref{cor:1.2}). \\
+& \textbf{Theorem~\ref{thm:1} (Disproof of \cite[\S1.2, \S6.1]{KL21}):} Independent disproof realizing arbitrary prescribed compact intervals $\ABeur(\Lambda) = [D^-, D^+]$ and nested $\Asym(\Lambda) = [d_-, d_+]$ across all alias-free half-windows of every order $m \ge 0$ (up to $b - a < D^-/2$); separates $d(\Lambda)$ from $D(\Lambda)$ (Cor.~\ref{cor:1.1}) and gives an elementary proof of Lev's theorem (Cor.~\ref{cor:1.2}). \\
 \midrule
 Qualitative relative density $D^-(\Lambda) > 0$~\cite[Thm.~1.3]{KL21}; independently, Bj\"orklund~\cite{Bjo26} established lattice-induction characterizations and stealthy Delone realizations for stationary point processes whose Bartlett spectrum vanishes near~$0$.
 & \textbf{Theorem~\ref{thm:2} (Sharp bound \& lattice rigidity):} Every nonempty bounded-density $\Lambda \subset \R$ with $\widehat{\delta_\Lambda}|_{(a,b)} = 0$ satisfies $D^-(\Lambda) \ge b - a$ (deterministic, no uniform separation); at $a = 0$ and $D^-(\Lambda) = b$, $\Lambda$ itself must be a single translated lattice $\lambda_0 + b^{-1}\Z$. \\
 \midrule
-Compact support forced periodic structure~\cite{LM91,KL96}; the decay threshold between forced uniform density and failure was open.
-& \textbf{Theorem~\ref{thm:3} (Decay-rate dichotomy):} Exponential decay $\int |f(x)| e^{\delta|x|}\,dx < \infty$ forces uniform density with $O(1)$ discrepancy; every stretched-exponential rate $\exp(-c|x|^p)$ ($0 < p < 1$) refutes uniform density. \\
+Compact support forced periodic structure (signed/level-zero~\cite{KL96}; $w = 1$~\cite{LM91}); the decay threshold on the stretched-exponential scale was open.
+& \textbf{Theorem~\ref{thm:3} (Decay-rate dichotomy):} Exponential decay $\int |f(x)| e^{\delta|x|}\,dx < \infty$ forces uniform density with $O(1)$ discrepancy (upgrading~\cite[Thm.~2.1, Lem.~3.2]{KL21}); every stretched-exponential rate $\exp(-c|x|^p)$ ($0 < p < 1$) refutes uniform density. \\
 \midrule
-Kolountzakis--Lev~\cite[\S1.2]{KL21} noted degenerate slices $\Gamma \times \{0\}$, and Boruszewski~\cite{Bor26} constructed non-product 2D superpositions $(\Lambda_1 \times \Z) \sqcup (\Z \times (\Lambda_2 + \frac{1}{2}))$ for radial tiles (which retain parallelograms); zero-parallelogram irreducible tilings in $\R^d$ were not established.
-& \textbf{Theorem~\ref{thm:4} (Higher dimensions $\R^d$, $d \ge 2$):} Uniformly discrete, relatively dense level-zero Schwartz tilings in $\R^d$ realizing arbitrary cube and ball spectra $[D^-, D^+]$ and nested $[d_-, d_+]$ with the zero-parallelogram property (no affine product decomposition or nonzero translation symmetry). \\
+Kolountzakis--Lev~\cite[\S1.2]{KL21} noted degenerate slices $\Gamma \times \{0\}$, and Boruszewski~\cite{Bor26} constructed non-product 2D superpositions $(\Lambda_1 \times \Z) \sqcup (\Z \times (\Lambda_2 + \frac{1}{2}))$ for radial tiles (which retain parallelograms); parallelogram-free irreducible tilings in $\R^d$ were not established.
+& \textbf{Theorem~\ref{thm:4} (Higher dimensions $\R^d$, $d \ge 2$):} Uniformly discrete, relatively dense, non-radial level-zero Schwartz tilings in $\R^d$ realizing arbitrary cube and ball density intervals $[D^-, D^+]$ and nested $[d_-, d_+]$ with the zero-parallelogram (Sidon) property (no affine product decomposition or nonzero translation symmetry). \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -380,7 +264,7 @@ The universal constant~$1$ is sharp: for every $s > 0$, the lattice $s^{-1}\Z$ h
 \end{theorem}
 
 \needspace{5\baselineskip}
-Between compact support (which forces periodic structure~\cite{LM91,KL96}) and Schwartz decay (Theorem~\ref{thm:1}), Theorem~\ref{thm:3} pinpoints the exact decay-rate threshold at exponential decay on the stretched-exponential scale.
+Between compact support (which forces periodic structure~\cite{KL96}, following~\cite{LM91} at $w = 1$) and Schwartz decay (Theorem~\ref{thm:1}), Theorem~\ref{thm:3} pinpoints the exact decay-rate threshold at exponential decay on the stretched-exponential scale.
 
 \begin{theorem}[Exact exponential versus stretched-exponential decay dichotomy]\label{thm:3}
 Let $\Lambda \subset \R$ be nonempty of bounded density.
@@ -420,11 +304,9 @@ In particular, $\Lambda$ is not an invertible affine image $A(\Gamma_1 \times \G
 \end{enumerate}
 \end{theorem}
 
-\subsection{Related recent literature and logical ingredients}\label{sec:related}
-Three recent preprints illuminate neighboring frontiers.
-Most directly, Boruszewski~\cite{Bor26} (posted December~3, 2026) independently answers~\cite[Section~6.1]{KL21} in the negative.
-Our diffeomorphism--Banach framework independently resolves~\cite[Section~6.1]{KL21} and develops four technical directions not addressed in~\cite{Bor26}: exact prescription of simultaneous Beurling and nested symmetric density spectra across every alias-free half-window of order $m \ge 0$ up to the Landau barrier $b - a < D^-/2$ (Theorem~\ref{thm:1} and Corollary~\ref{cor:1.1}); the sharp quantitative bound $D^-(\Lambda) \ge b - a$, deterministic zero-adjacent single-lattice rigidity, and exact linearization obstructions (Theorem~\ref{thm:2} and Proposition~\ref{prop:obstructions}); the sharp exponential versus stretched-exponential decay dichotomy with $O(1)$ discrepancy (Theorem~\ref{thm:3}); and zero-parallelogram totally irreducible tilings in every $\R^d$ ($d \ge 2$) realizing prescribed cube and Euclidean-ball spectra (Theorem~\ref{thm:4}(2)).
-Complementarily, \cite{Bor26} uses a satellite-pair contraction on $|t \pm 1/3| < 10^{-12}$ to achieve arbitrary density ratios $D^+(\Lambda)/D^-(\Lambda) \in [1, \infty)$ on a single fixed Schwartz tile, together with higher-dimensional relative-density characterizations, compact-support gap bounds, and radial 2D non-product superpositions $(\Lambda_1 \times \Z) \sqcup (\Z \times (\Lambda_2 + \frac{1}{2}))$.
+\subsection{Related literature and proof ingredients}\label{sec:related}
+We place our results in the context of three recent preprints.
+Methodologically, whereas Boruszewski~\cite{Bor26} (December~3, 2026) refutes~\cite[Section~6.1]{KL21} via a satellite-pair contraction localized on $|t \pm 1/3| < 10^{-12}$ (and builds radial 2D non-product superpositions $(\Lambda_1 \times \Z) \sqcup (\Z \times (\Lambda_2 + \frac{1}{2}))$), our diffeomorphism--Banach framework operates across every alias-free half-window of order $m \ge 0$ up to the two-band Landau barrier $b - a < D^-/2$ (Proposition~\ref{prop:obstructions}(1); see Table~\ref{tab:before-after} for the full side-by-side comparison of results).
 For spectral-gap lower bounds and rigidity, Theorem~\ref{thm:2} is completely deterministic, requires neither stationarity nor uniform separation, applies to arbitrary shifted intervals $(a, b) \subset \R$, and proves single-lattice rigidity for $\Lambda$ itself; independently, Bj\"orklund~\cite{Bjo26} investigates stationary stealthy point processes (whose Bartlett spectrum vanishes near the origin), establishing stealthy Delone realizations with non-pure-point spectra and lattice-induction characterizations in the ergodic setting.
 Finally, whereas the present paper resolves the bounded-density problem~\cite[Section~6.1]{KL21}, Tselishchev~\cite{Tse26} constructs a crystalline-type measure of unbounded density and applies it to compact-support tilings of unbounded density, addressing~\cite[Section~6.3]{KL21}.
 
@@ -439,12 +321,12 @@ For any bounded-density $\Lambda \subset \R^d$ and any $F \in \Sc(\R^d)$ (satisf
 Thus $\sum_{\lambda \in \Lambda} F(x - \lambda)$ converges absolutely at every $x \in \R^d$ and uniformly on compact subsets of $\R^d$.
 (For a fixed enumeration of an infinite set $\Lambda$ and nonzero $F$, global uniform convergence on $\R^d$ cannot hold since $\sup_x |F(x - \lambda_n)| = \|F\|_\infty > 0$.)
 
-To keep the main exposition clean and conceptual, routine bookkeeping calculations---the recursive 6-subinterval diffeomorphism verification for Lemma~\ref{lem:diffeo}, the block-extraction pigeonhole proof of Lemma~\ref{lem:block-extraction} and elementary sine-quotient bounds for Theorem~\ref{thm:2}(1), and the sliding and centered Euclidean-ball volume estimates for Theorem~\ref{thm:4}(1)---are placed in Appendix~\ref{app:technical}.
+The explicit six-subinterval diffeomorphism construction for Lemma~\ref{lem:diffeo}, the block-extraction proof of Lemma~\ref{lem:block-extraction} together with the sine-quotient bounds for Theorem~\ref{thm:2}(1), and the sliding and centered Euclidean-ball volume estimates for Theorem~\ref{thm:4}(1) are collected in Appendix~\ref{app:technical}.
 Sections~\ref{sec:thm1}--\ref{sec:thm4} prove Theorems~\ref{thm:1}--\ref{thm:4} in order, and Section~\ref{sec:discussion} closes with a brief discussion and two natural open questions.
 
 \section{Level-zero tilings without uniform density}\label{sec:thm1}
 
-The construction behind Theorem~\ref{thm:1} has three clean steps.
+The construction behind Theorem~\ref{thm:1} has three steps.
 First, we build an unperturbed set $\Lambda_0 = \phi(\Z)$ from an odd smooth diffeomorphism $\phi: \R \to \R$ whose slope $\phi'(t)$ cycles slowly across ultra-long constant-slope plateaus separated by exponentially widening ramps of scale $C_0$ (Figure~\ref{fig:thm1-mechanism}(a)).
 Second, because the ramps carry total variation $O(1/C_0)$, two-step non-stationary Poisson summation represents $\widehat{\delta_{\Lambda_0}}$ on $J = [-b, -a] \cup [a, b]$ by a continuous Hermitian residual $F$ with $\|F\|_{L^2(J)} = O(1/C_0)$.
 Third, whenever $[a, b]$ avoids the half-integer aliasing zones (Figure~\ref{fig:thm1-mechanism}(b)), $\Lambda_0$ is a uniform sampling frame for the Paley--Wiener space $PW_J := \{f \in L^2(\R) : \supp(\widehat{f}) \subseteq J\}$, giving a bounded right inverse $R$ to the linearized perturbation operator with norm independent of $C_0$.
@@ -527,7 +409,8 @@ Taking $C_0$ large lets Banach's fixed-point theorem produce a tiny $\ell^2$ shi
 
     \fill[failRedFill, draw=failRed!80!black, line width=0.8pt] (6.80, 0.72) rectangle (8.16, 2.02);
     \fill[pattern=north east lines, pattern color=failRed!45!black] (6.80, 0.72) rectangle (8.16, 2.02);
-    \node[fill=white, fill opacity=0.92, text opacity=1, rounded corners=1.2pt, inner xsep=0.4pt, inner ysep=1.1pt, scale=0.80, align=center, font=\scriptsize, text=failRed!70!black] at (7.48, 1.37) {\textbf{(I), $m=1$}\\$(D^+, \tfrac{3}{2}D^-)$};
+    \node[fill=white, fill opacity=0.95, text opacity=1, draw=failRed!80!black, line width=0.55pt, rounded corners=1.2pt, inner sep=1.3pt, font=\tiny, text=failRed!75!black] at (7.48, 2.54) {\textbf{(I), $m=1$}};
+    \draw[->, failRed!80!black, line width=0.65pt] (7.48, 2.34) -- (7.48, 1.96);
 
     \fill[openGray, draw=inkGray, dashed, line width=0.65pt] (8.16, 0.72) rectangle (10.20, 2.02);
     \fill[pattern=dots, pattern color=black!48] (8.16, 0.72) rectangle (10.20, 2.02);
@@ -901,7 +784,7 @@ Figure~\ref{fig:thm2-phase} displays the exact spectral-gap phase diagram in the
   \node[font=\tiny, align=center, text=inkGray] at (6.82, 2.10) {\textbf{? open}\\straddles $D^-$};
   \node[font=\tiny, align=center, text=inkGray] at (10.82, 2.10) {\textbf{? open}\\straddles $\tfrac{3}{2}D^-$};
 
-  \draw[newGreen!85!black, line width=2.5pt] (0.0, 0.0) -- (0.0, 5.20);
+  \draw[newGreen!85!black, line width=2.8pt] (0.0, 0.0) -- (0.0, 5.20);
   \node[rotate=90, anchor=south, font=\scriptsize\bfseries, text=newGreen!65!black] at (-0.78, 2.60) {Zero-adjacent ($a=0$): uniform density + $O(1)$ (Lem.~\ref{lem:isolated-origin})};
 
   \draw[black!85, line width=2.0pt] (0.0, 5.20) -- (12.0, 5.20);
@@ -990,7 +873,7 @@ As verified by elementary product bounds in Appendix~\ref{app:block-sine}, there
 |\widetilde{F}(x)| &\le 4 \exp\bigl(A_2 L + 2(\alpha + \varepsilon) L \log(2C_1 + 1)\bigr) \qquad (\forall |x| \ge C_1 L). \label{eq:Ftilde-upper}
 \end{align}
 
-To crush the exterior tail $|x| \ge C_1 L$ exponentially in $C_1 L$, observe that $C_1 \ge 6$ and $L \ge 1/\varepsilon$ imply $\frac{\pi\varepsilon}{e} C_1 L \ge \frac{6\pi}{e} > 6$, so the unique even integer $K$ with $\frac{\pi\varepsilon}{e} C_1 L - 2 < K \le \frac{\pi\varepsilon}{e} C_1 L$ satisfies $K \ge 4$.
+To control the exterior tail $|x| \ge C_1 L$ exponentially in $C_1 L$, observe that $C_1 \ge 6$ and $L \ge 1/\varepsilon$ imply $\frac{\pi\varepsilon}{e} C_1 L \ge \frac{6\pi}{e} > 6$, so the unique even integer $K$ with $\frac{\pi\varepsilon}{e} C_1 L - 2 < K \le \frac{\pi\varepsilon}{e} C_1 L$ satisfies $K \ge 4$.
 Set $\psi(x) := \bigl(\frac{\sin(\frac{\pi\varepsilon}{K} x)}{\frac{\pi\varepsilon}{K} x}\bigr)^K$.
 Then $\psi \ge 0$, $\psi(0) = 1$, $\supp(\widehat{\psi}) = [-\varepsilon/2, \varepsilon/2]$, and for $|x| \ge C_1 L$ (using $\frac{K}{\pi\varepsilon C_1 L} \le e^{-1}$, $K > \frac{\pi\varepsilon}{e} C_1 L - 2$, and $K \ge 4$),
 \[
@@ -1020,7 +903,7 @@ Thus $D^-(\Lambda) \ge b - a$.
 \end{proof}
 
 \begin{remark}[Positive weighted discrete measures]\label{rem:weighted}
-The proof of Theorem~\ref{thm:2}(1) extends verbatim to any positive discrete measure $\mu = \sum_{\lambda \in \Lambda} w_\lambda \delta_\lambda$ whose support $\Lambda \neq \emptyset$ has bounded density $M(\Lambda) < \infty$ and whose weights satisfy $0 < w_{\min} \le w_\lambda \le w_{\max} < \infty$, yielding $D^-(\Lambda) \ge b - a$ (multiplying the exterior tail ratio by $w_{\max}/w_{\min}$).
+The proof of Theorem~\ref{thm:2}(1) extends verbatim to any positive discrete measure $\mu = \sum_{\lambda \in \Lambda} w_\lambda \delta_\lambda$ with $\widehat{\mu} = 0$ on $(a, b)$ whose support $\Lambda \neq \emptyset$ has bounded density $M(\Lambda) < \infty$ and whose weights satisfy $0 < w_{\min} \le w_\lambda \le w_{\max} < \infty$, yielding $D^-(\Lambda) \ge b - a$ (multiplying the exterior tail ratio by $w_{\max}/w_{\min}$).
 Relative density $D^-(\Lambda) > 0$ holds by the identical argument of~\cite[Theorem~1.3]{KL21}: anchoring an atom at the endpoint of arbitrarily long empty intervals (and reflecting if $\Lambda$ is bounded above) produces a vague limit measure $\mu_\infty \ge 0$ of bounded translation norm supported on $[0, \infty)$ with atom $\mu_\infty(\{0\}) \ge w_{\min} > 0$ and $\widehat{\mu_\infty}|_{(a, b)} = 0$; taking a double primitive of its Fourier--Laplace transform $F(z) = \int_0^\infty e^{2\pi i z t}\,d\mu_\infty(t)$ on a half-disk adjacent to $(-b, -a)$ (or applying distributional Schwarz reflection across $(-b, -a)$) yields a contradiction to Hardy-space boundary uniqueness~\cite[Chapter~II]{Gar07}.
 \end{remark}
 
@@ -1093,6 +976,82 @@ Thus $\sum_n |f_j(\lambda_n)|^2 / \|f_j\|_2^2 \to 0$, so $\Lambda_0$ is not a sa
 \end{proof}
 
 \section{Exact exponential versus stretched-exponential decay dichotomy}\label{sec:thm3}
+
+Figure~\ref{fig:decay-phase} summarizes the sharp dichotomy established by Theorem~\ref{thm:3} on the stretched-exponential decay scale: exponential decay ($p = 1$) forces uniform density with $O(1)$ discrepancy via strip analyticity of $\widehat{f}$, whereas every stretched-exponential rate $\exp(-c|x|^p)$ ($0 < p < 1$) admits non-uniform level-zero tilings via an infinite sinc-product construction.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth, x=1.0cm, y=1.0cm, font=\small]
+  \definecolor{priorGreen}{RGB}{192,226,196}
+  \definecolor{newGreen}{RGB}{36,134,68}
+  \definecolor{newGreenFill}{RGB}{126,204,148}
+  \definecolor{failRed}{RGB}{198,52,52}
+  \definecolor{failRedFill}{RGB}{244,186,186}
+  \definecolor{openGray}{RGB}{238,240,242}
+  \definecolor{inkGray}{RGB}{82,88,96}
+
+  \node[font=\bfseries\normalsize] at (9.30, 7.12) {Level-Zero Tile Decay-Rate Dichotomy on the Stretched-Exponential Scale $\exp(-c|x|^p)$};
+
+  \node[anchor=west, font=\bfseries\small, text=black!85] at (0.15, 6.46) {BEFORE (Prior Literature)};
+  \draw[black!35, rounded corners=3pt, fill=white, line width=0.6pt] (0.00, 4.44) rectangle (18.60, 6.18);
+
+  \fill[openGray] (0.35, 4.72) rectangle (15.05, 5.90);
+  \draw[inkGray, dashed, line width=0.7pt] (0.35, 4.72) rectangle (15.05, 5.90);
+  \node[align=center, font=\footnotesize, text=black!86] at (7.70, 5.31) {\textbf{? Open:} Decay threshold across $L^1(\R)$, $\Sc(\R)$, and stretched-exponential tiles unknown\\{\scriptsize (exponential decay $p \ge 1$: uniform density via~\cite[Thm.~2.1, Lem.~3.2]{KL21}, without $O(1)$ discrepancy)}};
+
+  \fill[priorGreen] (15.05, 4.72) rectangle (18.25, 5.90);
+  \draw[green!45!black, line width=0.9pt] (15.05, 4.72) rectangle (18.25, 5.90);
+  \node[align=center, font=\scriptsize, text=green!20!black] at (16.65, 5.31) {\textbf{Compact support}\\Periodic~\cite{KL96}\\($w = 1$:~\cite{LM91})};
+
+  \draw[-{Stealth[length=3.0mm,width=2.4mm]}, line width=1.4pt, black!70] (9.30, 4.30) -- (9.30, 3.68);
+  \node[anchor=west, font=\bfseries\scriptsize, text=black!75] at (9.55, 3.99) {Theorem~\ref{thm:3}};
+
+  \node[anchor=west, font=\bfseries\small, text=black!85] at (0.15, 3.56) {AFTER (This Paper: Theorem~\ref{thm:3})};
+  \draw[black!35, rounded corners=3pt, fill=white, line width=0.6pt] (0.00, 0.88) rectangle (18.60, 3.30);
+
+  \fill[failRedFill] (0.35, 1.76) rectangle (8.75, 3.00);
+  \fill[pattern=north east lines, pattern color=failRed!32!black] (0.35, 1.76) rectangle (8.75, 3.00);
+  \draw[failRed!82!black, line width=0.95pt] (0.35, 1.76) rectangle (8.75, 3.00);
+  \node[align=center, font=\scriptsize, text=failRed!80!black, fill=white, fill opacity=0.96, text opacity=1, draw=failRed!75!black, line width=0.55pt, rounded corners=1.8pt, inner sep=2.6pt] at (4.55, 2.38) {\textbf{Disproved (Thm.~\ref{thm:3}(2)): Non-uniform}\\$\Sc(\R)$ and all $\exp(-c|x|^p)$ ($0 < p < 1$)};
+
+  \fill[openGray] (8.75, 1.76) rectangle (11.35, 3.00);
+  \draw[inkGray, dashed, line width=0.75pt] (8.75, 1.76) rectangle (11.35, 3.00);
+  \node[align=center, font=\scriptsize, text=black!84] at (10.05, 2.38) {\textbf{Sub-exp.}\\Denjoy--Carleman\\/ Ingham};
+
+  \fill[newGreenFill] (11.35, 1.76) rectangle (15.05, 3.00);
+  \draw[newGreen!80!black, line width=1.0pt] (11.35, 1.76) rectangle (15.05, 3.00);
+  \node[align=center, font=\scriptsize, text=green!14!black, fill=white, fill opacity=0.96, text opacity=1, draw=newGreen!80!black, line width=0.55pt, rounded corners=1.8pt, inner sep=2.2pt] at (13.20, 2.38) {\textbf{Thm.~\ref{thm:3}(1): Uniform}\\$O(1)$ discrepancy\\($\int |f|e^{\delta|x|}dx < \infty$)};
+
+  \fill[priorGreen] (15.05, 1.76) rectangle (18.25, 3.00);
+  \draw[green!45!black, line width=0.9pt] (15.05, 1.76) rectangle (18.25, 3.00);
+  \node[align=center, font=\scriptsize, text=green!20!black] at (16.65, 2.38) {\textbf{Compact support}\\Periodic~\cite{KL96}\\($p = \infty$)};
+
+  \draw[->, black!85, line width=0.95pt] (0.35, 1.42) -- (18.35, 1.42);
+  \foreach \x/\lbl in {0.65/{$L^1(\R)$}, 2.65/{$\Sc(\R)$}, 5.75/{$0 < p < 1$}, 8.75/{$p \uparrow 1$}, 11.35/{$p = 1$ ($\delta|x|$)}, 13.75/{$p > 1$ ($|x|^2$)}, 16.65/{Compact ($p = \infty$)}} {
+    \draw[black!75, line width=0.7pt] (\x, 1.32) -- (\x, 1.52);
+    \node[anchor=north, font=\scriptsize] at (\x, 1.28) {\lbl};
+  }
+
+  \draw[black!30, rounded corners=3pt, fill=white, line width=0.55pt] (0.00, 0.00) rectangle (18.60, 0.62);
+
+  \fill[failRedFill, draw=failRed!85!black, line width=0.8pt] (0.45, 0.17) rectangle (0.95, 0.45);
+  \fill[pattern=north east lines, pattern color=failRed!80!black] (0.45, 0.17) rectangle (0.95, 0.45);
+  \node[anchor=west, font=\scriptsize] at (1.08, 0.31) {\textbf{Disproved} (non-uniform, Thm.~\ref{thm:3}(2))};
+
+  \fill[openGray, draw=inkGray, dashed, line width=0.7pt] (6.80, 0.17) rectangle (7.30, 0.45);
+  \node[anchor=west, font=\scriptsize] at (7.43, 0.31) {Sub-exp.\ transition};
+
+  \fill[newGreenFill, draw=newGreen!80!black, line width=0.8pt] (10.45, 0.17) rectangle (10.95, 0.45);
+  \node[anchor=west, font=\scriptsize] at (11.08, 0.31) {\textbf{Uniform, $O(1)$} (Thm.~\ref{thm:3}(1))};
+
+  \fill[priorGreen, draw=green!45!black, line width=0.6pt] (15.30, 0.17) rectangle (15.80, 0.45);
+  \node[anchor=west, font=\scriptsize] at (15.93, 0.31) {Prior~\cite{KL96}};
+\end{tikzpicture}%
+}
+\caption{Tile decay-rate phase diagram along the stretched-exponential scale $\exp(-c|x|^p)$ (\emph{BEFORE} on top, \emph{AFTER} below, faster decay left to right). On this one-parameter scale, Theorem~\ref{thm:3} pinpoints exponential decay ($p = 1$) as the exact threshold: every tile with an integrable exponential moment $\int_{\R}|f(x)|e^{\delta|x|}\,dx < \infty$ ($p \ge 1$) forces uniform density with $O(1)$ discrepancy (Theorem~\ref{thm:3}(1)), whereas $\Sc(\R)$ and every stretched-exponential rate $\exp(-c|x|^p)$ ($0 < p < 1$) admit non-uniform level-zero tilings (Theorem~\ref{thm:3}(2)). Between $p < 1$ and $p = 1$, finer logarithmic rates separate along the classical Denjoy--Carleman quasianalyticity versus Ingham non-quasianalyticity integral $\int_1^\infty \varphi(t)t^{-2}\,dt$.}
+\label{fig:decay-phase}
+\end{figure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:3}(1)]
 Since $\int_{\R} |f(x)| e^{\delta|x|}\,dx < \infty$, the Fourier transform $\widehat{f}(\xi)$ extends holomorphically to the strip $\{|\operatorname{Im}\xi| < \delta/(2\pi)\}$ and is not identically zero; hence its real zero set $Z(\widehat{f}) := \{\xi \in \R : \widehat{f}(\xi) = 0\}$ is closed and discrete in $\R$ (with no accumulation point in $\R$).
@@ -1234,7 +1193,7 @@ The sliding and centered Euclidean-ball density spectra $\ABeur^{\mathrm{ball}}(
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:4}(2)]
-We proceed in four steps.
+We proceed in four steps (note that the zero-parallelogram condition~(c) is the classical Sidon, or $B_2$, property).
 
 \emph{Step 1 (Base gaps and tensor-product Wirtinger--Bernstein frame).}
 Fix $\delta_1 := \frac{1}{2}\min\bigl(\frac{1}{4D^+},\; \frac{1}{4}(\frac{1}{2b_1} - \frac{1}{D^-})\bigr) > 0$.
@@ -1303,7 +1262,7 @@ Pairwise distinctness of $\{y_k\}$ gives $\#(\Lambda \cap \{x_2 = c\}) \le 1$ fo
 \section{Discussion}\label{sec:discussion}
 
 The results above complete the basic density picture for bounded-density level-zero tilings of $\R$.
-At nonzero levels, uniform density is automatic~\cite{KL96,KL21}; at level zero, uniform density fails completely in the Schwartz class (Theorem~\ref{thm:1}) and even for every stretched-exponential decay rate $\exp(-c|x|^p)$ with $p \in (0, 1)$ (Theorem~\ref{thm:3}(2)), yet is sharply restored with uniformly bounded $O(1)$ discrepancy as soon as $f$ has exponential decay (Theorem~\ref{thm:3}(1)).
+At nonzero levels, uniform density is automatic~\cite{KL96,KL21}; at level zero, uniform density fails completely in the Schwartz class (Theorem~\ref{thm:1}) and even for every stretched-exponential decay rate $\exp(-c|x|^p)$ with $p \in (0, 1)$ (Theorem~\ref{thm:3}(2)), yet is restored with uniformly bounded $O(1)$ discrepancy as soon as $f$ has exponential decay (Theorem~\ref{thm:3}(1)), pinpointing $p = 1$ as the exact threshold on the stretched-exponential scale.
 Meanwhile, a spectral gap $(a, b)$ still enforces the sharp universal lower bound $D^-(\Lambda) \ge b - a$, with exact deterministic lattice rigidity at the zero-adjacent endpoint $a = 0$ (Theorem~\ref{thm:2}).
 In every higher dimension $d \ge 2$, Theorem~\ref{thm:4} further shows that failure of uniform density is not a one-dimensional or product artifact: uniformly discrete, relatively dense level-zero Schwartz tilings realize arbitrary cube and Euclidean-ball density spectra while avoiding all non-degenerate parallelograms and nonzero translation symmetries.
 
@@ -1322,7 +1281,7 @@ Motivated by Theorem~\ref{thm:2}(2) and this periodic family, we ask whether eve
 \appendix
 
 \needspace{6\baselineskip}
-\section{Technical Estimates and Density-Spectrum Bookkeeping}\label{app:technical}
+\section{Diffeomorphism Construction, Block Extraction, and Ball-Volume Estimates}\label{app:technical}
 
 \subsection{\texorpdfstring{Proof of Lemma~\ref{lem:diffeo}}{Proof of Lemma 2.1}}\label{app:diffeo}
 Note that $\eta_0 \in C^\infty(\R)$ satisfies $0 \le \eta_0 \le 1$, $\eta_0|_{(-\infty, 0]} \equiv 0$, $\eta_0|_{[1, \infty)} \equiv 1$, and $\eta_0^{(r)}(u) = 0$ for all $r \ge 1$ and $u \notin (0, 1)$.
@@ -1361,7 +1320,7 @@ proving~(3).
 
 For~(4), the Mean Value Theorem gives $\lambda_{n+1} - \lambda_n \in [u_{\min}, u_{\max}]$.
 Since $u_{\min} \le \phi' \le u_{\max}$, every interval $[x, x+R)$ has preimage $\phi^{-1}([x, x+R))$ of length in $[D^- R, D^+ R]$, so $D^- R - 1 \le \#(\Lambda_0 \cap [x, x+R)) \le D^+ R + 1$, giving $\ABeur(\Lambda_0) \subseteq [D^-, D^+]$.
-Conversely, for any $D \in [D^-, D^+]$ and $k \ge 1$, set $\ell_k := \frac{1}{2} u_{\min} P_k \to \infty$, $a_k := \phi(\min I_k^-)$, and $b_k := \phi(\min I_k^+)$.
+Conversely, for any $D \in [D^-, D^+]$ and $k \ge 1$, set $\ell_k := \frac{1}{2} u_{\min} P_k \to \infty$, $a_k := \phi(t_{k,0})$, and $b_k := \phi(t_{k,2})$.
 Then $[a_k, a_k + \ell_k) \subset \phi(I_k^-)$ (where $\phi' \equiv u_{\min} = 1/D^+$) gives $\#(\Lambda_0 \cap [a_k, a_k + \ell_k))/\ell_k \ge D^+ - 1/\ell_k$, while $[b_k, b_k + \ell_k) \subset \phi(I_k^+)$ (where $\phi' \equiv u_{\max} = 1/D^-$) gives $\#(\Lambda_0 \cap [b_k, b_k + \ell_k))/\ell_k \le D^- + 1/\ell_k$.
 As $x$ varies continuously from $a_k$ to $b_k$, the integer count $N_k(x) := \#(\Lambda_0 \cap [x, x+\ell_k))$ jumps by at most $\pm 1$, so some $x_k \in [a_k, b_k]$ satisfies $|N_k(x_k)/\ell_k - D| \le 1/\ell_k \to 0$.
 Hence $\ABeur(\Lambda_0) = [D^-, D^+]$.
