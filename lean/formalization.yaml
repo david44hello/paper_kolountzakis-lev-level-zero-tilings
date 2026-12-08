@@ -1,0 +1,180 @@
+version: v0.4
+project:
+  name: "The Kolountzakis-Lev (2021) level-zero uniform-density problem has a negative answer"
+  description: >-
+    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 287 lines,
+    module mode, pure term-mode definitions with zero tactic proof blocks and 5 deliberate sorry
+    placeholders as statement-side Comparator scaffolding, zero external hypotheses) directly
+    compares 5 flagship 100%-unconditional main theorems against lean/RegistrySolution.lean in
+    Lean 4 (v4.35.0) from Lean's three standard kernel axioms alone (propext, Classical.choice,
+    Quot.sound), with zero custom axioms, zero native_decide, and zero sorry anywhere in
+    lean/KLLevelZero/ or lean/RegistrySolution.lean:
+    (1) Theorem 1 (negative resolution of Kolountzakis-Lev 2021 realizing arbitrary Beurling
+    [Dmin, Dmax] and nested symmetric [dmin, dmax] density spectra across every alias-free
+    half-window with a real even Schwartz level-zero tile and distributional gap);
+    (2) Corollary 1.2 (elementary Fubini-Tonelli proof of Lev's theorem that nonzero-level L^1
+    tilings force uniform density, yielding uniformly discrete level-zero-only sets);
+    (3) Theorem 2 Unconditional Core (sharp spectral-gap bound b - a <= D^-(Lambda) for
+    relatively dense bounded-density sets, sharpness on s^{-1} Z, and deterministic
+    zero-adjacent single-lattice rigidity Lambda = x_0 + b^{-1} Z);
+    (4) Theorem 3 (exact exponential versus stretched-exponential decay dichotomy with O(1)
+    discrepancy and explicit infinite sinc-product stretched-exponential tiles); and
+    (5) Theorem 4 (higher-dimensional d >= 2 product and zero-parallelogram totally irreducible
+    level-zero Schwartz tilings realizing arbitrary cube and Euclidean-ball spectra).
+    The companion library KLLevelZero.Paper.Statements and 13-target comparator under
+    comparator/ additionally prove and compare all 13 numbered results of the paper: 11 proved
+    100% unconditionally (including Lemmas 2.1-2.4, Corollary 1.1, and Lemmas 3.1-3.2), plus
+    2 declarations taking one explicit named Prop hypothesis each in
+    KLLevelZero/Defs/ExternalInputs.lean (KL21RelativeDensity for Theorem 2(1b) and
+    LandauNecessaryDensity for Proposition 3.5(1)).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.CA
+  - math.FA
+  msc2020:
+  - 42A38
+  - 52C22
+  - 42B10
+  - 42C15
+  - 46F10
+sources:
+- title: "The Kolountzakis-Lev (2021) level-zero uniform-density problem has a negative answer"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24915694
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24915694
+  relationship: formalizes
+  note: Concept Zenodo DOI resolving to the formalized v1.32 release (version DOI 10.5281/zenodo.24946658, Hexagon https://hexagonmath.org/2612.00652 v3, 25 pp.; source repository https://github.com/david44hello/paper_kolountzakis-lev-level-zero-tilings).
+- title: "Tiling by translates of a function: results and open problems"
+  authors:
+  - Mihail N. Kolountzakis
+  - Nir Lev
+  id: 10.19086/da.28122
+  type: paper
+  location: https://arxiv.org/abs/2009.09410
+  relationship: background
+  note: Poses the level-zero uniform-density problem (Sections 1.2 and 6.1) answered in the negative by Theorem 1, and proves Theorem 1.3 (relative density from spectral gap) encapsulated as the explicit Prop hypothesis KL21RelativeDensity in companion declaration thm_2_spectral_gap_and_rigidity Part (1b) (not used in RegistryChallenge.lean).
+- title: "Structure of tilings of the line by a function"
+  authors:
+  - Mihail N. Kolountzakis
+  - Jeffrey C. Lagarias
+  id: 10.1215/S0012-7094-96-08227-7
+  type: paper
+  relationship: background
+  note: Foundational theory of translational tilings of the real line by integrable functions at nonzero levels.
+- title: "Necessary density conditions for sampling and interpolation of certain entire functions"
+  authors:
+  - Henry J. Landau
+  id: 10.1007/BF02395039
+  type: paper
+  relationship: other
+  note: Necessary Beurling density theorem for Paley-Wiener sampling sets encapsulated as the explicit Prop hypothesis LandauNecessaryDensity in companion declaration prop_3_5_obstructions Part (1) (not used in RegistryChallenge.lean).
+- title: "An example concerning Fourier analytic criteria for translational tiling"
+  authors:
+  - Nir Lev
+  id: 10.4171/rmi/1318
+  type: paper
+  relationship: background
+  note: Original existence theorem for sets admitting level-zero tilings yet no nonzero-level tiling, reproved elementarily via Corollary 1.2.
+- title: "Uniform partitions of unity on locally compact groups"
+  authors:
+  - Horst Leptin
+  - Detlef Muller
+  id: 10.1016/0001-8708(91)90017-2
+  type: paper
+  relationship: background
+  note: Classical background on uniform partitions of unity and translational tiling structure.
+status:
+  scope: >-
+    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 287 lines,
+    module mode, pure term-mode definitions with zero tactic proof blocks and 5 deliberate sorry
+    placeholders as statement-side Comparator scaffolding, namespace KLLevelZeroRegistry)
+    compares 5 flagship 100%-unconditional main theorems of the v1.32 paper (Theorem 1,
+    Corollary 1.2, Theorem 2 Unconditional Core, Theorem 3, Theorem 4; zero external
+    hypotheses) directly against lean/RegistrySolution.lean in Lean 4.35.0 using only Lean's
+    three standard kernel axioms (propext, Classical.choice, Quot.sound), with zero custom
+    axioms, zero native_decide, and zero sorry anywhere in lean/KLLevelZero/ or
+    lean/RegistrySolution.lean. The companion library KLLevelZero.Paper.Statements and
+    13-target comparator under comparator/ additionally prove and compare all 13 numbered
+    results of the v1.32 paper (Concept Zenodo DOI 10.5281/zenodo.24915694, version DOI
+    10.5281/zenodo.24946658, Hexagon 2612.00652v3, 25 pp.): 11 proved 100% unconditionally
+    (including Lemmas 2.1-2.4, Corollary 1.1, and Lemmas 3.1-3.2), plus Theorem 2(1b) given
+    KL21RelativeDensity and Proposition 3.5 given LandauNecessaryDensity (both explicit Prop
+    hypotheses in KLLevelZero/Defs/ExternalInputs.lean, never custom axioms). Explicitly NOT
+    formalized in Lean: expository Remarks 3.3 and 3.4 (rem:weighted, rem:shifted-nonlattice),
+    Open Questions 1 and 2, historical introduction, and bibliography.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Google Gemini sessions authored the Lean 4 formalization,
+      proof modules, and audit scripts; a separate Google Gemini session independently audited
+      definitions and statements against the paper and ran cold builds, multi-kernel replay,
+      and comparator verification. Separate sessions with strictly partitioned authoring and
+      verification roles were used throughout (sharing the same public model family across
+      authoring and independent review, never the same session or authorship).
+fidelity:
+  divergences: >-
+    All 5 compared targets in RegistryChallenge.lean (Theorem 1, Corollary 1.2, Theorem 2
+    Unconditional Core, Theorem 3, Theorem 4) match the printed statements of v1.32 directly,
+    with one explicitly documented scope boundary on Theorem 2: RegistryChallenge.lean includes
+    Parts (1a) (sharp gap bound b - a <= D^-(Lambda) for relatively dense bounded-density sets),
+    (1c) (sharpness on s^{-1} Z), and (2) (deterministic zero-adjacent single-lattice rigidity)
+    unconditionally, while Part (1b) (upgrading Part (1a) to all nonempty bounded-density sets
+    via Kolountzakis-Lev 2021 Theorem 1.3) is proved in KLLevelZero.Paper.Statements given the
+    explicit Prop hypothesis KL21RelativeDensity. Likewise, Proposition 3.5 in
+    KLLevelZero.Paper.Statements proves both the real-Hermitian sampling equivalence and the
+    plateau half-integer aliasing wall unconditionally and takes the explicit Prop hypothesis
+    LandauNecessaryDensity for the final density inequality b - a <= D^-(Lambda_0) / 2.
+    Distributional Fourier vanishing is formulated directly on C_c^infty(U) test functions
+    (IsSmoothCompactSupportIn), equivalent to the tempered-distribution formulation in Section 1.
+    Representation details and Mathlib credits are documented in lean/WHAT_TO_READ.md,
+    lean/AUDIT_NOTES.md, and lean/PROOF_STEPS.tsv.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pending independent verifier cold check.sh, whole-library kernel_replay.sh, standalone
+    nanoda 0.4.32, and sandboxed 3-mode lake comparator verification on both
+    lean/comparator.json (5 targets) and comparator/comparator.json (13 targets).
+alignment:
+  namespace: KLLevelZeroRegistry
+  statements:
+  - source: "Theorem 1: Negative resolution of Kolountzakis-Lev (2021), prescribed Beurling and nested symmetric density spectra, and multi-window spectral gaps"
+    lean: KLLevelZeroRegistry.thm_1_level_zero_spectra
+    module: RegistryChallenge
+    status: proved
+    note: "Proved 100% unconditionally for every m : Nat, 0 < Dmin <= dmin <= dmax <= Dmax, 0 < a, and InHalfWindow m Dmin Dmax a b: yields uniformly discrete bounded-density Lambda and nonzero real even Schwartz f with tsupport(F f) subset symBandOpen a b, everywhere tiling with centered tail decay, FourierVanishesOn1D, Beurling spectrum [Dmin, Dmax], and symmetric spectrum [dmin, dmax]."
+  - source: "Corollary 1.2: Elementary proof of Lev's theorem on level-zero-only sets"
+    lean: KLLevelZeroRegistry.cor_1_2_lev_level_zero_only
+    module: RegistryChallenge
+    status: proved
+    note: "Proved 100% unconditionally: Part (1) shows every nonzero-level L^1 tiling forces uniform density via Fubini-Tonelli averaging; Part (2) yields uniformly discrete bounded-density sets with level-zero Schwartz tilings and no nonzero-level L^1 tiling."
+  - source: "Theorem 2 (Unconditional Core): Sharp spectral-gap lower bound b - a <= D^-(Lambda) for relatively dense sets, sharpness on s^{-1} Z, and deterministic zero-adjacent lattice rigidity"
+    lean: KLLevelZeroRegistry.thm_2_spectral_gap_and_rigidity
+    module: RegistryChallenge
+    status: proved
+    note: "Proved 100% unconditionally for Parts (1a) (relatively dense bounded-density sets with 0 < D^-(Lambda)), (1c) (sharpness on s^{-1} Z), and (2) (deterministic zero-adjacent single-lattice rigidity Lambda = x_0 + b^{-1} Z). Part (1b) for general nonempty bounded-density sets given KL21RelativeDensity is additionally proved in KLLevelZero.thm_2_spectral_gap_and_rigidity."
+  - source: "Theorem 3: Exact exponential versus stretched-exponential decay dichotomy with O(1) discrepancy"
+    lean: KLLevelZeroRegistry.thm_3_decay_dichotomy
+    module: RegistryChallenge
+    status: proved
+    note: "Proved 100% unconditionally: Part (1) derives isolated origin support, pure Dirac mass c_0 delta_0, uniform density c_0 with O(1) discrepancy, and a nonnegative Schwartz tiling from exponential decay; Part (2) constructs stretched-exponential Schwartz tiles ||f x|| <= 4 exp(-c |x|^p) for every p in (0, 1) with D^-(Lambda) = Dmin < Dmax = D^+(Lambda)."
+  - source: "Theorem 4: Higher-dimensional (d >= 2) product and zero-parallelogram totally irreducible level-zero Schwartz tilings realizing arbitrary cube and Euclidean-ball spectra"
+    lean: KLLevelZeroRegistry.thm_4_higher_dim_irreducible
+    module: RegistryChallenge
+    status: proved
+    note: "Proved 100% unconditionally for all d >= 2, 0 < Dmin <= dmin <= dmax <= Dmax, and 0 < a_1 < b_1 < Dmin / 2: Part (1) proves the product construction Lambda_prod = Lambda_1 x Z^{d-1} with cube and ball spectra and no nonzero-level L^1 tiling; Part (2) proves the l^2(Z^d) Sidon + Banach perturbation Lambda with delta_hat_Lambda = 0 on axisSlab, everywhere Schwartz tiling, preserved cube and ball spectra, ZeroParallelogram, no affine product image, trivial translation symmetry, and subsingleton coordinate-2 hyperplanes."
