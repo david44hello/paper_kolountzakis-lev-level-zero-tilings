@@ -34,11 +34,15 @@
 
 \title[The Kolountzakis--Lev (2021) level-zero uniform-density problem]{The Kolountzakis--Lev (2021) level-zero uniform-density problem has a negative answer}
 \author{Dave Goel}
-\date{\small First version: December 6, 2026. This version: December 8, 2026.}
+\date{}
+\dedicatory{\upshape\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.24915695}{First version: December 6, 2026.}\textsuperscript{\normalfont 1}\quad This version: December 20, 2026.}
 \subjclass[2020]{Primary 42A38, 52C22; Secondary 42B10, 42C15, 46F10}
 \keywords{Translational tiling, level-zero tiling, uniform density, Beurling density, spectral gap, lattice rigidity}
 
 \raggedbottom
+\usepackage{enumitem}
+\usepackage{xurl}
+\urlstyle{same}
 \begin{document}
 
 \begin{abstract}
@@ -46,12 +50,19 @@ We answer the level-zero uniform-density problem of Kolountzakis and Lev (2021) 
 Whereas every bounded-density translational tiling of the real line at a nonzero level forces uniform density, uniform density fails completely at level zero, even for uniformly discrete sets and real even Schwartz tiles.
 In fact, arbitrary prescribed closed intervals are realized simultaneously as Beurling and nested symmetric density spectra across every spectral gap avoiding half-integer aliasing, yielding an elementary proof of Lev's theorem on level-zero-only sets.
 Beyond the disproof, we establish the sharp universal spectral-gap lower density bound with single-lattice rigidity for gaps adjacent to the origin, pinpoint exponential decay as the exact threshold on the stretched-exponential scale between forced uniform density and failure, and construct parallelogram-free (Sidon) irreducible tilings in every higher dimension.
-These results are verified in Lean.\footnotemark
+These results are verified in Lean.\footnotemark[2]
 \end{abstract}
 
 \maketitle
-\setcounter{footnote}{1}
-\footnotetext[1]{\raggedright Theorems~1, 3, and~4, Corollary~1.2, and Theorem~2 (relatively dense sets, sharpness, and zero-adjacent rigidity) are proved in Lean~4 from Lean's three standard axioms alone, checked with \texttt{lake comparator} (\texttt{nanoda 0.4.32}), and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-08-000040&version=1} (full 13-result library: Corollary~1.1 also unconditional; \cite[Theorem~1.3]{KL21} in Theorem~2(1) and~\cite{Lan67} in Proposition~3.5(1) as explicit hypotheses); Lean source: {\scriptsize\url{https://github.com/david44hello/paper_kolountzakis-lev-level-zero-tilings/tree/v2.00/lean}}}
+\thispagestyle{empty}
+\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_kolountzakis-lev-level-zero-tilings/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-07, 05:00 UTC} --- v1.21 / first public Zenodo release (dated December 6, 2026 ET): Registered \href{https://doi.org/10.5281/zenodo.24915695}{doi:10.5281/zenodo.24915695} (latest at \href{https://doi.org/10.5281/zenodo.24915694}{doi:10.5281/zenodo.24915694}; revisions v1.22 at 05:52 UTC and v1.32 at 17:40 UTC).
+\item \textbf{2026-12-08, 11:01 UTC} --- v2.01 (Zenodo \href{https://doi.org/10.5281/zenodo.24971433}{doi:10.5281/zenodo.24971433}; full Lean~4 formalization at GitHub tag \texttt{v2.00}, registry snapshot at tag \texttt{v2.03}).
+\item \textbf{2026-12-20, 18:06 UTC} --- v3 (this version; Zenodo draft reserved; Lean wording standardized, mathematics and Lean source unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25459316}{doi:10.5281/zenodo.25459316} and GitHub \url{https://github.com/david44hello/paper_kolountzakis-lev-level-zero-tilings/tree/v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright These results are verified in Lean 4 given the stated hypotheses described next, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-08-000040&version=1} (covering 5 unconditional targets on tag \texttt{v2.03}: Theorem~1, Corollary~1.2, Theorem~2 for relatively dense sets including sharpness and zero-adjacent rigidity, Theorem~3, and Theorem~4). Lean source: \url{https://github.com/david44hello/paper_kolountzakis-lev-level-zero-tilings/tree/v2.00/lean} Details: All 13 compared declarations on tag \texttt{v2.00} prove Theorems~1--4, Corollaries~1.1--1.2, and Proposition~3.5 (11 unconditionally from Lean's three standard axioms with zero custom axioms; general Theorem~2(1) takes the spectral-gap relative-density theorem~\cite[Theorem~1.3]{KL21} and Proposition~3.5(1) takes Landau's sampling density bound~\cite{Lan67} as explicit hypotheses; Remarks~3.3--3.4 and open questions lie outside the Lean formalization).}
+\setcounter{footnote}{2}
 
 \section{Introduction}
 
