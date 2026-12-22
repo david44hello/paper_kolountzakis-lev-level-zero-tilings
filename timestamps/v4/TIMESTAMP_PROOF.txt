@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-22 17:04:35 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: ab9a6e342ea8b218dca2c2ba41f3ee3029eccf63677db4c588d841b2429b878a
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-22 17:04:29 UTC (signed by DigiCert, serial 0xB4AD2B2FFE1ED65F183C10AD5D2734EB; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-22 17:04 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981196 at 2026-12-22 17:27:13 UTC (block hash 000000000000000000005388b0b7aa055f1e1d7771b21cf3a78ce4e7e1020954; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 ab9a6e342ea8b218dca2c2ba41f3ee3029eccf63677db4c588d841b2429b878a) at 2026-12-22 17:04:29 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_Kolountzakis_Lev_Level_Zero_Tilings_v4.pdf.tsr certifies Goel_Kolountzakis_Lev_Level_Zero_Tilings_v4.pdf (SHA-256 5ded2b8d9d732782c4fbac7acf880d95faa00aa65a32feb7213c2c9d16c1648e) at 2026-12-22 17:04:29 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 ab9a6e342ea8b218dca2c2ba41f3ee3029eccf63677db4c588d841b2429b878a) — Pending Bitcoin confirmation — submitted 2026-12-22 17:04 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_Kolountzakis_Lev_Level_Zero_Tilings_v4.pdf.ots certifies Goel_Kolountzakis_Lev_Level_Zero_Tilings_v4.pdf (SHA-256 5ded2b8d9d732782c4fbac7acf880d95faa00aa65a32feb7213c2c9d16c1648e) — Pending Bitcoin confirmation — submitted 2026-12-22 17:04 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 ab9a6e342ea8b218dca2c2ba41f3ee3029eccf63677db4c588d841b2429b878a) — Confirmed in Bitcoin block #981196 at 2026-12-22 17:27:13 UTC (block 000000000000000000005388b0b7aa055f1e1d7771b21cf3a78ce4e7e1020954).
+- OpenTimestamps (.ots): Goel_Kolountzakis_Lev_Level_Zero_Tilings_v4.pdf.ots certifies Goel_Kolountzakis_Lev_Level_Zero_Tilings_v4.pdf (SHA-256 5ded2b8d9d732782c4fbac7acf880d95faa00aa65a32feb7213c2c9d16c1648e) — Confirmed in Bitcoin block #981196 at 2026-12-22 17:27:13 UTC (block 000000000000000000005388b0b7aa055f1e1d7771b21cf3a78ce4e7e1020954).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
