@@ -1,8 +1,9 @@
 # The Kolountzakis–Lev (2021) level-zero uniform-density problem has a negative answer
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** v4  
+**Version:** v5  
 **Permanent record:** https://mathpreprints.org/LLJFW.CEJAE  
+**Preprint (Zenodo, v5):** https://doi.org/10.5281/zenodo.25549397  
 **Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25535996  
 
 ## Persistent Identifiers
@@ -32,8 +33,8 @@ Lean 4 source: https://github.com/david44hello/paper_kolountzakis-lev-level-zero
 
 ## Files
 
-- `paper/Goel_Kolountzakis_Lev_Level_Zero_Tilings_v4.pdf` — preprint PDF (v4, 25 pages, 4 figures).
-- `paper/Goel_Kolountzakis_Lev_Level_Zero_Tilings_v4.tex` — standalone single-file LaTeX source (v4).
+- `paper/Goel_Kolountzakis_Lev_Level_Zero_Tilings_v5.pdf` — preprint PDF (v5, 25 pages, 4 figures).
+- `paper/Goel_Kolountzakis_Lev_Level_Zero_Tilings_v5.tex` — standalone single-file LaTeX source (v5).
 - `lean/` — Lean 4 formalization, Palomar registry challenge/solution pair (`RegistryChallenge.lean`, `RegistrySolution.lean`, `formalization.yaml`), and verification scripts.
 - `comparator/` — full 13-target `lake comparator` challenge and configuration.
 - `SHA256SUMS` — SHA-256 checksums for repository files (excluding `timestamps/`).
@@ -41,7 +42,7 @@ Lean 4 source: https://github.com/david44hello/paper_kolountzakis-lev-level-zero
 
 ## Rights
 
-- **Paper PDF and LaTeX source (`paper/Goel_Kolountzakis_Lev_Level_Zero_Tilings_v4.pdf`, `paper/Goel_Kolountzakis_Lev_Level_Zero_Tilings_v4.tex`):** Copyright (C) Dave Goel 2026–present. All rights reserved.
+- **Paper PDF and LaTeX source (`paper/Goel_Kolountzakis_Lev_Level_Zero_Tilings_v5.pdf`, `paper/Goel_Kolountzakis_Lev_Level_Zero_Tilings_v5.tex`):** Copyright (C) Dave Goel 2026–present. All rights reserved.
 - **Lean 4 formalization, comparator, and repository code (`lean/`, `comparator/`):** Copyright (C) Dave Goel 2026–present. Licensed under the Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 <!-- TIMESTAMP_PROOFS_START -->
